@@ -17,6 +17,7 @@ import { useFirstOrderOffer } from "../hooks/useFirstOrderOffer.js";
 import { isValidGstin, normalizeGstin } from "../utils/gstin.js";
 import { usePointsWallet } from "../hooks/usePointsWallet.js";
 import { POINTS_NAME, maxRedeemable, pointsFor } from "../config/points.js";
+import { POLICY } from "../config/legal.js";
 
 // Cash on Delivery on/off — set VITE_ENABLE_COD=false in .env.production and rebuild
 // (and ENABLE_COD=false on the backend) to accept Razorpay payments only.
@@ -187,6 +188,13 @@ export default function Checkout() {
 
   const discount = appliedCoupon?.discount || 0;
   const shippingFee = subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  // We deliver only in Guwahati: flag addresses that don't look like it (PIN 7810xx or city "Guwahati").
+  const shippingAddress = addresses.find((a) => a.id === selectedShippingId);
+  const outsideDeliveryArea =
+    shippingAddress &&
+    !/guwahati/i.test(`${shippingAddress.city} ${shippingAddress.line1} ${shippingAddress.line2 || ""}`) &&
+    !String(shippingAddress.postal_code || "").startsWith("7810");
+
   const payableBeforePoints = subtotal - discount + shippingFee;
   const maxPoints = maxRedeemable(payableBeforePoints, pointsBalance, pointsRules);
   const pointsUsed = Math.min(pointsToUse, maxPoints);
@@ -339,6 +347,16 @@ export default function Checkout() {
               </div>
             )}
           </Card>
+
+          {outsideDeliveryArea && (
+            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <Icon name="info" className="mt-0.5 shrink-0 text-[18px]" />
+              <span>
+                We currently deliver only within <strong>{POLICY.deliveryArea}</strong>. This address doesn&apos;t look
+                like it&apos;s in {POLICY.deliveryArea} — orders outside the city are cancelled and fully refunded.
+              </span>
+            </div>
+          )}
 
           <Card title="Billing Address">
             <label className="flex items-center gap-2.5 text-sm text-neutral-700">

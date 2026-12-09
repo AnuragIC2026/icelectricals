@@ -19,12 +19,12 @@ export const BUSINESS = {
   // Home page h1 (CategoryOverview.jsx uses this too, so page and prerender match).
   homeHeading: "IC Electricals – Crompton, BLDC Fans & Electricals in Guwahati",
   homeIntro:
-    "Your go-to destination in Guwahati for genuine Crompton and other top-brand BLDC fans, ceiling fans, water heaters, LED lights and home appliances. Supplying certified, energy-efficient solutions for homes, residential complexes, architects and commercial projects across Assam.",
+    "Your go-to destination in Guwahati for genuine Crompton and other top-brand BLDC fans, ceiling fans, water heaters, LED lights and home appliances. Supplying certified, energy-efficient solutions for homes, residential complexes, architects and commercial projects across Guwahati.",
   description:
-    "IC Electricals is an online electrical and home appliance store delivering across Guwahati and Assam, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
+    "IC Electricals is an online electrical and home appliance store delivering across Guwahati, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
   phone: CONTACT.phoneIntl,
   email: CONTACT.email,
-  areaServed: ["Guwahati", "Assam", "North-East India"],
+  areaServed: ["Guwahati"],
 };
 
 const MAX_DESC = 158;
@@ -61,11 +61,11 @@ function brandOf(name = "") {
 const CATEGORY_SEO = {
   fans: {
     title: "Ceiling Fans, BLDC Fans & Table Fans in Guwahati",
-    description: "Buy ceiling fans, energy-saving BLDC fans and table fans in Guwahati — Crompton and other top brands at the best price, with delivery across Assam.",
+    description: "Buy ceiling fans, energy-saving BLDC fans and table fans in Guwahati — Crompton and other top brands at the best price, with home delivery in Guwahati.",
   },
   "ceiling-fans": {
     title: "Ceiling Fans & BLDC Fans in Guwahati – Price",
-    description: "Shop ceiling fans and BLDC (energy-saving) fans in Guwahati — decorative, high-speed and remote-controlled models from Crompton and more. Best prices, delivery across Assam.",
+    description: "Shop ceiling fans and BLDC (energy-saving) fans in Guwahati — decorative, high-speed and remote-controlled models from Crompton and more. Best prices, home delivery in Guwahati.",
   },
   "table-fans": {
     title: "Table Fans in Guwahati – Price",
@@ -73,7 +73,7 @@ const CATEGORY_SEO = {
   },
   "water-heaters": {
     title: "Water Heaters & Geysers in Guwahati",
-    description: "Buy geysers and water heaters in Guwahati — storage, instant and immersion rods from Crompton and other top brands, at the best price with delivery across Assam.",
+    description: "Buy geysers and water heaters in Guwahati — storage, instant and immersion rods from Crompton and other top brands, at the best price with home delivery in Guwahati.",
   },
   "storage-heaters": {
     title: "Storage Water Heaters (Geysers) in Guwahati",
@@ -105,7 +105,7 @@ const CATEGORY_SEO = {
   },
   "air-coolers": {
     title: "Air Coolers in Guwahati – Desert, Tower & Personal",
-    description: "Buy air coolers in Guwahati — desert, tower and personal coolers from Crompton and other top brands, at the best price with delivery across Assam.",
+    description: "Buy air coolers in Guwahati — desert, tower and personal coolers from Crompton and other top brands, at the best price with home delivery in Guwahati.",
   },
   coolers: {
     title: "Coolers in Guwahati – Desert, Tower & Personal",
@@ -259,7 +259,7 @@ export function productMeta(siteUrl, product) {
       [
         `Buy ${product.name} in Guwahati at ${inr(price)}${save ? ` (MRP ${inr(mrp)}, save ${save}%)` : ""}.`,
         specs ? `${specs}.` : "",
-        `${product.stock > 0 ? "In stock" : "Currently out of stock"} at ${BUSINESS.name} — delivery in Guwahati & across Assam.`,
+        `${product.stock > 0 ? "In stock" : "Currently out of stock"} at ${BUSINESS.name} — home delivery in Guwahati.`,
       ]
         .filter(Boolean)
         .join(" ")
@@ -309,6 +309,13 @@ export function productMeta(siteUrl, product) {
     crumbs,
   };
 }
+
+/** Policy pages (Privacy, Terms, Delivery & Returns): indexable, plain titles. */
+export function policyMeta(title, path, description) {
+  return { title: `${title} | ${BUSINESS.name}`, description: clip(description), path, type: "website", jsonLd: [] };
+}
+
+export const POLICY_PATHS = ["/shipping-policy", "/privacy-policy", "/terms"];
 
 /** Pages that must not appear in Google: cart, checkout, account, search… */
 export function privateMeta(title, path) {

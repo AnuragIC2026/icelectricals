@@ -1821,3 +1821,17 @@ Backend commits 9761a2d + fcf4acc — **run `npm run db:migrate`** (007, 008).
   1 pt = Rs 1, never the whole bill; cancel/refund returns used points and takes
   back earned ones. Wallet: Account -> IC Points (src/pages/account/PointsWallet.jsx).
   Rules: backend src/config/points.js (frontend mirror src/config/points.js).
+
+## Policy pages + Guwahati-only delivery (2026-12-09)
+
+- Privacy Policy (/privacy-policy), Terms of Service (/terms), Delivery &
+  Returns (/shipping-policy; /return-policy redirects to its #returns
+  section) — src/pages/legal/*, shared layout components/legal/PolicyPage.jsx.
+- Facts in src/config/legal.js: legal name, GSTIN, registered address (Terms
+  page "Legal information" box only), grievance officer (NAME STILL TO ADD),
+  delivery area/time, fees, 7-day returns, refund timeline. No partner names
+  anywhere on the site (by request).
+- Delivery is Guwahati only: site wording updated; checkout warns (does not
+  block) when the address isn't Guwahati (PIN 7810xx / city). Backend doesn't
+  enforce the area yet.
+- Footer: street address removed; copyright shows legal name + GSTIN.

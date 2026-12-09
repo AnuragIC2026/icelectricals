@@ -157,7 +157,7 @@ console.log("tiles:", tiles.map((t) => ({ name: t.name, slug: t.slug })));
                 {" Architects"}
               </h3>
               <p className="font-body-lg text-body-md sm:text-body-lg text-text-muted mt-4 leading-relaxed">
-                Immediate billing with GST invoicing and direct bulk dispatch across all North-East states.
+                Immediate billing with GST invoicing and direct bulk supply across Guwahati.
               </p>
 
               <div className="flex flex-wrap gap-3 mt-6">

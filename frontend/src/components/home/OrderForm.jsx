@@ -83,7 +83,7 @@ export default function OrderForm() {
                 <div className="min-w-0">
                   <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Delivery</span>
                   <span className="mt-1 block font-title-md text-title-md font-medium text-primary">
-                    Online store — delivering across Guwahati &amp; Assam
+                    Online store — home delivery across Guwahati
                   </span>
                 </div>
               </div>
@@ -207,7 +207,7 @@ export default function OrderForm() {
                 Direct Support &amp; Services
               </h3>
               <p className="mt-1 font-body-md text-body-md text-text-muted">
-                Prompt assistance, warranty registrations, and certified technical deployments across Guwahati and Assam.
+                Prompt assistance, warranty registrations, and certified technical deployments across Guwahati.
               </p>
             </div>
             {/* <span className="rounded-full bg-surface-container px-4 py-1.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">

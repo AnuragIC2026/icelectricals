@@ -13,11 +13,9 @@ export default function TopRibbon() {
             </span>
             {" "}
             <span className="text-text-secondary font-medium">
-              {"Guwahati "}
+              {"Guwahati Direct Stock "}
               &amp;
-              {" North-East Assam Direct Dealer Stock "}
-              &amp;
-              {" B2B Wholesale Despatch"}
+              {" B2B Wholesale Supply"}
             </span>
           </div>
           <div className="flex items-center gap-4 text-text-muted">

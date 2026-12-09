@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/layout/Layout.jsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 import Home from "./pages/Home.jsx";
@@ -21,6 +21,9 @@ import PointsWallet from "./pages/account/PointsWallet.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import OrderSuccess from "./pages/OrderSuccess.jsx";
 import ComingSoon, { NotFound } from "./pages/ComingSoon.jsx";
+import PrivacyPolicy from "./pages/legal/PrivacyPolicy.jsx";
+import Terms from "./pages/legal/Terms.jsx";
+import DeliveryReturns from "./pages/legal/DeliveryReturns.jsx";
 
 export default function App() {
   return (
@@ -67,10 +70,10 @@ export default function App() {
         <Route path="/about" element={<ComingSoon title="About Us" />} />
         <Route path="/contact" element={<ComingSoon title="Contact Us" />} />
         <Route path="/faq" element={<ComingSoon title="FAQ" />} />
-        <Route path="/shipping-policy" element={<ComingSoon title="Shipping & Delivery Policy" />} />
-        <Route path="/return-policy" element={<ComingSoon title="Return & Refund Policy" />} />
-        <Route path="/privacy-policy" element={<ComingSoon title="Privacy Policy" />} />
-        <Route path="/terms" element={<ComingSoon title="Terms & Conditions" />} />
+        <Route path="/shipping-policy" element={<DeliveryReturns />} />
+        <Route path="/return-policy" element={<Navigate to="/shipping-policy#returns" replace />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

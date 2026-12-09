@@ -41,6 +41,7 @@ import {
   productMeta,
   effectivePrice,
   DISALLOWED_PATHS,
+  POLICY_PATHS,
 } from "../src/seo/meta.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -233,7 +234,7 @@ const addUrl = (path, lastmod, priority) =>
 <p class="mt-3">${esc(BUSINESS.homeIntro)}</p>
 <h2 class="mt-8 text-xl font-semibold">Shop by category</h2>
 <ul>${topCategories.map((c) => `<li><a href="${href(`/category/${c.slug}`)}">${esc(c.name)}</a></li>`).join("")}</ul>
-<p class="mt-8">Online store delivering across Guwahati &amp; Assam · <a href="tel:${esc(BUSINESS.phone.replace(/-/g, ""))}">${esc(BUSINESS.phone)}</a></p>`
+<p class="mt-8">Online store — home delivery across Guwahati · <a href="tel:${esc(BUSINESS.phone.replace(/-/g, ""))}">${esc(BUSINESS.phone)}</a></p>`
       )
     )
   );
@@ -279,7 +280,7 @@ for (const p of products) {
       wrap(
         `${crumbsHtml(meta.crumbs)}<h1 class="text-3xl font-bold">${esc(p.name)}</h1>
 <p class="mt-3 text-2xl font-bold">${inr(effectivePrice(p))}${Number(p.price) > effectivePrice(p) ? ` <s class="text-base font-normal">${inr(p.price)}</s>` : ""}</p>
-<p>${p.stock > 0 ? "In stock" : "Out of stock"} · Delivery across Assam from ${esc(BUSINESS.name)}, Guwahati</p>
+<p>${p.stock > 0 ? "In stock" : "Out of stock"} · Home delivery in Guwahati from ${esc(BUSINESS.name)}</p>
 ${p.description ? `<p class="mt-4">${esc(p.description)}</p>` : `<p class="mt-4">${esc(meta.description)}</p>`}
 ${specs.length ? `<h2 class="mt-6 text-xl font-semibold">Specifications</h2><table>${specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>` : ""}
 ${(p.related || []).length ? `<h2 class="mt-6 text-xl font-semibold">Related products</h2>${productLinks(p.related)}` : ""}`
@@ -288,6 +289,9 @@ ${(p.related || []).length ? `<h2 class="mt-6 text-xl font-semibold">Related pro
   );
   addUrl(meta.path, p.updated_at, "0.9");
 }
+
+// Policy pages: no prerendered HTML (served by the app), but listed for crawlers.
+for (const path of POLICY_PATHS) addUrl(path, today, "0.3");
 
 // sitemap.xml + robots.txt
 writeFileSync(

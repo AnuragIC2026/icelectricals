@@ -14,7 +14,7 @@ export default function Footer() {
                
               </div>
               <p className="font-body-md text-body-md text-on-primary-container max-w-md">
-                Premier authorized channel partner for Crompton consumer electricals, heavy-duty ventilation, smart lighting, and water heating solutions serving commercial and residential requirements across Guwahati and North-East India.
+                Online store for Crompton and other top brands — fans and BLDC fans, lighting, water heaters and home appliances — serving homes and businesses across Guwahati.
               </p>
               <div className="flex items-center gap-space-sm pt-space-xs">
                 <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary hover:bg-secondary transition-colors cursor-pointer">
@@ -99,7 +99,7 @@ export default function Footer() {
                   <span className="material-symbols-outlined text-[18px] text-secondary-container flex-shrink-0 mt-0.5">
                     local_shipping
                   </span>
-                  <span className="">Online store — delivering across Guwahati &amp; Assam</span>
+                  <span className="">Online store — home delivery across Guwahati</span>
                 </p>
                 <p className="flex items-center gap-space-xs">
                   <span className="material-symbols-outlined text-[18px] text-secondary-container flex-shrink-0">
@@ -122,7 +122,7 @@ export default function Footer() {
           </div>
           <div className="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-body-sm font-body-sm text-on-primary-container">
             <p className="">
-              © 2026 IC Electricals. All rights reserved. Authorized Distributor of Crompton Greaves Consumer Electricals Ltd.
+              © 2026 IC Electricals and Appliances. All rights reserved. GSTIN 18AAKFI5815P1ZP
             </p>
             <div className="flex items-center gap-space-md">
               <Link to={ROUTES["privacy-policy"]} className="hover:text-on-primary transition-colors">
