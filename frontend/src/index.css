@@ -97,3 +97,9 @@
     .menu-fade, .menu-drop, .menu-stagger { animation: none; }
   }
 }
+
+/* Announcement bar: gentle fade when the message changes (skipped for prefers-reduced-motion). */
+@keyframes ic-fade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
