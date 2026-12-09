@@ -11,6 +11,8 @@ import OrderTotals from "../components/orders/OrderTotals.jsx";
 import Breadcrumbs from "../components/shop/Breadcrumbs.jsx";
 import Button from "../components/ui/Button.jsx";
 import Icon from "../components/ui/Icon.jsx";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
@@ -55,6 +57,7 @@ function Card({ title, children }) {
 }
 
 export default function Checkout() {
+  useSeo(privateMeta("Checkout", "/checkout"));
   const navigate = useNavigate();
   const { items, subtotal, itemCount, cartLoading, clearCart } = useCart();
   const { user } = useAuth();

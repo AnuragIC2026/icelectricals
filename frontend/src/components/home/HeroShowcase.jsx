@@ -103,10 +103,11 @@ export default function HeroShowcase() {
                     500W Powertron Motor
                   </span> */}
                 </div>
-                <h1 className={headline}>
+                {/* h2, not h1: the page's single h1 is the business heading below the slider. */}
+                <h2 className={headline}>
                   Crompton Ameo Neo <br className="hidden sm:block" />
                   <span className="text-secondary-fixed">3 Jar Mixer Grinder</span>
-                </h1>
+                </h2>
                 <p className={`${paragraph} line-clamp-3 sm:line-clamp-none`}>
                   Engineered with heavy-duty copper-wound motors and leak-tight stainless steel jars. Precision grinding for authentic culinary textures with built-in overload protection.
                 </p>
@@ -217,7 +218,7 @@ export default function HeroShowcase() {
               <div className={imgCol}>
                 <div className={`${glow} bg-secondary-container/20`}></div>
                 <div className="relative w-full max-w-md rounded-2xl bg-surface-card p-2.5 shadow-2xl sm:p-4">
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt="Crompton ActivHot Kettle"
                     className={`${imgHeight} rounded-xl object-contain`}
                     src="https://anuragtraders.com/wp-content/uploads/ActivHot-Cool-Touch-Electric-Kettle-1.webp"
@@ -259,7 +260,7 @@ export default function HeroShowcase() {
               </div>
               <div className={imgCol}>
                 <div className="relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl lg:max-w-none">
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt="Crompton Grandeur Fan Collection Banner"
                     className={`${imgHeight} rounded-2xl object-top object-cover`}
                     src="https://anuragtraders.com/wp-content/uploads/Category-Brochure-Download.webp" />
@@ -297,7 +298,7 @@ export default function HeroShowcase() {
               </div>
               <div className={imgCol}>
                 <div className="relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl lg:max-w-none">
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt="Crompton Storage Water Heater"
                     className={`${imgHeight} rounded-2xl object-top object-cover`}
                     src="https://anuragtraders.com/wp-content/uploads/Water-Heater-BG.webp" />

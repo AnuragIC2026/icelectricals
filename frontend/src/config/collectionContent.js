@@ -4,8 +4,8 @@
 // counts and "from" prices) come from the API. A subcategory with no entry here
 // (for example one added later in the admin panel) still renders, falling back
 // to its own name/description and a gradient tile.
-import ceilingFanImage from "../assets/images/ceiling-fan-cover.png";
-import tableFanImage from "../assets/images/table-fan-cover.png";
+import ceilingFanImage from "../assets/images/ceiling-fan-cover.webp";
+import tableFanImage from "../assets/images/table-fan-cover.webp";
 
 
 

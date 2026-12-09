@@ -7,8 +7,11 @@ import OrderTotals from "../components/orders/OrderTotals.jsx";
 import RazorpayPayButton from "../components/orders/RazorpayPayButton.jsx";
 import Button from "../components/ui/Button.jsx";
 import Icon from "../components/ui/Icon.jsx";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 
 export default function OrderSuccess() {
+  useSeo(privateMeta("Order Placed", "/order-success"));
   const { orderId } = useParams();
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);

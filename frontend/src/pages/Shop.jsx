@@ -5,6 +5,8 @@ import FilterSidebar from "../components/shop/FilterSidebar.jsx";
 import SortBar from "../components/shop/SortBar.jsx";
 import ProductGrid from "../components/shop/ProductGrid.jsx";
 import { useProductFilters } from "../hooks/useProductFilters.js";
+import { useSeo, SITE_URL } from "../seo/Seo.jsx";
+import { shopMeta } from "../seo/meta.js";
 
 const FILTER_TITLES = {
   sale: "On Sale",
@@ -13,6 +15,7 @@ const FILTER_TITLES = {
 };
 
 export default function Shop() {
+  useSeo(shopMeta(SITE_URL));
   const [searchParams] = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const filterShortcut = searchParams.get("filter");

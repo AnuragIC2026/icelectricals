@@ -7,8 +7,11 @@ import { useWishlist } from "../context/WishlistContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { formatPrice } from "../utils/formatPrice.js";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 
 export default function Wishlist() {
+  useSeo(privateMeta("Your Wishlist", "/wishlist"));
   const { items, removeItem } = useWishlist();
   const { addItem } = useCart();
   const { isAuthenticated } = useAuth();

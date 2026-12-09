@@ -7,10 +7,13 @@ import SortBar from "../components/shop/SortBar.jsx";
 import ProductGrid from "../components/shop/ProductGrid.jsx";
 import { useProductFilters } from "../hooks/useProductFilters.js";
 import { useCategories } from "../context/CategoriesContext.jsx";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 
 const POPULAR_SEARCHES = ["Headphones", "Running shoes", "Face serum", "Backpack", "Smart watch"];
 
 export default function Search() {
+  useSeo(privateMeta("Search", "/search"));
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const filters = useProductFilters();
   const { categories } = useCategories();

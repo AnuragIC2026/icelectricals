@@ -1,6 +1,8 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { useSeo } from "../../seo/Seo.jsx";
+import { privateMeta } from "../../seo/meta.js";
 
 const NAV_ITEMS = [
   { to: "/account/profile", label: "Profile", icon: "user" },
@@ -9,6 +11,7 @@ const NAV_ITEMS = [
 ];
 
 export default function AccountLayout() {
+  useSeo(privateMeta("My Account", "/account"));
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 

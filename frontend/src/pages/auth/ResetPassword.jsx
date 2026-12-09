@@ -6,8 +6,11 @@ import { detailsToFieldErrors } from "../../utils/formErrors.js";
 import TextField from "../../components/ui/TextField.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { useSeo } from "../../seo/Seo.jsx";
+import { privateMeta } from "../../seo/meta.js";
 
 export default function ResetPassword() {
+  useSeo(privateMeta("Reset Password", "/reset-password"));
   const { resetPassword } = useAuth();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") || "";

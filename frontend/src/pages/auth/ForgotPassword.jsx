@@ -4,8 +4,11 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import TextField from "../../components/ui/TextField.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { useSeo } from "../../seo/Seo.jsx";
+import { privateMeta } from "../../seo/meta.js";
 
 export default function ForgotPassword() {
+  useSeo(privateMeta("Forgot Password", "/forgot-password"));
   const { forgotPassword } = useAuth();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);

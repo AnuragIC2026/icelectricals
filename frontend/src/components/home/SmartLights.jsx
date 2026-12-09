@@ -106,7 +106,7 @@ console.log("tiles:", tiles.map((t) => ({ name: t.name, slug: t.slug })));
                 </div>
               </div>
               <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-full lg:min-h-[22rem] overflow-hidden">
-                <img alt="Home lighting" className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-700" src="https://anuragtraders.com/wp-content/uploads/Lights-Main-Banner.webp" />
+                <img loading="lazy" decoding="async" alt="Crompton LED lighting for homes" className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-700" src="https://anuragtraders.com/wp-content/uploads/Lights-Main-Banner.webp" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-transparent to-transparent lg:block hidden"></div>
               </div>
             </div>

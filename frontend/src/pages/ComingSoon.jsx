@@ -1,6 +1,11 @@
+import { useLocation } from "react-router-dom";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 import Button from "../components/ui/Button.jsx";
 
 export default function ComingSoon({ title = "Coming soon" }) {
+  // Placeholder pages stay out of Google until they have real content.
+  useSeo(privateMeta(title, useLocation().pathname));
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-24 sm:px-6 lg:px-8">
       <div className="max-w-lg">
@@ -18,6 +23,7 @@ export default function ComingSoon({ title = "Coming soon" }) {
 }
 
 export function NotFound() {
+  useSeo(privateMeta("Page not found", useLocation().pathname));
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-24 sm:px-6 lg:px-8">
       <div className="max-w-lg">

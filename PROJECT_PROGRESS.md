@@ -1783,3 +1783,23 @@ assumptions, but Vite 5 and this Express setup both support Node 18+).
   optional IP/password lock).
 - Cross-links use `VITE_STORE_URL` / `VITE_ADMIN_URL` (`src/config/sites.js`).
 - Backend `CORS_ORIGIN` must list the admin origin too.
+
+## SEO + mobile pass (2026-12-09)
+
+- `src/seo/meta.js` (shared, pure) + `src/seo/Seo.jsx` (`useSeo`) on every
+  store page; private pages noindex; demo builds noindex everything.
+- `scripts/prerender-seo.mjs` runs after `vite build`: prerendered HTML per
+  public page (`/product/<slug>.html` etc.), `app.html` = untouched SPA shell,
+  `sitemap.xml`, `robots.txt`. `.htaccess` serves `/x` from `/x.html` when it
+  exists, otherwise `app.html`. Safe to re-run; degrades gracefully if the
+  API is down.
+- Home page h1 is now the business heading (slider headline demoted to h2).
+- Fan banners PNG→WebP: 11 MB → 110 KB. Below-the-fold images lazy-loaded.
+  Product gallery shows a placeholder when a product has no photo.
+- `public/og-image.jpg` (share preview), `logo.png`, `apple-touch-icon.png`.
+- Mobile audit (360/390/768 px, all store + admin pages): no horizontal
+  overflow. Admin tables scroll sideways on phones (by design).
+- TODO for SEO: real product photos + descriptions (seed has none), real
+  About/Contact pages (currently noindex placeholders), Google Business
+  Profile + Search Console, backend-generated sitemap so new products appear
+  without a rebuild.

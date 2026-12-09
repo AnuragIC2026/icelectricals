@@ -18,6 +18,8 @@ import { optionsMatch } from "../utils/cartOptions.js";
 import { applyVariantPrice } from "../utils/variantPricing.js";
 import { useCart } from "../context/CartContext.jsx";
 import { useWishlist } from "../context/WishlistContext.jsx";
+import { useSeo, SITE_URL, rawProduct } from "../seo/Seo.jsx";
+import { productMeta, privateMeta } from "../seo/meta.js";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -46,6 +48,14 @@ export default function ProductDetail() {
       cancelled = true;
     };
   }, [slug]);
+
+  useSeo(
+    product
+      ? productMeta(SITE_URL, rawProduct(product))
+      : notFound
+        ? privateMeta("Product not found", `/product/${slug}`)
+        : null
+  );
 
   if (loading) {
     return (

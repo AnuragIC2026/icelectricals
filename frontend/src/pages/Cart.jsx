@@ -8,11 +8,14 @@ import OrderTotals from "../components/orders/OrderTotals.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { api } from "../services/api.js";
 import { formatPrice } from "../utils/formatPrice.js";
+import { useSeo } from "../seo/Seo.jsx";
+import { privateMeta } from "../seo/meta.js";
 
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
 export default function Cart() {
+  useSeo(privateMeta("Your Cart", "/cart"));
   const { items, updateQuantity, removeItem, subtotal, itemCount } = useCart();
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null); // { code, discount }

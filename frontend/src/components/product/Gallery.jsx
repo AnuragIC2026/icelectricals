@@ -3,9 +3,20 @@ import Icon from "../ui/Icon.jsx";
 
 // showThumbnails: keep the thumbnail strip visible even when there is only one
 // image (used for color variants, which often have a single photo each).
-export default function Gallery({ images, alt, showThumbnails = false }) {
+export default function Gallery({ images = [], alt, showThumbnails = false }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  images = images.filter(Boolean);
   const active = images[activeIndex] || images[0];
+
+  // No photo uploaded yet: a tidy placeholder instead of a broken image.
+  if (!active) {
+    return (
+      <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-2xl bg-surface-container-low text-neutral-400">
+        <Icon name="bolt" className="text-[56px]" />
+        <span className="text-sm font-medium">Photo coming soon</span>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -13,6 +24,10 @@ export default function Gallery({ images, alt, showThumbnails = false }) {
         <img
           src={active}
           alt={alt}
+          width="800"
+          height="800"
+          decoding="async"
+          fetchpriority="high"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <span className="pointer-events-none absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-neutral-600 opacity-0 transition-opacity group-hover:opacity-100">

@@ -51,6 +51,25 @@ The admin build contains only the admin panel (routes at its root:
 `/login`, `/dashboard`, `/orders`…) and the store build contains no admin
 code. Local: `npm run dev` (store, :5173) and `npm run dev:admin` (admin, :5174).
 
+## SEO
+
+- **Per page in the browser:** `src/seo/Seo.jsx` (`useSeo(...)` in every
+  store page) sets title, description, canonical, Open Graph/Twitter and
+  JSON-LD (ElectronicsStore, WebSite, Product, BreadcrumbList). Cart,
+  checkout, account, search and placeholder pages are `noindex`.
+- **At build time:** `npm run build` also runs `scripts/prerender-seo.mjs`,
+  which reads the catalogue from the live API and writes real HTML for the
+  home page, `/shop`, every category and every product (so Google, WhatsApp
+  and Facebook see the right title, price and content without JavaScript),
+  plus `sitemap.xml` and `robots.txt`.
+- **Rebuild + re-upload after adding or editing products**, or new products
+  won't have SEO pages / sitemap entries. (Or run `npm run seo` against an
+  existing `dist/`.)
+- All SEO wording and the business name/address/phone live in
+  `src/seo/meta.js`. Keep NAP identical to the Google Business Profile.
+- After launch: submit `https://icelectricalsguwahati.com/sitemap.xml` in
+  Google Search Console.
+
 ## Deploying the frontend to Hostinger
 
 1. Deploy the backend first (see the backend repo's README), e.g. at
@@ -62,7 +81,8 @@ code. Local: `npm run dev` (store, :5173) and `npm run dev:admin` (admin, :5174)
    VITE_ADMIN_URL=https://admin.icelectricalsguwahati.com
    VITE_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
    ```
-3. `npm ci && npm run build:all`
+3. `npm ci && npm run build:all` (the backend must be reachable — the build
+   pulls the product list from it to generate SEO pages and the sitemap)
 4. hPanel → Domains → **Subdomains**: create `admin`. Note its folder
    (e.g. `public_html/admin` or `domains/admin.icelectricalsguwahati.com/public_html`).
 5. Upload the **contents** of `dist/` (including hidden `.htaccess`) to the

@@ -28,11 +28,12 @@ export default function CategoryOverview() {
             <span className="w-2 h-2 rounded-full bg-discount-emerald animate-pulse"></span>
             {" Authorized Crompton Hub Guwahati"}
           </div>
-          <h2 className="font-headline-lg text-headline-lg text-primary max-w-full">
-            IC Electricals | Crompton Electrical Distributors
-          </h2>
+          {/* The home page's single h1 — keep the main keywords (Crompton, distributor, Guwahati) in it. */}
+          <h1 className="font-headline-lg text-headline-lg text-primary max-w-full">
+            IC Electricals | Authorised Crompton Distributor in Guwahati
+          </h1>
           <p className="font-body-lg text-body-lg text-text-secondary max-w-4xl mt-2">
-            Your go-to destination for authentic Crompton Electrical Distributors in Guwahati. Supplying certified, energy-efficient solutions for residential complexes, architects, and commercial projects across Assam.
+            Your go-to destination for genuine Crompton fans, water heaters, lights and appliances in Guwahati. Supplying certified, energy-efficient solutions for residential complexes, architects, and commercial projects across Assam.
           </p>
           {/* Category Discovery Grid — real categories */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 w-full mt-8">

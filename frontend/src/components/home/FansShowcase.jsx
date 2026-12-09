@@ -67,7 +67,7 @@ export default function FansShowcase() {
             </div>
             <div className="lg:col-span-6 min-w-0">
               <div className="relative rounded-2xl overflow-hidden shadow-md">
-                <img alt="Impart Grandeu" className="w-full h-56 sm:h-72 lg:h-[22rem] object-cover object-top" src="https://anuragtraders.com/wp-content/uploads/Crompton-Silent-Pro-Blossom-Smart-Fan-DB-7-1.webp" />
+                <img loading="lazy" decoding="async" alt="Crompton ceiling fan with LED light — Grandeur collection" className="w-full h-56 sm:h-72 lg:h-[22rem] object-cover object-top" src="https://anuragtraders.com/wp-content/uploads/Crompton-Silent-Pro-Blossom-Smart-Fan-DB-7-1.webp" />
               </div>
             </div>
           </div>

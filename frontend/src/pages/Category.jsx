@@ -9,6 +9,8 @@ import Icon from "../components/ui/Icon.jsx";
 import { useProductFilters } from "../hooks/useProductFilters.js";
 import { fetchCategoryBySlug } from "../services/catalogApi.js";
 import { useCategories } from "../context/CategoriesContext.jsx";
+import { useSeo, SITE_URL, rawCategory } from "../seo/Seo.jsx";
+import { categoryMeta, privateMeta } from "../seo/meta.js";
 
 export default function Category() {
   const { slug } = useParams();
@@ -39,6 +41,14 @@ export default function Category() {
       cancelled = true;
     };
   }, [slug]);
+
+  useSeo(
+    category
+      ? categoryMeta(SITE_URL, rawCategory(category))
+      : notFound
+        ? privateMeta("Category not found", `/category/${slug}`)
+        : null
+  );
 
   if (loading) {
     return (

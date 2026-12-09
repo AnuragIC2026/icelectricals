@@ -11,9 +11,12 @@ import HomeAppliances from "../components/home/HomeAppliances.jsx";
 import SmartLights from "../components/home/SmartLights.jsx";
 import ValuePillars from "../components/home/ValuePillars.jsx";
 import OrderForm from "../components/home/OrderForm.jsx";
+import { useSeo, SITE_URL } from "../seo/Seo.jsx";
+import { homeMeta } from "../seo/meta.js";
 
 // Home page = the reference design (code.html), section for section.
 export default function Home() {
+  useSeo(homeMeta(SITE_URL));
   const { hash } = useLocation();
 
   // Header/footer links like /#fans-showcase: React Router doesn't scroll to hashes by itself.

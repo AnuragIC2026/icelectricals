@@ -56,7 +56,7 @@ export default function HomeAppliances() {
             </div>
             <div className="lg:col-span-5 min-w-0">
               <div className="rounded-2xl overflow-hidden">
-                <img alt="Crompton Brio Dry Iron & Home Care Application" className="w-full h-56 sm:h-72 lg:h-[22rem] object-cover" src="https://anuragtraders.com/wp-content/uploads/Home-Applications-Slide-Banner.webp" />
+                <img loading="lazy" decoding="async" alt="Crompton Brio Dry Iron & Home Care Application" className="w-full h-56 sm:h-72 lg:h-[22rem] object-cover" src="https://anuragtraders.com/wp-content/uploads/Home-Applications-Slide-Banner.webp" />
               </div>
             </div>
           </div>

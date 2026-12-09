@@ -11,17 +11,31 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Single-page app: send every unknown path to index.html so React Router
-  # handles /shop, /product/..., /account/... on refresh or direct visit.
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^(index|app)\.html$ - [L]
+
+  # SEO pages written at build time by scripts/prerender-seo.mjs:
+  # /product/abc is served from /product/abc.html (real title, meta, content).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
+
+  # Every other path (/cart, /account/...) loads the app shell; React Router
+  # takes it from there. app.html is the plain shell; index.html is the
+  # prerendered home page (used only if app.html is missing).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/app.html -f
+  RewriteRule . /app.html [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -29,8 +43,8 @@ Options -Indexes
   <FilesMatch "\.(js|css|png|jpe?g|webp|svg|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  # index.html must always be fresh so new deploys show up immediately.
-  <FilesMatch "^index\.html$">
+  # HTML must always be fresh so new deploys and price changes show up immediately.
+  <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
