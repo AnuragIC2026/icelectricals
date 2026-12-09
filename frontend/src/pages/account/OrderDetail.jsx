@@ -7,6 +7,7 @@ import OrderTotals from "../../components/orders/OrderTotals.jsx";
 import RazorpayPayButton from "../../components/orders/RazorpayPayButton.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { POINTS_NAME } from "../../config/points.js";
 
 export default function OrderDetail() {
   const { id } = useParams();
@@ -126,6 +127,13 @@ export default function OrderDetail() {
             </p>
           </div>
         )}
+
+        {Number(order.points_earned) > 0 && (
+          <p className="mt-4 flex items-center gap-1.5 border-t border-neutral-100 pt-4 text-sm font-semibold text-emerald-600">
+            <Icon name="points" className="text-[16px] text-amber-500" />
+            You earned {order.points_earned} {POINTS_NAME} on this order
+          </p>
+        )}
       </div>
 
       <RazorpayPayButton order={order} onPaid={setOrder} />
@@ -137,6 +145,7 @@ export default function OrderDetail() {
           subtotal={order.subtotal}
           discount={order.discount}
           shipping={order.shipping_fee}
+          pointsRedeemed={Number(order.points_redeemed) || 0}
           total={order.total}
         />
       </div>

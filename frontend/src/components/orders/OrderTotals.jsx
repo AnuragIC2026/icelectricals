@@ -1,6 +1,8 @@
 import { formatPrice } from "../../utils/formatPrice.js";
 
-export default function OrderTotals({ subtotal, discount = 0, shipping = 0, total }) {
+import { POINTS_NAME } from "../../config/points.js";
+
+export default function OrderTotals({ subtotal, discount = 0, shipping = 0, pointsRedeemed = 0, total }) {
   return (
     <div className="space-y-2.5 text-sm">
       <div className="flex justify-between text-neutral-600">
@@ -17,6 +19,12 @@ export default function OrderTotals({ subtotal, discount = 0, shipping = 0, tota
         <span>Shipping</span>
         <span className="font-medium text-neutral-900">{shipping === 0 ? "Free" : formatPrice(shipping)}</span>
       </div>
+      {pointsRedeemed > 0 && (
+        <div className="flex justify-between text-emerald-600">
+          <span>{POINTS_NAME} used</span>
+          <span className="font-medium">-{formatPrice(pointsRedeemed)}</span>
+        </div>
+      )}
       <div className="flex justify-between border-t border-neutral-100 pt-2.5 text-base font-bold text-neutral-900">
         <span>Total</span>
         <span>{formatPrice(total)}</span>

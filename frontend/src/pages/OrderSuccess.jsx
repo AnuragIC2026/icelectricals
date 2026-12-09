@@ -9,6 +9,7 @@ import Button from "../components/ui/Button.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
+import { POINTS_NAME, pointsFor } from "../config/points.js";
 
 export default function OrderSuccess() {
   useSeo(privateMeta("Order Placed", "/order-success"));
@@ -99,6 +100,13 @@ export default function OrderSuccess() {
             </p>
           </div>
         )}
+
+        {pointsFor(Number(order.total) - Number(order.shipping_fee)) > 0 && (
+          <p className="mt-4 flex items-center gap-1.5 border-t border-neutral-100 pt-4 text-sm text-neutral-600">
+            <Icon name="points" className="text-[16px] text-amber-500" />
+            You&apos;ll earn <strong className="mx-1">{pointsFor(Number(order.total) - Number(order.shipping_fee))} {POINTS_NAME}</strong> when this order is delivered.
+          </p>
+        )}
       </div>
 
       <RazorpayPayButton order={order} onPaid={setOrder} className="mt-6" />
@@ -112,6 +120,7 @@ export default function OrderSuccess() {
           subtotal={order.subtotal}
           discount={order.discount}
           shipping={order.shipping_fee}
+          pointsRedeemed={Number(order.points_redeemed) || 0}
           total={order.total}
         />
       </div>

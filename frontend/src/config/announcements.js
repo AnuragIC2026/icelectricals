@@ -17,6 +17,11 @@ export const ANNOUNCEMENTS = [
     link: { label: "Shop now", to: "/shop" },
   },
   {
+    icon: "stars",
+    text: "Earn IC Points on every order — 1 point = ₹1 off your next one",
+    link: { label: "How it works", to: "/account/points" },
+  },
+  {
     icon: "local_shipping",
     text: "Free delivery in Guwahati on orders above ₹999",
     link: { label: "Shop now", to: "/shop" },

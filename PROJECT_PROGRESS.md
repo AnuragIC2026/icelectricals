@@ -1803,3 +1803,21 @@ assumptions, but Vite 5 and this Express setup both support Node 18+).
   About/Contact pages (currently noindex placeholders), Google Business
   Profile + Search Console, backend-generated sitemap so new products appear
   without a rebuild.
+
+## Offers, GST invoice, IC Points (2026-12-09)
+
+Backend commits 9761a2d + fcf4acc — **run `npm run db:migrate`** (007, 008).
+
+- **FIRST100**: Rs 100 off orders >= Rs 1500, first order only (coupons.first_order_only;
+  "first" = no paid/COD non-cancelled order yet). Enforced at order creation.
+  Frontend: popup (components/home/FirstOrderPopup.jsx, once per 14 days),
+  top bar, cart hint, "Apply FIRST100" at checkout. Text in src/config/offers.js.
+- **GST invoice (optional)** at checkout: GSTIN (format + checksum, utils/gstin.js
+  front and back) + registered business name -> orders.gstin / gst_business_name.
+  Shown on order pages; admin sees it with CGST+SGST (Assam, 18) vs IGST hint.
+  No automatic invoice PDF yet — needs seller GSTIN + product HSN/GST rates.
+- **IC Points**: points_ledger (append-only). Earn 1 pt per Rs 118 paid excl.
+  delivery when order -> delivered; redeem at checkout min 10, multiples of 10,
+  1 pt = Rs 1, never the whole bill; cancel/refund returns used points and takes
+  back earned ones. Wallet: Account -> IC Points (src/pages/account/PointsWallet.jsx).
+  Rules: backend src/config/points.js (frontend mirror src/config/points.js).

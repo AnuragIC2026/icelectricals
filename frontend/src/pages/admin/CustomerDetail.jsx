@@ -122,6 +122,29 @@ export default function AdminCustomerDetail() {
         </div>
       )}
 
+      {customer.points && (
+        <div className="mt-8 rounded-2xl border border-neutral-200/70 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-400">IC Points balance</p>
+          <p className="mt-1 font-display text-2xl font-bold text-neutral-900">{customer.points.balance}</p>
+          {customer.points.history.length > 0 && (
+            <ul className="mt-3 space-y-1 text-xs text-neutral-500">
+              {customer.points.history.slice(0, 8).map((h) => (
+                <li key={h.id} className="flex justify-between gap-3">
+                  <span className="capitalize">
+                    {h.type}
+                    {h.order_number ? ` · ${h.order_number}` : ""}
+                  </span>
+                  <span className={h.points > 0 ? "font-semibold text-emerald-600" : "font-semibold text-neutral-700"}>
+                    {h.points > 0 ? "+" : ""}
+                    {h.points}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       <h2 className="mt-8 font-display text-base font-bold text-neutral-900">Order history</h2>
 
       {(!customer.orders || customer.orders.length === 0) && (

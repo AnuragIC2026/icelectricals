@@ -17,6 +17,7 @@ import Profile from "./pages/account/Profile.jsx";
 import Addresses from "./pages/account/Addresses.jsx";
 import Orders from "./pages/account/Orders.jsx";
 import OrderDetail from "./pages/account/OrderDetail.jsx";
+import PointsWallet from "./pages/account/PointsWallet.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import OrderSuccess from "./pages/OrderSuccess.jsx";
 import ComingSoon, { NotFound } from "./pages/ComingSoon.jsx";
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="profile" element={<Profile />} />
             <Route path="addresses" element={<Addresses />} />
             <Route path="orders" element={<Orders />} />
+            <Route path="points" element={<PointsWallet />} />
             <Route path="orders/:id" element={<OrderDetail />} />
           </Route>
 

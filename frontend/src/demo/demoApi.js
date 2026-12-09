@@ -12,7 +12,7 @@
  */
 import snapshot from "./snapshot.json";
 
-const STATE_KEY = "ic_demo_state_v2";
+const STATE_KEY = "ic_demo_state_v3";
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
@@ -22,6 +22,7 @@ export const DEMO_ACCOUNTS = {
 };
 
 const R = snapshot.responses;
+const POINTS = { name: "IC Points", rupeesPerPoint: 118, pointValue: 1, minRedeem: 10, redeemStep: 10 };
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const now = () => new Date().toISOString();
 
@@ -75,6 +76,13 @@ function initialState() {
     cart: [],
     wishlist: [],
     nextId: 1000,
+    // IC Points ledger for the demo customer, seeded from their delivered orders.
+    pointsLedger: clone(R["customer GET /orders"].data)
+      .filter((o) => o.status === "delivered")
+      .map((o, i) => ({
+        id: 500 + i, order_id: o.id, order_number: o.order_number, type: "earned", note: "Earned on delivered order",
+        points: Math.floor((Number(o.total) - Number(o.shipping_fee || 0)) / POINTS.rupeesPerPoint), created_at: o.updated_at,
+      })),
   };
 }
 
@@ -97,6 +105,30 @@ const demoHasOrdered = () =>
   state.myOrderList.some((o) => String(o.order_number).startsWith("IC-DEMO") && !["cancelled", "refunded"].includes(o.status));
 
 let state = load();
+
+const pointsBalance = () => state.pointsLedger.reduce((n, e) => n + e.points, 0);
+function addPoints(order, type, points, note) {
+  state.pointsLedger.unshift({ id: ++state.nextId, order_id: order.id, order_number: order.order_number, type, points, note, created_at: now() });
+}
+/** Same rules as the backend's pointsModel.applyStatusChange (demo customer's orders only). */
+function applyPointsForStatus(order, status) {
+  if (!order || order.user_id !== state.profile.id) return;
+  const has = (type) => state.pointsLedger.some((e) => e.order_id === order.id && e.type === type);
+  if (status === "delivered" && !has("earned")) {
+    const earned = Math.floor((Number(order.total) - Number(order.shipping_fee || 0)) / POINTS.rupeesPerPoint);
+    if (earned > 0) {
+      addPoints(order, "earned", earned, "Earned on delivered order");
+      order.points_earned = earned;
+    }
+  }
+  if (status === "cancelled" || status === "refunded") {
+    if (Number(order.points_redeemed) > 0 && !has("refunded")) addPoints(order, "refunded", Number(order.points_redeemed), `Returned — order ${status}`);
+    if (has("earned") && !has("reversed")) {
+      const earned = state.pointsLedger.filter((e) => e.order_id === order.id && e.type === "earned").reduce((n, e) => n + e.points, 0);
+      addPoints(order, "reversed", -earned, `Taken back — order ${status}`);
+    }
+  }
+}
 
 function load() {
   try {
@@ -395,6 +427,9 @@ async function route(method, path, body, ctx) {
       return ok(clone(state.profile));
     }
     if (method === "GET" && p === "/customers/me/orders") return ok(clone(state.myOrderList));
+    if (method === "GET" && p === "/customers/me/points") {
+      return ok({ balance: pointsBalance(), rules: POINTS, history: clone(state.pointsLedger) });
+    }
     if (method === "GET" && p === "/customers/me/addresses") return ok(clone(state.addresses));
     if (method === "POST" && p === "/customers/me/addresses") {
       const addr = toAddress(body, { id: newId(), user_id: state.profile.id, created_at: now() });
@@ -447,7 +482,12 @@ async function route(method, path, body, ctx) {
         if (!state.adminOrders[id]) throw new DemoError(404, "Order not found.");
         return ok(clone(state.adminOrders[id]));
       }
-      if (method === "PATCH" && action === "/status") return save(), ok(clone(patchOrder(id, { status: body.status })));
+      if (method === "PATCH" && action === "/status") {
+        const updated = patchOrder(id, { status: body.status });
+        applyPointsForStatus(updated, body.status);
+        for (const copy of [state.myOrders[id]]) if (copy) copy.points_earned = updated.points_earned;
+        return save(), ok(clone(updated));
+      }
       if (method === "PATCH" && action === "/payment-status") {
         return save(), ok(clone(patchOrder(id, { payment_status: body.paymentStatus })));
       }
@@ -470,7 +510,10 @@ async function route(method, path, body, ctx) {
       const [, id, action] = m;
       const detail = state.adminCustomers[id];
       if (!detail) throw new DemoError(404, "Customer not found.");
-      if (method === "GET" && !action) return ok(clone(detail));
+      if (method === "GET" && !action) {
+        const mine = Number(id) === state.profile.id;
+        return ok({ ...clone(detail), points: { balance: mine ? pointsBalance() : 0, history: mine ? clone(state.pointsLedger) : [] } });
+      }
       if (method === "PATCH" && action) {
         detail.status = body.status;
         const row = state.adminCustomerList.find((c) => c.id === Number(id));
@@ -650,9 +693,18 @@ function placeOrder(body) {
     if (!String(body.gstBusinessName || "").trim()) throw new DemoError(422, "Enter the business name registered for this GSTIN.");
   }
   const shipping = cart.subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const payable = cart.subtotal - discount + shipping;
+  const pointsRedeemed = Number(body.pointsToRedeem) || 0;
+  if (pointsRedeemed) {
+    const max = Math.max(0, Math.min(Math.floor((payable - 1) / 10) * 10, Math.floor(pointsBalance() / 10) * 10));
+    if (pointsRedeemed < POINTS.minRedeem || pointsRedeemed % POINTS.redeemStep !== 0) {
+      throw new DemoError(422, `IC Points can be used from ${POINTS.minRedeem} points, in multiples of ${POINTS.redeemStep}.`);
+    }
+    if (pointsRedeemed > max) throw new DemoError(422, `You can use up to ${max} IC Points on this order.`);
+  }
   const id = newId();
   const created = now();
-  const total = cart.subtotal - discount + shipping;
+  const total = payable - pointsRedeemed;
   const order = {
     id,
     order_number: `IC-DEMO-${String(id).slice(-4)}`,
@@ -669,6 +721,8 @@ function placeOrder(body) {
     customer_notes: body.notes || null,
     gstin,
     gst_business_name: gstin ? String(body.gstBusinessName).trim() : null,
+    points_redeemed: pointsRedeemed,
+    points_earned: 0,
     created_at: created,
     updated_at: created,
     shipping_name: addr.full_name,
@@ -693,6 +747,7 @@ function placeOrder(body) {
   };
   const LIST_KEYS = ["id", "order_number", "user_id", "status", "payment_status", "subtotal", "discount", "shipping_fee", "total", "coupon_code", "shipping_address_id", "billing_address_id", "customer_notes", "created_at", "updated_at", "customer_name", "customer_email"];
   const listRow = Object.fromEntries(LIST_KEYS.map((k) => [k, order[k]]));
+  if (pointsRedeemed) addPoints(order, "redeemed", -pointsRedeemed, "Used on order");
   state.myOrders[id] = order;
   state.adminOrders[id] = clone(order);
   state.myOrderList.unshift(clone(listRow));

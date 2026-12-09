@@ -5,6 +5,9 @@
 // Size comes from the call site's text-* class (Material Symbols is font-based).
 
 const ICONS = {
+  wallet: "account_balance_wallet",
+  info: "info",
+  points: ["stars", "filled"],
   search: "search",
   cart: "shopping_bag",
   heart: "favorite",

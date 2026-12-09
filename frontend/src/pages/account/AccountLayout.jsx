@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: "/account/profile", label: "Profile", icon: "user" },
   { to: "/account/addresses", label: "Addresses", icon: "mapPin" },
   { to: "/account/orders", label: "Orders", icon: "box" },
+  { to: "/account/points", label: "IC Points", icon: "wallet" },
 ];
 
 export default function AccountLayout() {

@@ -251,6 +251,17 @@ export default function AdminOrderDetail() {
           </p>
         </Card>
 
+        {(Number(order.points_redeemed) > 0 || Number(order.points_earned) > 0) && (
+          <Card title="IC Points">
+            <p className="text-sm text-neutral-600">
+              Used on this order: <strong>{Number(order.points_redeemed) || 0}</strong> (₹{Number(order.points_redeemed) || 0})
+              <br />
+              Earned: <strong>{Number(order.points_earned) || 0}</strong>
+              {Number(order.points_earned) === 0 && order.status !== "delivered" ? " — credited when marked Delivered" : ""}
+            </p>
+          </Card>
+        )}
+
         {order.gstin && (
           <Card title="GST Invoice Requested">
             <p className="text-sm text-neutral-600">
@@ -275,6 +286,7 @@ export default function AdminOrderDetail() {
           subtotal={order.subtotal}
           discount={order.discount}
           shipping={order.shipping_fee}
+          pointsRedeemed={Number(order.points_redeemed) || 0}
           total={order.total}
         />
       </div>

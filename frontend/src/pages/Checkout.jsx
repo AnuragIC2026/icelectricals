@@ -15,6 +15,8 @@ import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
 import { useFirstOrderOffer } from "../hooks/useFirstOrderOffer.js";
 import { isValidGstin, normalizeGstin } from "../utils/gstin.js";
+import { usePointsWallet } from "../hooks/usePointsWallet.js";
+import { POINTS_NAME, maxRedeemable, pointsFor } from "../config/points.js";
 
 // Cash on Delivery on/off — set VITE_ENABLE_COD=false in .env.production and rebuild
 // (and ENABLE_COD=false on the backend) to accept Razorpay payments only.
@@ -97,6 +99,10 @@ export default function Checkout() {
   const gstinValid = isValidGstin(gstin);
 
   const { offer: firstOrder, eligible: firstOrderEligible } = useFirstOrderOffer();
+
+  // IC Points as part-payment
+  const { balance: pointsBalance, rules: pointsRules, loading: pointsLoading } = usePointsWallet();
+  const [pointsToUse, setPointsToUse] = useState(0);
 
   const [placing, setPlacing] = useState(false);
   const [placeError, setPlaceError] = useState("");
@@ -181,7 +187,11 @@ export default function Checkout() {
 
   const discount = appliedCoupon?.discount || 0;
   const shippingFee = subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-  const total = subtotal - discount + shippingFee;
+  const payableBeforePoints = subtotal - discount + shippingFee;
+  const maxPoints = maxRedeemable(payableBeforePoints, pointsBalance, pointsRules);
+  const pointsUsed = Math.min(pointsToUse, maxPoints);
+  const total = payableBeforePoints - pointsUsed * pointsRules.pointValue;
+  const pointsToEarn = pointsFor(total - shippingFee, pointsRules);
 
   async function handlePlaceOrder() {
     if (!selectedShippingId) {
@@ -213,6 +223,7 @@ export default function Checkout() {
         couponCode: appliedCoupon ? appliedCoupon.code : undefined,
         paymentProvider,
         notes: notes.trim() || undefined,
+        pointsToRedeem: pointsUsed || undefined,
         gstin: wantsGst ? normalizeGstin(gstin) : undefined,
         gstBusinessName: wantsGst ? gstBusinessName.trim() : undefined,
       });
@@ -548,8 +559,75 @@ export default function Checkout() {
               </p>
             )}
 
+            {!pointsLoading && pointsBalance > 0 && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs text-neutral-700">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-semibold text-neutral-900">
+                    <Icon name="wallet" className="text-[16px] text-amber-600" />
+                    {POINTS_NAME}: {pointsBalance}
+                  </span>
+                  <span className="text-neutral-500">1 point = ₹{pointsRules.pointValue}</span>
+                </div>
+                {maxPoints >= pointsRules.minRedeem ? (
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPointsToUse(Math.max(0, pointsUsed - pointsRules.redeemStep))}
+                      disabled={pointsUsed === 0}
+                      aria-label="Use fewer points"
+                      className="h-8 w-8 rounded-lg border border-neutral-300 bg-white text-base font-bold disabled:opacity-40"
+                    >
+                      −
+                    </button>
+                    <span className="min-w-[4.5rem] text-center text-sm font-bold text-neutral-900" aria-live="polite">
+                      {pointsUsed} pts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPointsToUse(Math.min(maxPoints, Math.max(pointsRules.minRedeem, pointsUsed + pointsRules.redeemStep)))
+                      }
+                      disabled={pointsUsed >= maxPoints}
+                      aria-label="Use more points"
+                      className="h-8 w-8 rounded-lg border border-neutral-300 bg-white text-base font-bold disabled:opacity-40"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPointsToUse(pointsUsed === maxPoints ? 0 : maxPoints)}
+                      className="ml-auto font-semibold text-brand-600 hover:underline"
+                    >
+                      {pointsUsed === maxPoints ? "Clear" : `Use ${maxPoints}`}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-neutral-500">
+                    {pointsBalance < pointsRules.minRedeem
+                      ? `Collect ${pointsRules.minRedeem - pointsBalance} more to start using them (minimum ${pointsRules.minRedeem}).`
+                      : "Not enough order value to use points on this order."}
+                  </p>
+                )}
+                <p className="mt-2 text-[11px] text-neutral-500">
+                  Minimum {pointsRules.minRedeem} points, in multiples of {pointsRules.redeemStep}.
+                </p>
+              </div>
+            )}
+
             <div className="mt-5 border-t border-neutral-100 pt-5">
-              <OrderTotals subtotal={subtotal} discount={discount} shipping={shippingFee} total={total} />
+              <OrderTotals
+                subtotal={subtotal}
+                discount={discount}
+                shipping={shippingFee}
+                pointsRedeemed={pointsUsed * pointsRules.pointValue}
+                total={total}
+              />
+              {pointsToEarn > 0 && (
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-500">
+                  <Icon name="points" className="text-[14px] text-amber-500" />
+                  You&apos;ll earn {pointsToEarn} {POINTS_NAME} when this order is delivered.
+                </p>
+              )}
             </div>
 
             {placeError && (
