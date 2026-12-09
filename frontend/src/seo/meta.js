@@ -7,8 +7,8 @@
  *   - scripts/prerender-seo.mjs     → writes real HTML per page at build time
  *                                     (for Google, WhatsApp, Facebook…)
  *
- * Business details below must match Google Business Profile exactly (name,
- * address, phone) — local ranking depends on them being consistent.
+ * Business details below must match the Google Business Profile exactly
+ * (name, phone, service areas) — local ranking depends on them being consistent.
  */
 
 import { CONTACT } from "../config/contact.js";
@@ -21,16 +21,9 @@ export const BUSINESS = {
   homeIntro:
     "Your go-to destination in Guwahati for genuine Crompton and other top-brand BLDC fans, ceiling fans, water heaters, LED lights and home appliances. Supplying certified, energy-efficient solutions for homes, residential complexes, architects and commercial projects across Assam.",
   description:
-    "IC Electricals is an electrical and home appliance store in Guwahati, Assam, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
+    "IC Electricals is an online electrical and home appliance store delivering across Guwahati and Assam, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
   phone: CONTACT.phoneIntl,
   email: CONTACT.email,
-  address: {
-    streetAddress: "House no. 2, Panchoboro Path, near Nightangle Hospital, Krishnanagar",
-    addressLocality: "Guwahati",
-    addressRegion: "Assam",
-    postalCode: "781005",
-    addressCountry: "IN",
-  },
   areaServed: ["Guwahati", "Assam", "North-East India"],
 };
 
@@ -147,7 +140,8 @@ const CATEGORY_SEO = {
 export function businessJsonLd(siteUrl, logoUrl) {
   return {
     "@context": "https://schema.org",
-    "@type": "ElectronicsStore",
+    // Online-only store: no street address; areaServed tells Google where we deliver.
+    "@type": "OnlineStore",
     "@id": absoluteUrl(siteUrl, "/#business"),
     name: BUSINESS.name,
     description: BUSINESS.description,
@@ -155,7 +149,6 @@ export function businessJsonLd(siteUrl, logoUrl) {
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
     ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
-    address: { "@type": "PostalAddress", ...BUSINESS.address },
     areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
     priceRange: "₹₹",
     currenciesAccepted: "INR",

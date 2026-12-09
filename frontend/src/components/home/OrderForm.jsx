@@ -79,11 +79,11 @@ export default function OrderForm() {
 
             <div className="flex flex-col gap-6">
               <div className="flex items-start gap-4">
-                <span className="material-symbols-outlined flex-shrink-0 text-[24px] text-secondary">location_on</span>
+                <span className="material-symbols-outlined flex-shrink-0 text-[24px] text-secondary">local_shipping</span>
                 <div className="min-w-0">
-                  <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Address</span>
+                  <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Delivery</span>
                   <span className="mt-1 block font-title-md text-title-md font-medium text-primary">
-                    House no. 2, Panchoboro Path, near Nightingale Hospital, Krishnanagar, Guwahati, Assam 781005
+                    Online store — delivering across Guwahati &amp; Assam
                   </span>
                 </div>
               </div>

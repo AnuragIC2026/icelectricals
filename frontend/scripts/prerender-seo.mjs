@@ -233,7 +233,7 @@ const addUrl = (path, lastmod, priority) =>
 <p class="mt-3">${esc(BUSINESS.homeIntro)}</p>
 <h2 class="mt-8 text-xl font-semibold">Shop by category</h2>
 <ul>${topCategories.map((c) => `<li><a href="${href(`/category/${c.slug}`)}">${esc(c.name)}</a></li>`).join("")}</ul>
-<p class="mt-8">${esc(BUSINESS.address.streetAddress)}, ${esc(BUSINESS.address.addressLocality)}, ${esc(BUSINESS.address.addressRegion)} ${esc(BUSINESS.address.postalCode)} · <a href="tel:${esc(BUSINESS.phone.replace(/-/g, ""))}">${esc(BUSINESS.phone)}</a></p>`
+<p class="mt-8">Online store delivering across Guwahati &amp; Assam · <a href="tel:${esc(BUSINESS.phone.replace(/-/g, ""))}">${esc(BUSINESS.phone)}</a></p>`
       )
     )
   );

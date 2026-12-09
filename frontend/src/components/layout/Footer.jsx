@@ -54,9 +54,7 @@ export default function Footer() {
                   Dealer Network
                 </Link>
                 <Link to={ROUTES["contact-us"]} className="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors">
-                  {"Store Location "}
-                  &amp;
-                  {" Contact"}
+                  Contact Us
                 </Link>
               </nav>
             </div>
@@ -94,16 +92,14 @@ export default function Footer() {
             </div>
             <div className="flex flex-col gap-space-sm">
               <h4 className="font-title-md text-title-md text-surface-bright pb-space-xs">
-                Store Address
+                Contact Us
               </h4>
               <div className="flex flex-col gap-space-sm text-body-md font-body-md text-on-primary-container">
                 <p className="flex items-start gap-space-xs">
                   <span className="material-symbols-outlined text-[18px] text-secondary-container flex-shrink-0 mt-0.5">
-                    location_on
+                    local_shipping
                   </span>
-                  <span className="">
-                    House no. 2, Panchoboro Path, near nightangle hospital, Krishnanagar, Guwahati, Assam 781005
-                  </span>
+                  <span className="">Online store — delivering across Guwahati &amp; Assam</span>
                 </p>
                 <p className="flex items-center gap-space-xs">
                   <span className="material-symbols-outlined text-[18px] text-secondary-container flex-shrink-0">

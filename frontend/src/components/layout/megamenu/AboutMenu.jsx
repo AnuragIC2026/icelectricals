@@ -38,7 +38,7 @@ export default function AboutMenu() {
         <ul className="mt-3 space-y-2 font-body-md text-body-md text-primary-fixed-dim">
           <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">call</span>{CONTACT.phoneDisplay}</li>
           <li className="flex items-center gap-2 break-all"><span className="material-symbols-outlined text-[18px] text-secondary-container">mail</span>{CONTACT.email}</li>
-          <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">location_on</span>Guwahati, Assam</li>
+          <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">local_shipping</span>Delivering across Assam</li>
         </ul>
         <Link to={ROUTES["contact-us"]} className="mt-4 inline-flex rounded-full bg-secondary-container px-4 py-1.5 font-label-md text-label-md font-bold text-primary transition-colors hover:bg-white">
           Contact us
