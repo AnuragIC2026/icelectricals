@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../../config/navRoutes.js";
+import { CONTACT } from "../../../config/contact.js";
 
 const LINKS = [
   { icon: "storefront", title: "Our Story", text: "Who we are and how Anurag Traders began.", to: ROUTES["about-us"] },
@@ -35,8 +36,8 @@ export default function AboutMenu() {
         <div className="font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary-container">Authorized Crompton Dealer</div>
         <div className="mt-2 font-title-lg text-title-lg">Talk to us</div>
         <ul className="mt-3 space-y-2 font-body-md text-body-md text-primary-fixed-dim">
-          <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">call</span>+91 99571 71355</li>
-          <li className="flex items-center gap-2 break-all"><span className="material-symbols-outlined text-[18px] text-secondary-container">mail</span>anuragtraders2013@gmail.com</li>
+          <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">call</span>{CONTACT.phoneDisplay}</li>
+          <li className="flex items-center gap-2 break-all"><span className="material-symbols-outlined text-[18px] text-secondary-container">mail</span>{CONTACT.email}</li>
           <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-secondary-container">location_on</span>Guwahati, Assam</li>
         </ul>
         <Link to={ROUTES["contact-us"]} className="mt-4 inline-flex rounded-full bg-secondary-container px-4 py-1.5 font-label-md text-label-md font-bold text-primary transition-colors hover:bg-white">

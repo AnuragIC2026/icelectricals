@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useCart } from "../../context/CartContext.jsx";
 import { useWishlist } from "../../context/WishlistContext.jsx";
 import logo from "../../assets/images/ic-logo.webp";
+import { CONTACT } from "../../config/contact.js";
 
 
 // Header ported 1:1 from the reference design (code.html). Wired to the app:
@@ -33,21 +34,21 @@ export default function Header() {
           <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 text-[11px] sm:gap-3 sm:text-body-sm sm:font-body-sm">
             {/* Left: contact info */}
             <div className="flex min-w-0 items-center gap-x-3 sm:gap-x-space-lg">
-              <a href="tel:+919957171355" className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-space-xs">
+              <a href={CONTACT.phoneHref} className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-space-xs">
                 <span className="material-symbols-outlined text-[14px] text-secondary-container sm:text-[16px]">
                   call
                 </span>
-                +91 99571 71355
+                {CONTACT.phoneDisplay}
               </a>
 
               <a
-                href="mailto:anuragtraders2013@gmail.com"
+                href={`mailto:${CONTACT.email}`}
                 className="hidden min-w-0 items-center gap-space-xs sm:flex"
               >
                 <span className="material-symbols-outlined text-[16px] text-secondary-container">
                   mail
                 </span>
-                <span className="truncate">anuragtraders2013@gmail.com</span>
+                <span className="truncate">{CONTACT.email}</span>
               </a>
 
               <span className="hidden items-center gap-space-xs md:flex">

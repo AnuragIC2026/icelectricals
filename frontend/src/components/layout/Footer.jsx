@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../config/navRoutes.js";
 import logo from "../../assets/images/logo-white.webp";
+import { CONTACT } from "../../config/contact.js";
 // Footer ported 1:1 from the reference design (code.html).
 export default function Footer() {
   return (
@@ -109,7 +110,7 @@ export default function Footer() {
                     call
                   </span>
                   <span className="">
-                    +91 99571 71355
+                    <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
                   </span>
                 </p>
                 <p className="flex items-center gap-space-xs">
@@ -117,7 +118,7 @@ export default function Footer() {
                     mail
                   </span>
                   <span className="break-all">
-                    anuragtraders2013@gmail.com
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                   </span>
                 </p>
               </div>

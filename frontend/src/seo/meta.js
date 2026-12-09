@@ -11,6 +11,8 @@
  * address, phone) — local ranking depends on them being consistent.
  */
 
+import { CONTACT } from "../config/contact.js";
+
 export const BUSINESS = {
   name: "IC Electricals",
   tagline: "Crompton, BLDC Fans & Electricals in Guwahati",
@@ -20,8 +22,8 @@ export const BUSINESS = {
     "Your go-to destination in Guwahati for genuine Crompton and other top-brand BLDC fans, ceiling fans, water heaters, LED lights and home appliances. Supplying certified, energy-efficient solutions for homes, residential complexes, architects and commercial projects across Assam.",
   description:
     "IC Electricals is an electrical and home appliance store in Guwahati, Assam, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
-  phone: "+91-99571-71355",
-  email: "anuragtraders2013@gmail.com",
+  phone: CONTACT.phoneIntl,
+  email: CONTACT.email,
   address: {
     streetAddress: "House no. 2, Panchoboro Path, near Nightangle Hospital, Krishnanagar",
     addressLocality: "Guwahati",

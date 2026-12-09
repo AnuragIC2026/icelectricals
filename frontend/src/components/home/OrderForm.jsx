@@ -1,6 +1,7 @@
+import { CONTACT } from "../../config/contact.js";
 // Contact / "Get In Touch" section — light card layout (matches the new design screenshot).
 // Behaviour is unchanged: same phone/email/map links and the same submit handler.
-const PHONE_HREF = "tel:+919957171355";
+const PHONE_HREF = CONTACT.phoneHref;
 
 const SERVICES = [
   {
@@ -101,16 +102,16 @@ export default function OrderForm() {
                 <span className="material-symbols-outlined flex-shrink-0 text-[24px] text-secondary">call</span>
                 <span className="min-w-0">
                   <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Direct Sales</span>
-                  <span className="mt-1 block font-title-md text-title-md font-medium text-primary transition-colors group-hover:text-secondary">+91 99571 71355</span>
+                  <span className="mt-1 block font-title-md text-title-md font-medium text-primary transition-colors group-hover:text-secondary">{CONTACT.phoneDisplay}</span>
                 </span>
               </a>
 
-              <a href="mailto:anuragtraders2013@gmail.com" className="group flex items-start gap-4">
+              <a href={`mailto:${CONTACT.email}`} className="group flex items-start gap-4">
                 <span className="material-symbols-outlined flex-shrink-0 text-[24px] text-secondary">mail</span>
                 <span className="min-w-0">
                   <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Official Email</span>
                   <span className="mt-1 block break-words font-title-md text-title-md font-medium text-primary transition-colors group-hover:text-secondary">
-                    anuragtraders2013@gmail.com
+                    {CONTACT.email}
                   </span>
                 </span>
               </a>
@@ -152,7 +153,7 @@ export default function OrderForm() {
                 </div>
                 <div>
                   <label htmlFor="contact-phone" className={LABEL}>Phone Number *</label>
-                  <input id="contact-phone" className={FIELD} placeholder="+91 99571 XXXXX" required type="tel" />
+                  <input id="contact-phone" className={FIELD} placeholder="+91 XXXXX XXXXX" required type="tel" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
