@@ -11,14 +11,14 @@ import logo from "../../assets/images/ic-logo.webp";
 // Header ported 1:1 from the reference design (code.html). Wired to the app:
 // live cart/wishlist counts + total, route links, account link, search.
 export default function Header() {
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { itemCount, subtotal } = useCart();
   const { count: wishlistCount } = useWishlist();
   const { pathname, hash } = useLocation();
 
   const cartTotal =
     "₹" + Number(subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const accountTo = isAdmin ? "/admin/dashboard" : isAuthenticated ? "/account" : "/login";
+  const accountTo = isAuthenticated ? "/account" : "/login";
 
   // Reference shows "Premium Fans" active on the home page; other items follow the current route/section.
   function isActive(key) {
@@ -116,7 +116,7 @@ export default function Header() {
                   </span>
                 </div>
               </Link>
-              <Link to={accountTo} aria-label={isAdmin ? "Admin dashboard" : isAuthenticated ? "My account" : "Log in"} className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+              <Link to={accountTo} aria-label={isAuthenticated ? "My account" : "Log in"} className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <span className="material-symbols-outlined text-on-primary text-[18px]">
                   person
                 </span>

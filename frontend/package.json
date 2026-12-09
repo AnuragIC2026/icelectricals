@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:admin": "vite --mode admin-development",
     "build": "vite build",
+    "build:admin": "vite build --mode admin --outDir dist-admin",
+    "build:all": "vite build && vite build --mode admin --outDir dist-admin",
     "preview": "vite preview",
-    "build:demo": "VITE_DEMO=true VITE_BASE=/icelectricals/ vite build --outDir dist-demo"
+    "build:demo": "vite build --mode demo --outDir dist-demo",
+    "build:demo-admin": "vite build --mode demo-admin --outDir dist-demo-admin"
   },
   "dependencies": {
     "react": "^18.3.1",

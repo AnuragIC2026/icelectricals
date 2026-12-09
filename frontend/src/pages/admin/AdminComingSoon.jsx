@@ -17,7 +17,7 @@ export default function AdminComingSoon({ title }) {
         This admin screen is scheduled for an upcoming phase and isn&apos;t built yet.
       </p>
       <Link
-        to="/admin/dashboard"
+        to="/dashboard"
         className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:underline"
       >
         <Icon name="chevronLeft" className="text-[16px]" />

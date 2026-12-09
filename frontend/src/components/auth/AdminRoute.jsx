@@ -19,7 +19,7 @@ export default function AdminRoute() {
   }
 
   if (!isAdmin) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" state={{ notAdmin: true }} replace />;
   }
 
   return <Outlet />;

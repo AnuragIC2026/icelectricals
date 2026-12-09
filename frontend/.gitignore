@@ -7,3 +7,5 @@ dist-ssr
 .DS_Store
 npm-debug.log*
 dist-demo
+dist-admin
+dist-demo-admin

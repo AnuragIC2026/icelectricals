@@ -1772,3 +1772,14 @@ assumptions, but Vite 5 and this Express setup both support Node 18+).
   (comma-separated) instead of a hardcoded localhost URL.
 - Known issue: `ceiling-fan-cover.png` (5 MB) and `table-fan-cover.png`
   (6 MB) should be compressed before launch.
+
+## Admin moved to its own subdomain build (2026-12-09)
+
+- `npm run build:admin` (Vite mode `admin`) builds only `src/AdminApp.jsx`
+  → `dist-admin/`, for `admin.<domain>`. Admin routes are at the root
+  (`/dashboard`, `/orders/:id`…); `/admin/*` routes were removed from the store.
+- Admin has its own login (`pages/admin/AdminLogin.jsx`, refuses non-admins),
+  its own static files in `public-admin/` (noindex `.htaccess`, robots.txt,
+  optional IP/password lock).
+- Cross-links use `VITE_STORE_URL` / `VITE_ADMIN_URL` (`src/config/sites.js`).
+- Backend `CORS_ORIGIN` must list the admin origin too.

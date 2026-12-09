@@ -91,7 +91,7 @@ export default function AdminDashboard() {
           <Card
             title="Recent Orders"
             action={
-              <Link to="/admin/orders" className="text-xs font-semibold text-brand-600 hover:underline">
+              <Link to="/orders" className="text-xs font-semibold text-brand-600 hover:underline">
                 View all
               </Link>
             }
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
                       <tr key={order.id}>
                         <td className="py-2.5 pr-3">
                           <Link
-                            to={`/admin/orders/${order.id}`}
+                            to={`/orders/${order.id}`}
                             className="font-semibold text-neutral-900 hover:text-brand-600 hover:underline"
                           >
                             {order.order_number}

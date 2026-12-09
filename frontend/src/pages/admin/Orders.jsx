@@ -91,7 +91,7 @@ export default function AdminOrders() {
                   </td>
                   <td className="px-5 py-3 text-right">
                     <Link
-                      to={`/admin/orders/${order.id}`}
+                      to={`/orders/${order.id}`}
                       className="text-xs font-semibold text-brand-600 hover:underline"
                     >
                       Manage

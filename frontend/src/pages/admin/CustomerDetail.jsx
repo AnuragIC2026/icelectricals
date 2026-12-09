@@ -60,7 +60,7 @@ export default function AdminCustomerDetail() {
     return (
       <div className="py-16 text-center">
         <p className="text-sm text-neutral-500">{error || "This customer doesn't exist."}</p>
-        <Button to="/admin/customers" variant="secondary" className="mt-5">
+        <Button to="/customers" variant="secondary" className="mt-5">
           Back to Customers
         </Button>
       </div>
@@ -70,7 +70,7 @@ export default function AdminCustomerDetail() {
   return (
     <div>
       <Link
-        to="/admin/customers"
+        to="/customers"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-900"
       >
         <Icon name="chevronLeft" className="text-[16px]" />
@@ -162,7 +162,7 @@ export default function AdminCustomerDetail() {
                   </td>
                   <td className="px-5 py-3 text-right">
                     <Link
-                      to={`/admin/orders/${order.id}`}
+                      to={`/orders/${order.id}`}
                       className="text-xs font-semibold text-brand-600 hover:underline"
                     >
                       Manage

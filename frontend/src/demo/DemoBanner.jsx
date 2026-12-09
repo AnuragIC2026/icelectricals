@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IS_DEMO, setToken, clearToken } from "../services/api.js";
+import { IS_ADMIN_APP, STORE_URL, ADMIN_URL } from "../config/sites.js";
 
 /**
  * Floating "Demo preview" panel shown only in demo builds (VITE_DEMO=true):
@@ -22,10 +23,11 @@ export default function DemoBanner() {
 
   if (!IS_DEMO || !demo) return null;
 
-  const base = import.meta.env.BASE_URL;
+  // On GitHub Pages the store and admin demos share one origin, so a token set
+  // here is seen by both apps.
   const loginAs = (role) => {
     setToken(`demo-${role}`);
-    window.location.href = role === "admin" ? `${base}admin` : `${base}account`;
+    window.location.href = role === "admin" ? `${ADMIN_URL}dashboard` : `${STORE_URL}account`;
   };
   const reset = () => {
     demo.resetDemo();
@@ -37,7 +39,7 @@ export default function DemoBanner() {
     } catch {
       // ignore
     }
-    window.location.href = base;
+    window.location.href = IS_ADMIN_APP ? ADMIN_URL : STORE_URL;
   };
   const toggle = (next) => {
     setOpen(next);

@@ -33,33 +33,49 @@ an API endpoint reference.
 
 ## Demo preview (GitHub Pages)
 
-`npm run build:demo` builds a version that needs no backend: API calls are
+`npm run build:demo` and `npm run build:demo-admin` build versions that need no backend: API calls are
 answered in the browser from `src/demo/snapshot.json` (real responses
 recorded from the backend with sample data). It's published to the
-`gh-pages` branch and served at https://anuragic2026.github.io/icelectricals/.
+`gh-pages` branch and served at https://anuragic2026.github.io/icelectricals/ (store) and
+https://anuragic2026.github.io/icelectricals/admin/ (admin).
 Demo builds only — normal `npm run build` never includes the demo code.
+
+## Store + admin = two sites from one codebase
+
+| Site | URL | Build | Output |
+|---|---|---|---|
+| Store | `https://icelectricalsguwahati.com` | `npm run build` (reads `.env.production`) | `dist/` |
+| Admin | `https://admin.icelectricalsguwahati.com` | `npm run build:admin` (reads `.env.admin`) | `dist-admin/` |
+
+The admin build contains only the admin panel (routes at its root:
+`/login`, `/dashboard`, `/orders`…) and the store build contains no admin
+code. Local: `npm run dev` (store, :5173) and `npm run dev:admin` (admin, :5174).
 
 ## Deploying the frontend to Hostinger
 
-The frontend is a static site: build it, upload `dist/`.
-
-1. Deploy the backend first (see the backend repo's README) and note its URL,
-   e.g. `https://api.yourdomain.com`.
-2. In `frontend/`, create `.env.production`:
+1. Deploy the backend first (see the backend repo's README), e.g. at
+   `https://api.icelectricalsguwahati.com`.
+2. In `frontend/`, create `.env.production` **and** `.env.admin`, both with:
    ```
-   VITE_API_URL=https://api.yourdomain.com/api
+   VITE_API_URL=https://api.icelectricalsguwahati.com/api
+   VITE_STORE_URL=https://icelectricalsguwahati.com
+   VITE_ADMIN_URL=https://admin.icelectricalsguwahati.com
    VITE_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
    ```
-3. `npm ci && npm run build`
-4. Upload **the contents of** `frontend/dist/` (including the hidden
-   `.htaccess`) into the domain's `public_html/` via hPanel File Manager or
-   FTP. `.htaccess` makes direct links like `/shop` or `/product/...` work on
-   refresh, forces HTTPS and sets caching.
-5. In the backend's environment, set `CORS_ORIGIN` to this site's exact URL
-   (`https://yourdomain.com,https://www.yourdomain.com`) and restart it.
+3. `npm ci && npm run build:all`
+4. hPanel → Domains → **Subdomains**: create `admin`. Note its folder
+   (e.g. `public_html/admin` or `domains/admin.icelectricalsguwahati.com/public_html`).
+5. Upload the **contents** of `dist/` (including hidden `.htaccess`) to the
+   main domain's `public_html/`, and the contents of `dist-admin/` to the
+   admin subdomain's folder. If the admin folder sits inside the store's
+   `public_html/`, that's fine — each has its own `.htaccess`.
+6. Backend env: `CORS_ORIGIN=https://icelectricalsguwahati.com,https://www.icelectricalsguwahati.com,https://admin.icelectricalsguwahati.com`
+   then restart the API.
+7. Recommended: open `dist-admin/.htaccess` (source: `public-admin/.htaccess`)
+   and enable the IP allow-list or password prompt at the bottom.
 
-Alternatively, hPanel's Node.js app / Git deployment can build straight from
-this repo: root `frontend`, build `npm run build`, output `dist`.
+The admin site sends `noindex` (meta tag, `X-Robots-Tag` header and a
+blocking `robots.txt`) so it never shows up in Google.
 
 ## Structure
 

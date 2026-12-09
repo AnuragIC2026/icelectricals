@@ -1,7 +1,6 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout.jsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
-import AdminRoute from "./components/auth/AdminRoute.jsx";
 import Home from "./pages/Home.jsx";
 import Shop from "./pages/Shop.jsx";
 import Category from "./pages/Category.jsx";
@@ -20,16 +19,6 @@ import Orders from "./pages/account/Orders.jsx";
 import OrderDetail from "./pages/account/OrderDetail.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import OrderSuccess from "./pages/OrderSuccess.jsx";
-import AdminLayout from "./pages/admin/AdminLayout.jsx";
-import AdminDashboard from "./pages/admin/Dashboard.jsx";
-import AdminOrders from "./pages/admin/Orders.jsx";
-import AdminOrderDetail from "./pages/admin/OrderDetail.jsx";
-import AdminProducts from "./pages/admin/Products.jsx";
-import AdminCategories from "./pages/admin/Categories.jsx";
-import AdminCustomers from "./pages/admin/Customers.jsx";
-import AdminCustomerDetail from "./pages/admin/CustomerDetail.jsx";
-import AdminCoupons from "./pages/admin/Coupons.jsx";
-import AdminReviews from "./pages/admin/Reviews.jsx";
 import ComingSoon, { NotFound } from "./pages/ComingSoon.jsx";
 
 export default function App() {
@@ -70,23 +59,7 @@ export default function App() {
           <Route path="/order-success/:orderId" element={<OrderSuccess />} />
         </Route>
 
-        {/* Phase 9 — admin auth guard (Phase 8) + nav shell + dashboard + core screens.
-            Phase 10 — real Products/Categories/Customers/Coupons/Reviews admin CRUD
-            screens, replacing Phase 9's AdminComingSoon placeholders. */}
-        <Route element={<AdminRoute />}>
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="orders" element={<AdminOrders />} />
-            <Route path="orders/:id" element={<AdminOrderDetail />} />
-            <Route path="products" element={<AdminProducts />} />
-            <Route path="categories" element={<AdminCategories />} />
-            <Route path="customers" element={<AdminCustomers />} />
-            <Route path="customers/:id" element={<AdminCustomerDetail />} />
-            <Route path="coupons" element={<AdminCoupons />} />
-            <Route path="reviews" element={<AdminReviews />} />
-          </Route>
-        </Route>
+        {/* The admin panel is a separate app on admin.<domain> — see AdminApp.jsx. */}
 
         {/* Placeholder routes — built out in later phases */}
         <Route path="/about" element={<ComingSoon title="About Us" />} />

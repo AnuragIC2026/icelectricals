@@ -1,15 +1,17 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { STORE_URL } from "../../config/sites.js";
+import logo from "../../assets/images/ic-logo.webp";
 
 const NAV_ITEMS = [
-  { to: "/admin/dashboard", label: "Dashboard", icon: "gauge" },
-  { to: "/admin/orders", label: "Orders", icon: "box" },
-  { to: "/admin/products", label: "Products", icon: "hanger" },
-  { to: "/admin/categories", label: "Categories", icon: "tags" },
-  { to: "/admin/customers", label: "Customers", icon: "users" },
-  { to: "/admin/coupons", label: "Coupons", icon: "ticket" },
-  { to: "/admin/reviews", label: "Reviews", icon: "comment" },
+  { to: "/dashboard", label: "Dashboard", icon: "gauge" },
+  { to: "/orders", label: "Orders", icon: "box" },
+  { to: "/products", label: "Products", icon: "hanger" },
+  { to: "/categories", label: "Categories", icon: "tags" },
+  { to: "/customers", label: "Customers", icon: "users" },
+  { to: "/coupons", label: "Coupons", icon: "ticket" },
+  { to: "/reviews", label: "Reviews", icon: "comment" },
 ];
 
 export default function AdminLayout() {
@@ -18,25 +20,28 @@ export default function AdminLayout() {
 
   async function handleLogout() {
     await logout();
-    navigate("/");
+    navigate("/login", { replace: true });
   }
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="flex items-center gap-4">
+          <img src={logo} alt="IC Electricals" className="h-10 w-auto" />
+          <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-900">
             Admin
           </h1>
           {user && <p className="mt-1 text-sm text-neutral-500">Signed in as {user.email}</p>}
+          </div>
         </div>
-        <NavLink
-          to="/"
+        <a
+          href={STORE_URL}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-900"
         >
           <Icon name="chevronLeft" className="text-[16px]" />
-          Back to Store
-        </NavLink>
+          View Store
+        </a>
       </div>
 
       <div className="flex flex-col gap-8 lg:flex-row">

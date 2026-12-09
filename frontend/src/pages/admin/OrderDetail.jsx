@@ -118,7 +118,7 @@ export default function AdminOrderDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <p className="text-sm text-neutral-500">{error || "This order doesn't exist."}</p>
-        <Button to="/admin/orders" variant="secondary" className="mt-5">
+        <Button to="/orders" variant="secondary" className="mt-5">
           Back to Orders
         </Button>
       </div>
@@ -128,7 +128,7 @@ export default function AdminOrderDetail() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
-        to="/admin/orders"
+        to="/orders"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-900"
       >
         <Icon name="chevronLeft" className="text-[16px]" />

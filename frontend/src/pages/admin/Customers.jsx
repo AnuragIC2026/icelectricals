@@ -91,7 +91,7 @@ export default function AdminCustomers() {
                 <tr key={customer.id} className="hover:bg-neutral-50">
                   <td className="px-5 py-3">
                     <Link
-                      to={`/admin/customers/${customer.id}`}
+                      to={`/customers/${customer.id}`}
                       className="font-semibold text-neutral-900 hover:text-brand-600 hover:underline"
                     >
                       {customer.name}
@@ -120,7 +120,7 @@ export default function AdminCustomers() {
                   <td className="px-5 py-3 text-right">
                     <div className="flex justify-end gap-3 text-xs font-semibold">
                       <Link
-                        to={`/admin/customers/${customer.id}`}
+                        to={`/customers/${customer.id}`}
                         className="text-neutral-600 hover:text-neutral-900"
                       >
                         View
