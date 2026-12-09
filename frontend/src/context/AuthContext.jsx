@@ -67,7 +67,10 @@ export function AuthProvider({ children }) {
   }
 
   async function changePassword(currentPassword, newPassword) {
-    return api.post("/auth/change-password", { currentPassword, newPassword });
+    const res = await api.post("/auth/change-password", { currentPassword, newPassword });
+    // The server logs out every other device and returns a fresh session for this one.
+    if (res?.data?.token) persistToken(res.data.token);
+    return res;
   }
 
   async function forgotPassword(email) {

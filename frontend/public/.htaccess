@@ -2,6 +2,7 @@
 # Vite copies this file into dist/ on every build.
 
 Options -Indexes
+ServerSignature Off
 
 AddType application/manifest+json .webmanifest
 AddType image/x-icon .ico
@@ -55,4 +56,27 @@ AddType image/x-icon .ico
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Security headers (see SECURITY.md). __API_ORIGIN__ is replaced at build time
+# with the origin of VITE_API_URL (vite.config.js), so the policy always
+# matches the real API address.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Content-Security-Policy: only our own scripts + Razorpay Checkout may run,
+  # which blocks injected scripts (XSS) from stealing logins or card flows.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' __API_ORIGIN__ https://*.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; form-action 'self' https://api.razorpay.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  # HTTPS only for a year (needs SSL active on every subdomain first).
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()"
+  Header always unset X-Powered-By
+</IfModule>
+
+# Never serve hidden files (.env, .git …) — except .well-known (SSL checks).
+<IfModule mod_rewrite.c>
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
 </IfModule>
