@@ -36,7 +36,7 @@ export class ApiRequestError extends Error {
 }
 
 /**
- * Thin fetch wrapper for the IC Electric API. Attaches the auth token (unless
+ * Thin fetch wrapper for the IC Electricals API. Attaches the auth token (unless
  * `auth: false` is passed), sends/parses JSON, and throws ApiRequestError
  * with the backend's message/details on failure so callers can show
  * field-level validation errors where useful.

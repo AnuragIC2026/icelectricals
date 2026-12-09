@@ -60,7 +60,7 @@ export default function Register() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-900">
           Create your account
         </h1>
-        <p className="mt-2 text-sm text-neutral-500">Join IC Electric for faster checkout and order tracking.</p>
+        <p className="mt-2 text-sm text-neutral-500">Join IC Electricals for faster checkout and order tracking.</p>
       </div>
 
       {formError && (

@@ -75,7 +75,7 @@ export default function Checkout() {
   const [addressFormError, setAddressFormError] = useState("");
   const [savingAddress, setSavingAddress] = useState(false);
 
-  const [paymentProvider, setPaymentProvider] = useState("cod");
+  const [paymentProvider, setPaymentProvider] = useState("razorpay");
   const [notes, setNotes] = useState("");
 
   const [couponInput, setCouponInput] = useState("");
@@ -339,21 +339,6 @@ export default function Checkout() {
             <div className="space-y-3">
               <label
                 className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm transition-colors ${
-                  paymentProvider === "cod"
-                    ? "border-brand-500 bg-brand-50/40"
-                    : "border-neutral-200 hover:border-neutral-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  checked={paymentProvider === "cod"}
-                  onChange={() => setPaymentProvider("cod")}
-                  className="h-4 w-4 text-brand-500 focus:ring-brand-500"
-                />
-                <span className="font-semibold text-neutral-900">Cash on Delivery</span>
-              </label>
-              <label
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm transition-colors ${
                   paymentProvider === "razorpay"
                     ? "border-brand-500 bg-brand-50/40"
                     : "border-neutral-200 hover:border-neutral-300"
@@ -369,6 +354,21 @@ export default function Checkout() {
                 <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
                   via Razorpay
                 </span>
+              </label>
+              <label
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm transition-colors ${
+                  paymentProvider === "cod"
+                    ? "border-brand-500 bg-brand-50/40"
+                    : "border-neutral-200 hover:border-neutral-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  checked={paymentProvider === "cod"}
+                  onChange={() => setPaymentProvider("cod")}
+                  className="h-4 w-4 text-brand-500 focus:ring-brand-500"
+                />
+                <span className="font-semibold text-neutral-900">Cash on Delivery</span>
               </label>
               {paymentProvider === "razorpay" && (
                 <p className="text-xs text-neutral-500">

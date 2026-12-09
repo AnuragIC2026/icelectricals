@@ -56,14 +56,14 @@ export async function payWithRazorpay(order, prefill, { onSuccess, onError, onDi
     amount: providerOrder.amount,
     currency: providerOrder.currency,
     order_id: providerOrder.razorpayOrderId,
-    name: "IC Electric",
+    name: "IC Electricals",
     description: `Order ${providerOrder.orderNumber}`,
     prefill: {
       name: prefill?.name || "",
       email: prefill?.email || "",
       contact: prefill?.contact || "",
     },
-    theme: { color: "#ff5520" },
+    theme: { color: "#005cba" },
     handler: async (response) => {
       try {
         const updatedOrder = await verifyRazorpayPayment({

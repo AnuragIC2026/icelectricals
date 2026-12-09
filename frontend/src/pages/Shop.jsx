@@ -30,7 +30,7 @@ export default function Shop() {
           {FILTER_TITLES[filterShortcut] || "All Products"}
         </h1>
         <p className="mt-2 text-sm text-neutral-500">
-          Browse the full IC Electric catalog — filter by category, price or availability.
+          Browse the full IC Electricals catalogue — filter by category, price or availability.
         </p>
       </div>
 
