@@ -16,8 +16,8 @@ npm run dev
 
 Then open the URL Vite prints (typically http://localhost:5173).
 
-**Backend** (Node.js + Express + MySQL API — not yet wired to the frontend,
-see PROJECT_PROGRESS.md):
+**Backend** lives in its own repo, `AnuragIC2026/icelectricalsbackend`
+(Node.js + Express + MySQL API):
 
 ```bash
 cd backend
@@ -30,6 +30,28 @@ npm run dev
 
 See `backend/README.md` for full setup details, demo login credentials, and
 an API endpoint reference.
+
+## Deploying the frontend to Hostinger
+
+The frontend is a static site: build it, upload `dist/`.
+
+1. Deploy the backend first (see the backend repo's README) and note its URL,
+   e.g. `https://api.yourdomain.com`.
+2. In `frontend/`, create `.env.production`:
+   ```
+   VITE_API_URL=https://api.yourdomain.com/api
+   VITE_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+   ```
+3. `npm ci && npm run build`
+4. Upload **the contents of** `frontend/dist/` (including the hidden
+   `.htaccess`) into the domain's `public_html/` via hPanel File Manager or
+   FTP. `.htaccess` makes direct links like `/shop` or `/product/...` work on
+   refresh, forces HTTPS and sets caching.
+5. In the backend's environment, set `CORS_ORIGIN` to this site's exact URL
+   (`https://yourdomain.com,https://www.yourdomain.com`) and restart it.
+
+Alternatively, hPanel's Node.js app / Git deployment can build straight from
+this repo: root `frontend`, build `npm run build`, output `dist`.
 
 ## Structure
 

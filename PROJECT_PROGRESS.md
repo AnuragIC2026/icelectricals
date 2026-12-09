@@ -1759,3 +1759,16 @@ assumptions, but Vite 5 and this Express setup both support Node 18+).
 - Optional env `PUBLIC_API_URL` pins the base of the returned URL (otherwise derived from the request).
 - Not done: deleting unused uploads (orphans stay in the table).
 - Unused-photo clean-up: admin Products page → "Clean up unused photos" (asks for confirmation). `GET/DELETE /api/uploads/unused` (admin) remove `uploaded_images` rows not referenced by `product_images.url` or `categories.image_url/banner_url`; photos younger than 1 hour are always kept. Photos referenced anywhere else (e.g. hard-coded in frontend files) would count as unused.
+
+
+## Hosting switched from Vercel to Hostinger (2026-12-09)
+
+- Frontend: `vercel.json` removed; `public/.htaccess` added (SPA fallback to
+  `index.html`, HTTPS redirect, gzip, long-cache for hashed assets). Build
+  with `VITE_API_URL` set in `.env.production`, upload `dist/` to
+  `public_html/`. See README "Deploying the frontend to Hostinger".
+- Backend (separate repo `AnuragIC2026/icelectricalsbackend`): Vercel config
+  and `serverless-http` removed; CORS now read from `CORS_ORIGIN`
+  (comma-separated) instead of a hardcoded localhost URL.
+- Known issue: `ceiling-fan-cover.png` (5 MB) and `table-fan-cover.png`
+  (6 MB) should be compressed before launch.
