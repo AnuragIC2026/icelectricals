@@ -75,7 +75,7 @@ export function GrievanceContact({ contact }) {
           {contact.phoneDisplay}
         </a>
         <br />
-        Hours: Monday to Saturday, 9:30 AM – 8:00 PM
+        Hours: {contact.hours}
       </p>
     </div>
   );

@@ -93,7 +93,7 @@ export default function OrderForm() {
                 <div className="min-w-0">
                   <span className="block font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Working Hours</span>
                   <span className="mt-1 block font-title-md text-title-md font-medium text-primary">
-                    Mon – Sat: 9:30 AM – 8:00 PM
+                    {CONTACT.hoursShort}
                   </span>
                 </div>
               </div>

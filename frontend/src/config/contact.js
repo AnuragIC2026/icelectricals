@@ -10,4 +10,6 @@ export const CONTACT = {
   phoneHref: "tel:+910000000000",
   phoneIntl: "+91-00000-00000", // format used in Google's structured data
   email: "info@example.com",
+  hours: "Monday to Saturday, 11:00 AM – 7:00 PM",
+  hoursShort: "Mon – Sat: 11:00 AM – 7:00 PM",
 };

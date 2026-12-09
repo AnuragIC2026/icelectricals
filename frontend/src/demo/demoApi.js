@@ -12,7 +12,7 @@
  */
 import snapshot from "./snapshot.json";
 
-const STATE_KEY = "ic_demo_state_v3";
+const STATE_KEY = "ic_demo_state_v4";
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
@@ -88,6 +88,7 @@ function initialState() {
 
 // The snapshot predates the FIRST100 offer; add it the way migration 007 does.
 function withFirstOrderCoupon(coupons) {
+  coupons = coupons.filter((c) => c.code !== "WELCOME50"); // removed from the store
   if (coupons.some((c) => c.code === "FIRST100")) return coupons;
   return [
     {

@@ -150,6 +150,18 @@ export function businessJsonLd(siteUrl, logoUrl) {
     email: BUSINESS.email,
     ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
     areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: BUSINESS.phone,
+      email: BUSINESS.email,
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "11:00",
+        closes: "19:00",
+      },
+    },
     priceRange: "₹₹",
     currenciesAccepted: "INR",
   };
