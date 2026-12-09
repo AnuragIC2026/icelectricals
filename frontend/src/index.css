@@ -103,3 +103,9 @@
   from { opacity: 0; transform: translateY(3px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Announcement bar: light sweep across the yellow strip. */
+@keyframes ic-shine {
+  0%, 55% { transform: translateX(0); }
+  100% { transform: translateX(400%); }
+}

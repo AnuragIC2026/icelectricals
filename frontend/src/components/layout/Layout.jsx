@@ -9,7 +9,7 @@ export default function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main-content" className="w-full pt-[120px] bg-background min-h-screen">
+      <main id="main-content" className="w-full pt-[127px] sm:pt-[138px] bg-background min-h-screen">
         <Outlet />
       </main>
       <Footer />

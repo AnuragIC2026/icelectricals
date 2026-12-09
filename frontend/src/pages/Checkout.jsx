@@ -501,7 +501,7 @@ export default function Checkout() {
         </div>
 
         <div className="w-full shrink-0 lg:w-80">
-          <div className="sticky top-36 rounded-2xl border border-neutral-200/70 bg-white p-5">
+          <div className="sticky top-40 rounded-2xl border border-neutral-200/70 bg-white p-5">
             <h2 className="font-display text-lg font-bold text-neutral-900">Order Summary</h2>
             <p className="mt-1 text-xs text-neutral-500">
               {itemCount} {itemCount === 1 ? "item" : "items"}

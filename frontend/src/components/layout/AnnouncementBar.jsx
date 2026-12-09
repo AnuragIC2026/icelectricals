@@ -2,10 +2,24 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ANNOUNCEMENTS, ANNOUNCEMENT_INTERVAL } from "../../config/announcements.js";
 
+// "**word**" in a message → highlighted word.
+function renderText(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") ? (
+      <strong key={i} className="font-extrabold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 /**
- * The dark strip at the top of every store page: rotating offers and notices
- * from config/announcements.js. Pauses on hover/focus; arrows on wider
- * screens; no fade for visitors who prefer reduced motion.
+ * The offers strip at the top of every store page (messages in
+ * config/announcements.js). Electric-yellow on brand navy so it's the first
+ * thing the eye lands on; rotates every few seconds, pauses on hover/focus,
+ * arrows on wider screens, no motion for reduced-motion visitors.
  */
 export default function AnnouncementBar() {
   const items = ANNOUNCEMENTS.filter((a) => a?.text);
@@ -23,49 +37,63 @@ export default function AnnouncementBar() {
   const go = (step) => setIndex((i) => (i + step + items.length) % items.length);
 
   const arrow =
-    "-my-1 hidden h-5 w-5 shrink-0 items-center justify-center rounded-full text-on-primary/70 transition-colors hover:bg-white/10 hover:text-on-primary sm:flex";
+    "hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#1b1850] transition-colors hover:bg-[#1b1850]/10 md:flex";
 
   return (
     <div
-      className="bg-primary-container text-on-primary px-3 py-1.5 sm:px-gutter sm:py-space-xs"
+      className="relative overflow-hidden bg-gradient-to-r from-[#FFC21A] via-[#FFE14D] to-[#FFC21A] text-[#1b1850]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="mx-auto flex max-w-[1360px] items-center justify-center gap-2 text-[11px] sm:gap-3 sm:text-body-sm sm:font-body-sm">
+      {/* soft shine sweeping across now and then */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent motion-safe:animate-[ic-shine_4.5s_ease-in-out_infinite] motion-reduce:hidden"
+      />
+
+      <div className="relative mx-auto flex max-w-[1360px] items-center justify-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-gutter sm:py-2">
         {items.length > 1 && (
           <button type="button" className={arrow} onClick={() => go(-1)} aria-label="Previous offer">
-            <span className="material-symbols-outlined text-[16px]">chevron_left</span>
+            <span className="material-symbols-outlined text-[20px]">chevron_left</span>
           </button>
         )}
 
         <p
           key={index}
           aria-live="polite"
-          className="flex min-w-0 items-center justify-center gap-1.5 motion-safe:animate-[ic-fade_400ms_ease-out]"
+          className="flex min-w-0 items-center justify-center gap-2 text-[12.5px] font-semibold leading-tight sm:gap-2.5 sm:text-sm motion-safe:animate-[ic-fade_400ms_ease-out]"
         >
           {item.icon && (
-            <span className="material-symbols-outlined shrink-0 text-[14px] text-secondary-container sm:text-[16px]">
-              {item.icon}
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1b1850] text-[#FFD43B] sm:h-7 sm:w-7">
+              <span className="material-symbols-outlined text-[15px] sm:text-[17px]">{item.icon}</span>
             </span>
           )}
-          <span className="truncate">{item.text}</span>
+          <span className="truncate sm:hidden">{renderText(item.short || item.text)}</span>
+          <span className="hidden truncate sm:inline">{renderText(item.text)}</span>
+          {item.code && (
+            <span className="shrink-0 rounded-md border border-dashed border-[#1b1850]/50 bg-white/70 px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-wider sm:px-2 sm:text-xs">
+              {item.code}
+            </span>
+          )}
           {item.link && (
             <Link
               to={item.link.to}
-              className="ml-1 shrink-0 whitespace-nowrap font-semibold text-secondary-fixed underline-offset-2 hover:underline"
+              className="shrink-0 whitespace-nowrap rounded-full bg-[#1b1850] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition-transform hover:scale-105 sm:px-3.5 sm:text-xs"
             >
-              {item.link.label} →
+              <span className="sm:hidden">{item.link.short || item.link.label}</span>
+              <span className="hidden sm:inline">{item.link.label}</span> →
             </Link>
           )}
         </p>
 
         {items.length > 1 && (
           <button type="button" className={arrow} onClick={() => go(1)} aria-label="Next offer">
-            <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+            <span className="material-symbols-outlined text-[20px]">chevron_right</span>
           </button>
         )}
+
       </div>
     </div>
   );

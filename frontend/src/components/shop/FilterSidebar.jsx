@@ -63,7 +63,7 @@ export default function FilterSidebar({
 
   return (
     <aside
-      className={`${mobileOpen ? "fixed inset-0 z-50 flex" : "hidden"} lg:sticky lg:top-36 lg:z-auto lg:flex lg:h-fit lg:w-64 lg:shrink-0`}
+      className={`${mobileOpen ? "fixed inset-0 z-50 flex" : "hidden"} lg:sticky lg:top-40 lg:z-auto lg:flex lg:h-fit lg:w-64 lg:shrink-0`}
     >
       {mobileOpen && (
         <button
