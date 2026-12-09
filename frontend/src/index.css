@@ -109,3 +109,18 @@
   0%, 55% { transform: translateX(0); }
   100% { transform: translateX(400%); }
 }
+
+/* 404 page: hanging bulb that swings and flickers like a blown fuse. */
+@keyframes ic-swing {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes ic-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.25; }
+}
+@keyframes ic-spark {
+  0%, 18% { opacity: 0; }
+  20%, 24% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}

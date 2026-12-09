@@ -32,7 +32,7 @@ export default function AccountLayout() {
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside className="lg:w-56 lg:shrink-0">
-          <nav className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-1">
+          <nav className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}

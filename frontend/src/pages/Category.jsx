@@ -11,6 +11,7 @@ import { fetchCategoryBySlug } from "../services/catalogApi.js";
 import { useCategories } from "../context/CategoriesContext.jsx";
 import { useSeo, SITE_URL, rawCategory } from "../seo/Seo.jsx";
 import { categoryMeta, privateMeta } from "../seo/meta.js";
+import NotFound from "./NotFound.jsx";
 
 export default function Category() {
   const { slug } = useParams();
@@ -59,15 +60,7 @@ export default function Category() {
   }
 
   if (notFound || !category) {
-    return (
-      <div className="mx-auto max-w-[1360px] px-4 py-24 text-center sm:px-6 lg:px-8">
-        <h1 className="font-display text-2xl font-bold text-neutral-900">Category not found</h1>
-        <p className="mt-2 text-sm text-neutral-500">This category doesn&apos;t exist yet.</p>
-        <Button to="/shop" variant="secondary" className="mt-6">
-          Browse all products
-        </Button>
-      </div>
-    );
+    return <NotFound title="This category has been switched off." message="It may have been renamed or removed. Try searching, or pick a category below." />;
   }
 
   // Subcategories (e.g. Desert Cooler) usually have no banner of their own —

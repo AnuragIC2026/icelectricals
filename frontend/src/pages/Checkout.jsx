@@ -454,7 +454,7 @@ export default function Checkout() {
               <div>
                 <p className="font-semibold text-neutral-900">Standard Delivery</p>
                 <p className="text-neutral-500">
-                  3–5 business days · Free over ₹999, otherwise {formatPrice(SHIPPING_FEE)}
+                  {POLICY.deliveryTime} in {POLICY.deliveryArea} · Free over ₹{POLICY.freeDeliveryAbove}, otherwise {formatPrice(SHIPPING_FEE)}
                 </p>
               </div>
             </div>

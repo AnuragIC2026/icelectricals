@@ -20,6 +20,7 @@ import { useCart } from "../context/CartContext.jsx";
 import { useWishlist } from "../context/WishlistContext.jsx";
 import { useSeo, SITE_URL, rawProduct } from "../seo/Seo.jsx";
 import { productMeta, privateMeta } from "../seo/meta.js";
+import NotFound from "./NotFound.jsx";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -66,15 +67,7 @@ export default function ProductDetail() {
   }
 
   if (notFound || !product) {
-    return (
-      <div className="mx-auto max-w-[1360px] px-4 py-24 text-center sm:px-6 lg:px-8">
-        <h1 className="font-display text-2xl font-bold text-neutral-900">Product not found</h1>
-        <p className="mt-2 text-sm text-neutral-500">This product doesn&apos;t exist yet.</p>
-        <Button to="/shop" variant="secondary" className="mt-6">
-          Browse all products
-        </Button>
-      </div>
-    );
+    return <NotFound title="This product has been switched off." message="It may be discontinued or the link is wrong. Try searching, or browse what's in stock." />;
   }
 
   return <ProductDetailView product={product} />;
