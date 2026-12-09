@@ -115,6 +115,17 @@ export default function OrderDetail() {
             <p className="mt-1">{order.customer_notes}</p>
           </div>
         )}
+
+        {order.gstin && (
+          <div className="mt-4 border-t border-neutral-100 pt-4 text-sm text-neutral-600">
+            <p className="font-semibold text-neutral-900">GST invoice requested</p>
+            <p className="mt-1">
+              {order.gst_business_name}
+              <br />
+              GSTIN: <span className="font-mono">{order.gstin}</span>
+            </p>
+          </div>
+        )}
       </div>
 
       <RazorpayPayButton order={order} onPaid={setOrder} />

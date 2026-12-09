@@ -10,6 +10,7 @@ import { api } from "../services/api.js";
 import { formatPrice } from "../utils/formatPrice.js";
 import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
+import { useFirstOrderOffer } from "../hooks/useFirstOrderOffer.js";
 
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
@@ -17,6 +18,7 @@ const SHIPPING_FEE = 79;
 export default function Cart() {
   useSeo(privateMeta("Your Cart", "/cart"));
   const { items, updateQuantity, removeItem, subtotal, itemCount } = useCart();
+  const { offer: firstOrder, eligible: firstOrderEligible } = useFirstOrderOffer();
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null); // { code, discount }
   const [couponError, setCouponError] = useState("");
@@ -131,6 +133,26 @@ export default function Cart() {
         <div className="w-full shrink-0 lg:w-80">
           <div className="rounded-2xl border border-neutral-200/70 bg-white p-5">
             <h2 className="font-display text-lg font-bold text-neutral-900">Order Summary</h2>
+
+            {firstOrderEligible && (
+              <p
+                className={`mt-4 rounded-xl p-3 text-xs ${
+                  subtotal >= firstOrder.minOrder ? "bg-emerald-50 text-emerald-800" : "bg-neutral-50 text-neutral-600"
+                }`}
+              >
+                {subtotal >= firstOrder.minOrder ? (
+                  <>
+                    <strong>First order? You get ₹{firstOrder.discount} off</strong> — use code{" "}
+                    <strong>{firstOrder.code}</strong> at checkout.
+                  </>
+                ) : (
+                  <>
+                    Add <strong>₹{(firstOrder.minOrder - subtotal).toLocaleString("en-IN")}</strong> more to get ₹
+                    {firstOrder.discount} off your first order.
+                  </>
+                )}
+              </p>
+            )}
 
             <form onSubmit={handleApplyCoupon} className="mt-4 flex gap-2">
               <label htmlFor="coupon" className="sr-only">

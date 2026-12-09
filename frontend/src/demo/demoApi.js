@@ -12,7 +12,7 @@
  */
 import snapshot from "./snapshot.json";
 
-const STATE_KEY = "ic_demo_state_v1";
+const STATE_KEY = "ic_demo_state_v2";
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
@@ -69,7 +69,7 @@ function initialState() {
     adminCustomerList: clone(R["admin GET /admin/customers"].data),
     adminCustomers,
     reviews: clone(R["admin GET /admin/reviews"].data),
-    coupons: clone(R["admin GET /coupons"].data),
+    coupons: withFirstOrderCoupon(clone(R["admin GET /coupons"].data)),
     addresses: clone(R["customer GET /customers/me/addresses"].data),
     profile: clone(snapshot.auth.customer.me.data),
     cart: [],
@@ -77,6 +77,24 @@ function initialState() {
     nextId: 1000,
   };
 }
+
+// The snapshot predates the FIRST100 offer; add it the way migration 007 does.
+function withFirstOrderCoupon(coupons) {
+  if (coupons.some((c) => c.code === "FIRST100")) return coupons;
+  return [
+    {
+      id: 900, code: "FIRST100", type: "fixed", value: 100, min_order_amount: 1500, usage_limit: null,
+      used_count: 0, starts_at: null, expires_at: null, is_active: 1, first_order_only: 1,
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+    },
+    ...coupons,
+  ];
+}
+
+// Demo rule for "first order": the demo customer counts as new until they place
+// an order in this demo (the sample order history from the snapshot is ignored).
+const demoHasOrdered = () =>
+  state.myOrderList.some((o) => String(o.order_number).startsWith("IC-DEMO") && !["cancelled", "refunded"].includes(o.status));
 
 let state = load();
 
@@ -201,9 +219,12 @@ function wishlistPayload() {
   );
 }
 
-function validateCoupon(code, subtotal) {
+function validateCoupon(code, subtotal, ctx = {}) {
   const c = state.coupons.find((x) => x.code === String(code || "").toUpperCase());
   if (!c || !c.is_active) throw new DemoError(400, "Invalid coupon code.");
+  if (c.first_order_only && ctx.role === "customer" && demoHasOrdered()) {
+    throw new DemoError(400, "This offer is only valid on your first order.");
+  }
   if (c.min_order_amount && subtotal < c.min_order_amount) {
     throw new DemoError(400, `This coupon needs a minimum order of ₹${c.min_order_amount}.`);
   }
@@ -313,7 +334,7 @@ async function route(method, path, body, ctx) {
 
   // ---- coupons ----
   if (method === "GET" && p === "/coupons/validate") {
-    return ok(validateCoupon(q.get("code"), Number(q.get("subtotal")) || 0));
+    return ok(validateCoupon(q.get("code"), Number(q.get("subtotal")) || 0, ctx));
   }
 
   // ---- cart ----
@@ -517,6 +538,7 @@ async function route(method, path, body, ctx) {
       starts_at: body.startsAt ?? null,
       expires_at: body.expiresAt ?? null,
       is_active: body.isActive === false ? 0 : 1,
+      first_order_only: body.firstOrderOnly ? 1 : 0,
       updated_at: now(),
     };
     if (method === "POST") {
@@ -620,7 +642,13 @@ function placeOrder(body) {
   const provider = body.paymentProvider === "razorpay" ? "razorpay" : "cod";
   const addr = state.addresses.find((a) => a.id === Number(body.shippingAddressId));
   if (!addr) throw new DemoError(422, "Please choose a delivery address.");
-  const discount = body.couponCode ? validateCoupon(body.couponCode, cart.subtotal).discount : 0;
+  const discount = body.couponCode ? validateCoupon(body.couponCode, cart.subtotal, { role: "customer" }).discount : 0;
+  let gstin = null;
+  if (body.gstin) {
+    gstin = String(body.gstin).toUpperCase();
+    if (!/^[0-3][0-9][A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin)) throw new DemoError(422, "That GSTIN doesn't look right.");
+    if (!String(body.gstBusinessName || "").trim()) throw new DemoError(422, "Enter the business name registered for this GSTIN.");
+  }
   const shipping = cart.subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   const id = newId();
   const created = now();
@@ -639,6 +667,8 @@ function placeOrder(body) {
     shipping_address_id: addr.id,
     billing_address_id: Number(body.billingAddressId) || addr.id,
     customer_notes: body.notes || null,
+    gstin,
+    gst_business_name: gstin ? String(body.gstBusinessName).trim() : null,
     created_at: created,
     updated_at: created,
     shipping_name: addr.full_name,

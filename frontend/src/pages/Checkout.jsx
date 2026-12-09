@@ -13,6 +13,8 @@ import Button from "../components/ui/Button.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
+import { useFirstOrderOffer } from "../hooks/useFirstOrderOffer.js";
+import { isValidGstin, normalizeGstin } from "../utils/gstin.js";
 
 // Cash on Delivery on/off — set VITE_ENABLE_COD=false in .env.production and rebuild
 // (and ENABLE_COD=false on the backend) to accept Razorpay payments only.
@@ -87,6 +89,15 @@ export default function Checkout() {
   const [couponError, setCouponError] = useState("");
   const [couponChecking, setCouponChecking] = useState(false);
 
+  // Optional GST invoice (B2B)
+  const [wantsGst, setWantsGst] = useState(false);
+  const [gstin, setGstin] = useState("");
+  const [gstBusinessName, setGstBusinessName] = useState("");
+  const [gstTouched, setGstTouched] = useState(false);
+  const gstinValid = isValidGstin(gstin);
+
+  const { offer: firstOrder, eligible: firstOrderEligible } = useFirstOrderOffer();
+
   const [placing, setPlacing] = useState(false);
   const [placeError, setPlaceError] = useState("");
 
@@ -147,7 +158,10 @@ export default function Checkout() {
 
   async function handleApplyCoupon(event) {
     event.preventDefault();
-    const code = couponInput.trim();
+    await applyCouponCode(couponInput.trim());
+  }
+
+  async function applyCouponCode(code) {
     if (!code) return;
 
     setCouponChecking(true);
@@ -178,6 +192,17 @@ export default function Checkout() {
       setPlaceError("Please select a billing address.");
       return;
     }
+    if (wantsGst) {
+      setGstTouched(true);
+      if (!gstinValid) {
+        setPlaceError("Please enter a valid GSTIN, or untick the GST invoice option.");
+        return;
+      }
+      if (!gstBusinessName.trim()) {
+        setPlaceError("Please enter the business name registered for your GSTIN.");
+        return;
+      }
+    }
 
     setPlacing(true);
     setPlaceError("");
@@ -188,6 +213,8 @@ export default function Checkout() {
         couponCode: appliedCoupon ? appliedCoupon.code : undefined,
         paymentProvider,
         notes: notes.trim() || undefined,
+        gstin: wantsGst ? normalizeGstin(gstin) : undefined,
+        gstBusinessName: wantsGst ? gstBusinessName.trim() : undefined,
       });
 
       // The order is created either way at this point (payment_status is
@@ -327,6 +354,71 @@ export default function Checkout() {
             )}
           </Card>
 
+          <Card title="GST Invoice (optional)">
+            <label className="flex items-start gap-2.5 text-sm text-neutral-700">
+              <input
+                type="checkbox"
+                checked={wantsGst}
+                onChange={(e) => setWantsGst(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-brand-500 focus:ring-brand-500"
+              />
+              <span>
+                I need a GST invoice for my business
+                <span className="mt-0.5 block text-xs text-neutral-500">
+                  Claim input tax credit — IC Electricals will issue a GST invoice in your business name.
+                </span>
+              </span>
+            </label>
+
+            {wantsGst && (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="gstin" className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                    GSTIN
+                  </label>
+                  <input
+                    id="gstin"
+                    value={gstin}
+                    onChange={(e) => setGstin(normalizeGstin(e.target.value).slice(0, 15))}
+                    onBlur={() => setGstTouched(true)}
+                    placeholder="e.g. 18ABCDE1234F1Z5"
+                    autoComplete="off"
+                    spellCheck="false"
+                    maxLength={15}
+                    aria-invalid={gstTouched && !gstinValid}
+                    className={`w-full rounded-xl border px-4 py-2.5 font-mono text-sm uppercase tracking-wider focus:outline-none ${
+                      gstTouched && !gstinValid ? "border-rose-300 focus:border-rose-500" : "border-neutral-200 focus:border-brand-500"
+                    }`}
+                  />
+                  {gstTouched && gstin && !gstinValid && (
+                    <p className="mt-1 text-xs text-rose-600">This GSTIN doesn&apos;t look right — please check it.</p>
+                  )}
+                  {gstinValid && (
+                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-600">
+                      <Icon name="check" className="text-[14px]" /> Valid GSTIN
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label htmlFor="gst-business" className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                    Registered business name
+                  </label>
+                  <input
+                    id="gst-business"
+                    value={gstBusinessName}
+                    onChange={(e) => setGstBusinessName(e.target.value)}
+                    placeholder="As on your GST certificate"
+                    maxLength={255}
+                    className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none"
+                  />
+                </div>
+                <p className="text-xs text-neutral-500 sm:col-span-2">
+                  The invoice uses your billing address above. Make sure it matches your GST registration.
+                </p>
+              </div>
+            )}
+          </Card>
+
           <Card title="Delivery Method">
             <div className="flex items-start gap-3 text-sm">
               <Icon name="truck" className="mt-0.5 text-brand-500" />
@@ -403,6 +495,30 @@ export default function Checkout() {
             <p className="mt-1 text-xs text-neutral-500">
               {itemCount} {itemCount === 1 ? "item" : "items"}
             </p>
+
+            {firstOrderEligible && !appliedCoupon && (
+              subtotal >= firstOrder.minOrder ? (
+                <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+                  <p className="font-semibold">Your first order gets ₹{firstOrder.discount} off!</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCouponInput(firstOrder.code);
+                      applyCouponCode(firstOrder.code);
+                    }}
+                    disabled={couponChecking}
+                    className="mt-2 rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    Apply {firstOrder.code}
+                  </button>
+                </div>
+              ) : (
+                <p className="mt-4 rounded-xl bg-neutral-50 p-3 text-xs text-neutral-600">
+                  Add <strong>₹{(firstOrder.minOrder - subtotal).toLocaleString("en-IN")}</strong> more to get ₹
+                  {firstOrder.discount} off your first order.
+                </p>
+              )
+            )}
 
             <form onSubmit={handleApplyCoupon} className="mt-4 flex gap-2">
               <label htmlFor="checkout-coupon" className="sr-only">

@@ -250,6 +250,20 @@ export default function AdminOrderDetail() {
             {order.shipping_postal_code}
           </p>
         </Card>
+
+        {order.gstin && (
+          <Card title="GST Invoice Requested">
+            <p className="text-sm text-neutral-600">
+              {order.gst_business_name}
+              <br />
+              GSTIN: <span className="font-mono font-semibold text-neutral-900">{order.gstin}</span>
+            </p>
+            <p className="mt-2 text-xs text-neutral-500">
+              Issue a GST invoice to this business (state code {order.gstin.slice(0, 2)}
+              {order.gstin.startsWith("18") ? " — Assam, intra-state: CGST + SGST" : " — outside Assam: IGST"}).
+            </p>
+          </Card>
+        )}
       </div>
 
       <div className="mt-6">

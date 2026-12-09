@@ -6,6 +6,7 @@ import { CategoriesProvider } from "./context/CategoriesContext.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
 import { WishlistProvider } from "./context/WishlistContext.jsx";
 import DemoBanner from "./demo/DemoBanner.jsx";
+import FirstOrderPopup from "./components/home/FirstOrderPopup.jsx";
 import { IS_ADMIN_APP } from "./config/sites.js";
 import "./index.css";
 
@@ -31,6 +32,7 @@ const store = (
       <WishlistProvider>
         <DemoBanner />
         <RootApp />
+        <FirstOrderPopup />
       </WishlistProvider>
     </CartProvider>
   </CategoriesProvider>

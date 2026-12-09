@@ -69,7 +69,14 @@ export default function AdminOrders() {
               {orders.map((order) => (
                 <tr key={order.id} className="hover:bg-neutral-50">
                   <td className="px-5 py-3">
-                    <p className="font-semibold text-neutral-900">{order.order_number}</p>
+                    <p className="font-semibold text-neutral-900">
+                      {order.order_number}
+                      {order.gstin && (
+                        <span className="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-700">
+                          GST
+                        </span>
+                      )}
+                    </p>
                     <p className="text-xs text-neutral-400">
                       {new Date(order.created_at).toLocaleDateString("en-IN", {
                         day: "numeric",

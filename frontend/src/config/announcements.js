@@ -12,6 +12,11 @@
  */
 export const ANNOUNCEMENTS = [
   {
+    icon: "redeem",
+    text: "₹100 off your first order above ₹1,500 — use code FIRST100",
+    link: { label: "Shop now", to: "/shop" },
+  },
+  {
     icon: "local_shipping",
     text: "Free delivery in Guwahati on orders above ₹999",
     link: { label: "Shop now", to: "/shop" },

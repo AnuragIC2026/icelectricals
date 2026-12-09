@@ -15,6 +15,7 @@ const EMPTY_FORM = {
   startsAt: "",
   expiresAt: "",
   isActive: true,
+  firstOrderOnly: false,
 };
 
 // Backend stores full timestamps; <input type="date"> wants YYYY-MM-DD.
@@ -33,6 +34,7 @@ function toForm(coupon) {
     startsAt: toDateInput(coupon.starts_at),
     expiresAt: toDateInput(coupon.expires_at),
     isActive: Boolean(coupon.is_active),
+    firstOrderOnly: Boolean(coupon.first_order_only),
   };
 }
 
@@ -105,6 +107,7 @@ export default function AdminCoupons() {
       startsAt: form.startsAt || null,
       expiresAt: form.expiresAt || null,
       isActive: form.isActive,
+      firstOrderOnly: form.firstOrderOnly,
     };
 
     try {
@@ -258,6 +261,21 @@ export default function AdminCoupons() {
               Active
             </label>
 
+            <label className="flex items-start gap-2 text-sm font-medium text-neutral-700">
+              <input
+                type="checkbox"
+                checked={form.firstOrderOnly}
+                onChange={(e) => updateField("firstOrderOnly", e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-brand-500 focus:ring-brand-500"
+              />
+              <span>
+                First order only
+                <span className="block text-xs font-normal text-neutral-500">
+                  Only customers who haven&apos;t placed a paid or Cash-on-Delivery order yet can use it.
+                </span>
+              </span>
+            </label>
+
             <div className="flex gap-3">
               <Button type="submit" variant="primary" disabled={submitting}>
                 {submitting && <Icon name="spinner" className="animate-spin" />}
@@ -296,7 +314,14 @@ export default function AdminCoupons() {
             <tbody className="divide-y divide-neutral-100">
               {coupons.map((coupon) => (
                 <tr key={coupon.id} className="hover:bg-neutral-50">
-                  <td className="px-5 py-3 font-semibold text-neutral-900">{coupon.code}</td>
+                  <td className="px-5 py-3 font-semibold text-neutral-900">
+                    {coupon.code}
+                    {Boolean(coupon.first_order_only) && (
+                      <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-600">
+                        First order
+                      </span>
+                    )}
+                  </td>
                   <td className="px-5 py-3 text-neutral-600">
                     {coupon.type === "percent"
                       ? `${Number(coupon.value)}% off`
