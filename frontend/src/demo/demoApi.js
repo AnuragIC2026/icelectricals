@@ -614,9 +614,10 @@ function saveProduct(existing, body) {
 function placeOrder(body) {
   const cart = cartPayload().data;
   if (!cart.items.length) throw new DemoError(422, "Your cart is empty.");
-  if (body.paymentProvider && body.paymentProvider !== "cod") {
-    throw new DemoError(403, "Online payment is turned off in this demo. Choose Cash on Delivery to place a test order.");
-  }
+  // Online payment (Razorpay, the checkout default) can't run in the demo: the
+  // order is still created with payment pending, and the payment step that
+  // follows fails gracefully onto the order page.
+  const provider = body.paymentProvider === "razorpay" ? "razorpay" : "cod";
   const addr = state.addresses.find((a) => a.id === Number(body.shippingAddressId));
   if (!addr) throw new DemoError(422, "Please choose a delivery address.");
   const discount = body.couponCode ? validateCoupon(body.couponCode, cart.subtotal).discount : 0;
@@ -658,7 +659,7 @@ function placeOrder(body) {
       line_total: effectivePrice(i) * i.quantity,
     })),
     shipment: null,
-    payment: { id, provider: "cod", status: "pending", provider_payment_id: null, amount: total },
+    payment: { id, provider, status: "pending", provider_payment_id: null, amount: total },
   };
   const LIST_KEYS = ["id", "order_number", "user_id", "status", "payment_status", "subtotal", "discount", "shipping_fee", "total", "coupon_code", "shipping_address_id", "billing_address_id", "customer_notes", "created_at", "updated_at", "customer_name", "customer_email"];
   const listRow = Object.fromEntries(LIST_KEYS.map((k) => [k, order[k]]));
