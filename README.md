@@ -31,6 +31,14 @@ npm run dev
 See `backend/README.md` for full setup details, demo login credentials, and
 an API endpoint reference.
 
+## Demo preview (GitHub Pages)
+
+`npm run build:demo` builds a version that needs no backend: API calls are
+answered in the browser from `src/demo/snapshot.json` (real responses
+recorded from the backend with sample data). It's published to the
+`gh-pages` branch and served at https://anuragic2026.github.io/icelectricals/.
+Demo builds only — normal `npm run build` never includes the demo code.
+
 ## Deploying the frontend to Hostinger
 
 The frontend is a static site: build it, upload `dist/`.

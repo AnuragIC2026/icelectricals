@@ -26,6 +26,9 @@ async function shrinkImage(file) {
 
 /** Uploads one photo (admin only) and resolves to its public URL. */
 export async function uploadProductImage(file) {
+  if (import.meta.env.VITE_DEMO === "true") {
+    throw new ApiRequestError(403, "Photo upload is turned off in this demo. Paste an image URL instead.");
+  }
   if (!ALLOWED_TYPES.includes(file.type)) {
     throw new ApiRequestError(415, `"${file.name}" isn't a JPEG, PNG, WebP or GIF image.`);
   }

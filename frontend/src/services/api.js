@@ -41,7 +41,20 @@ export class ApiRequestError extends Error {
  * with the backend's message/details on failure so callers can show
  * field-level validation errors where useful.
  */
+export const IS_DEMO = import.meta.env.VITE_DEMO === "true";
+
 export async function apiFetch(path, { method = "GET", body, auth = true, headers = {} } = {}) {
+  if (IS_DEMO) {
+    // Demo build (e.g. GitHub Pages preview): no server — answer from the
+    // in-browser demo backend. Loaded lazily so normal builds never ship it.
+    const { demoFetch } = await import("../demo/demoApi.js");
+    try {
+      return await demoFetch(path, { method, body, token: auth ? getToken() : null });
+    } catch (err) {
+      throw new ApiRequestError(err.status || 500, err.message);
+    }
+  }
+
   const requestHeaders = { "Content-Type": "application/json", ...headers };
 
   if (auth) {
