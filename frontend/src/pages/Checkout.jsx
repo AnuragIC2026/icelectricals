@@ -14,6 +14,10 @@ import Icon from "../components/ui/Icon.jsx";
 import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
 
+// Cash on Delivery on/off — set VITE_ENABLE_COD=false in .env.production and rebuild
+// (and ENABLE_COD=false on the backend) to accept Razorpay payments only.
+const COD_ENABLED = import.meta.env.VITE_ENABLE_COD !== "false";
+
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
@@ -355,6 +359,7 @@ export default function Checkout() {
                   via Razorpay
                 </span>
               </label>
+              {COD_ENABLED && (
               <label
                 className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm transition-colors ${
                   paymentProvider === "cod"
@@ -370,6 +375,7 @@ export default function Checkout() {
                 />
                 <span className="font-semibold text-neutral-900">Cash on Delivery</span>
               </label>
+              )}
               {paymentProvider === "razorpay" && (
                 <p className="text-xs text-neutral-500">
                   You&apos;ll place the order first, then complete payment in a secure Razorpay window.
