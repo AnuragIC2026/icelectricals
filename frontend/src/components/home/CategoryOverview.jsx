@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCategories } from "../../context/CategoriesContext.jsx";
+import { BUSINESS } from "../../seo/meta.js";
 
 // Material Symbols icon per category slug (presentation only). Any category
 // without an entry — e.g. one created later in the admin panel — gets "category".
@@ -28,12 +29,13 @@ export default function CategoryOverview() {
             <span className="w-2 h-2 rounded-full bg-discount-emerald animate-pulse"></span>
             {" Authorized Crompton Hub Guwahati"}
           </div>
-          {/* The home page's single h1 — keep the main keywords (Crompton, distributor, Guwahati) in it. */}
+          {/* The home page's single h1. Text lives in seo/meta.js (BUSINESS.homeHeading/homeIntro)
+              so the prerendered HTML and the live page always say the same thing. */}
           <h1 className="font-headline-lg text-headline-lg text-primary max-w-full">
-            IC Electricals | Authorised Crompton Distributor in Guwahati
+            {BUSINESS.homeHeading}
           </h1>
           <p className="font-body-lg text-body-lg text-text-secondary max-w-4xl mt-2">
-            Your go-to destination for genuine Crompton fans, water heaters, lights and appliances in Guwahati. Supplying certified, energy-efficient solutions for residential complexes, architects, and commercial projects across Assam.
+            {BUSINESS.homeIntro}
           </p>
           {/* Category Discovery Grid — real categories */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 w-full mt-8">

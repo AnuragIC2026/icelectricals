@@ -78,7 +78,7 @@ export default function Header() {
           <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-space-md">
             <div className="flex items-center gap-space-md flex-shrink-0">
               <Link to="/">
-              <img alt="Image" className="h-12 w-auto object-contain" src={logo} />
+              <img alt="IC Electricals Guwahati – home" width="131" height="48" className="h-12 w-auto object-contain" src={logo} />
           </Link>
             </div>
             <HeaderSearch />

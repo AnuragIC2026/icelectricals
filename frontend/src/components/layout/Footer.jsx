@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
             <div className="lg:col-span-2 flex flex-col gap-space-md">
               <div className="flex items-center gap-space-md">
-                <img alt="Image" className="h-16 w-auto object-contain p-1" src={logo} />
+                <img alt="IC Electricals" loading="lazy" className="h-16 w-auto object-contain p-1" src={logo} />
                
               </div>
               <p className="font-body-md text-body-md text-on-primary-container max-w-md">

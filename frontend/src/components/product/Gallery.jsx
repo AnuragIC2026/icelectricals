@@ -48,7 +48,7 @@ export default function Gallery({ images = [], alt, showThumbnails = false }) {
                 index === activeIndex ? "border-brand-500" : "border-transparent hover:border-neutral-200"
               }`}
             >
-              <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <img src={src} alt={`${alt} – photo ${index + 1}`} className="h-full w-full object-cover" loading="lazy" />
             </button>
           ))}
         </div>

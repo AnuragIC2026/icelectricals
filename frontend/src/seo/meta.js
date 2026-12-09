@@ -13,9 +13,13 @@
 
 export const BUSINESS = {
   name: "IC Electricals",
-  tagline: "Authorised Crompton Distributor in Guwahati",
+  tagline: "Crompton, BLDC Fans & Electricals in Guwahati",
+  // Home page h1 (CategoryOverview.jsx uses this too, so page and prerender match).
+  homeHeading: "IC Electricals – Crompton, BLDC Fans & Electricals in Guwahati",
+  homeIntro:
+    "Your go-to destination in Guwahati for genuine Crompton and other top-brand BLDC fans, ceiling fans, water heaters, LED lights and home appliances. Supplying certified, energy-efficient solutions for homes, residential complexes, architects and commercial projects across Assam.",
   description:
-    "IC Electricals is an authorised distributor of Crompton fans, water heaters, lights, kitchen and home appliances in Guwahati, Assam — for homes, businesses, architects and contractors.",
+    "IC Electricals is an electrical and home appliance store in Guwahati, Assam, selling Crompton and other leading brands — BLDC and ceiling fans, water heaters (geysers), LED lights, air coolers and kitchen appliances — for homes, businesses, architects and contractors.",
   phone: "+91-99571-71355",
   email: "anuragtraders2013@gmail.com",
   address: {
@@ -46,9 +50,93 @@ const inr = (n) =>
 export const effectivePrice = (p) =>
   p.sale_price != null && p.sale_price !== "" ? Number(p.sale_price) : Number(p.price);
 
+// Brand from the product name, for Google's product data. Add brands here as the range grows.
+const BRANDS = ["Crompton", "Havells", "Orient", "Bajaj", "Usha", "Atomberg", "Polycab", "Philips", "Syska", "V-Guard", "Wipro", "Anchor", "Racold", "AO Smith", "Symphony", "Prestige"];
 function brandOf(name = "") {
-  return /^crompton\b/i.test(name) ? "Crompton" : null;
+  const n = name.toLowerCase();
+  return BRANDS.find((b) => n.startsWith(b.toLowerCase())) || null;
 }
+
+/**
+ * Search-led titles/descriptions per category, written around how people in
+ * Guwahati search ("BLDC fans in Guwahati", "geyser price in Guwahati").
+ * Keyed by category slug; categories not listed get a generic pattern.
+ * Only affects <title>/meta — the visible page content is unchanged.
+ */
+const CATEGORY_SEO = {
+  fans: {
+    title: "Ceiling Fans, BLDC Fans & Table Fans in Guwahati",
+    description: "Buy ceiling fans, energy-saving BLDC fans and table fans in Guwahati — Crompton and other top brands at the best price, with delivery across Assam.",
+  },
+  "ceiling-fans": {
+    title: "Ceiling Fans & BLDC Fans in Guwahati – Price",
+    description: "Shop ceiling fans and BLDC (energy-saving) fans in Guwahati — decorative, high-speed and remote-controlled models from Crompton and more. Best prices, delivery across Assam.",
+  },
+  "table-fans": {
+    title: "Table Fans in Guwahati – Price",
+    description: "Buy table fans in Guwahati from Crompton and other top brands — high-speed, silent and oscillating models at the best price.",
+  },
+  "water-heaters": {
+    title: "Water Heaters & Geysers in Guwahati",
+    description: "Buy geysers and water heaters in Guwahati — storage, instant and immersion rods from Crompton and other top brands, at the best price with delivery across Assam.",
+  },
+  "storage-heaters": {
+    title: "Storage Water Heaters (Geysers) in Guwahati",
+    description: "Storage geysers in Guwahati — 10 to 25 litre water heaters from Crompton and other top brands, at the best price.",
+  },
+  "instant-heaters": {
+    title: "Instant Water Heaters & Geysers in Guwahati",
+    description: "Instant geysers for kitchens and bathrooms in Guwahati — compact, fast-heating water heaters at the best price.",
+  },
+  "immersion-rod": {
+    title: "Immersion Rods in Guwahati – Price",
+    description: "Buy immersion rod water heaters in Guwahati from Crompton and other trusted brands, at the best price.",
+  },
+  "smart-lights": {
+    title: "LED Lights in Guwahati – Tube Lights, Ceiling Lights",
+    description: "Buy LED lights in Guwahati — LED tube lights and battens, ceiling lights, spotlights and extension boards from Crompton and other top brands.",
+  },
+  "tube-lights": {
+    title: "LED Tube Lights & Battens in Guwahati",
+    description: "Energy-saving LED tube lights and batten lights in Guwahati from Crompton and more, at the best price.",
+  },
+  "ceiling-lights": {
+    title: "LED Ceiling Lights & Panel Lights in Guwahati",
+    description: "LED ceiling, panel and spot lights for homes and offices in Guwahati — Crompton and other top brands.",
+  },
+  "extension-board": {
+    title: "Extension Boards in Guwahati – Price",
+    description: "Buy extension boards and power strips in Guwahati with surge protection, from Crompton and other trusted brands.",
+  },
+  "air-coolers": {
+    title: "Air Coolers in Guwahati – Desert, Tower & Personal",
+    description: "Buy air coolers in Guwahati — desert, tower and personal coolers from Crompton and other top brands, at the best price with delivery across Assam.",
+  },
+  coolers: {
+    title: "Coolers in Guwahati – Desert, Tower & Personal",
+    description: "Shop desert, tower and personal air coolers in Guwahati from Crompton and other top brands, at the best price.",
+  },
+  "food-preparation": {
+    title: "Mixer Grinders & Blenders in Guwahati – Price",
+    description: "Buy mixer grinders, juicer mixers and blenders in Guwahati from Crompton and other top brands, at the best price.",
+  },
+  cooking: {
+    title: "Induction Cooktops & Sandwich Makers in Guwahati",
+    description: "Induction cooktops, sandwich makers and grills in Guwahati from Crompton and other trusted brands, at the best price.",
+  },
+  brewing: {
+    title: "Electric Kettles in Guwahati – Price",
+    description: "Buy electric kettles in Guwahati — fast-boiling, cool-touch models from Crompton and other top brands.",
+  },
+  "fabric-care": {
+    title: "Electric Irons in Guwahati – Dry & Steam Irons",
+    description: "Buy dry irons and steam irons in Guwahati from Crompton and other trusted brands, at the best price.",
+  },
+  appliances: {
+    title: "Kitchen Appliances in Guwahati – Mixers, Kettles, Irons",
+    description: "Buy kitchen and home appliances in Guwahati — mixer grinders, electric kettles, induction cooktops, sandwich makers and irons from Crompton and more.",
+  },
+};
 
 // ---------------------------------------------------------------------------
 // Site-wide structured data (in every page's <head>)
@@ -106,9 +194,9 @@ function breadcrumbJsonLd(siteUrl, crumbs) {
 
 export function homeMeta(siteUrl) {
   return {
-    title: `${BUSINESS.name} | ${BUSINESS.tagline}`,
+    title: `Crompton & BLDC Fans, Geysers, LED Lights in Guwahati | ${BUSINESS.name}`,
     description: clip(
-      "Buy genuine Crompton ceiling fans, water heaters & geysers, LED lights, air coolers and kitchen appliances from IC Electricals, Guwahati. Authorised distributor with delivery across Assam."
+      "Electrical & home appliance shop in Guwahati — Crompton and top brands of BLDC fans, ceiling fans, geysers, LED lights, coolers and kitchen appliances."
     ),
     path: "/",
     type: "website",
@@ -118,9 +206,9 @@ export function homeMeta(siteUrl) {
 
 export function shopMeta() {
   return {
-    title: `Shop All Crompton Products in Guwahati | ${BUSINESS.name}`,
+    title: `Shop Fans, Lights & Appliances in Guwahati | ${BUSINESS.name}`,
     description: clip(
-      "Browse the full IC Electricals catalogue — Crompton fans, water heaters, lights, coolers and appliances — with prices in ₹ and delivery across Assam."
+      "Browse the full IC Electricals range in Guwahati — Crompton and other top brands of BLDC fans, geysers, LED lights, coolers and appliances, with prices in ₹."
     ),
     path: "/shop",
     type: "website",
@@ -130,18 +218,18 @@ export function shopMeta() {
 
 export function categoryMeta(siteUrl, category) {
   const childNames = (category.children || []).map((c) => c.name);
-  const parent = (category.ancestors || []).at(-1);
-  const title = parent
-    ? `${category.name} – ${parent.name} in Guwahati | ${BUSINESS.name}`
-    : `${category.name} in Guwahati – Buy Crompton ${category.name} | ${BUSINESS.name}`;
+  const custom = CATEGORY_SEO[category.slug];
+  const title = `${custom?.title || `${category.name} in Guwahati – Price`} | ${BUSINESS.name}`;
   const description = clip(
-    [
-      category.description,
-      childNames.length ? `Shop ${childNames.join(", ")}.` : "",
-      `Genuine Crompton products from ${BUSINESS.name}, Guwahati.`,
-    ]
-      .filter(Boolean)
-      .join(" ")
+    custom?.description ||
+      [
+        `Buy ${category.name.toLowerCase()} in Guwahati.`,
+        category.description,
+        childNames.length ? `Shop ${childNames.join(", ")}.` : "",
+        `Top brands at the best price from ${BUSINESS.name}.`,
+      ]
+        .filter(Boolean)
+        .join(" ")
   );
   const crumbs = [
     { name: "Home", path: "/" },
@@ -174,9 +262,9 @@ export function productMeta(siteUrl, product) {
   const description = clip(
     product.description ||
       [
-        `Buy ${product.name} at ${inr(price)}${save ? ` (MRP ${inr(mrp)}, save ${save}%)` : ""}.`,
+        `Buy ${product.name} in Guwahati at ${inr(price)}${save ? ` (MRP ${inr(mrp)}, save ${save}%)` : ""}.`,
         specs ? `${specs}.` : "",
-        `${product.stock > 0 ? "In stock" : "Currently out of stock"} at ${BUSINESS.name}, Guwahati — delivery across Assam.`,
+        `${product.stock > 0 ? "In stock" : "Currently out of stock"} at ${BUSINESS.name} — delivery in Guwahati & across Assam.`,
       ]
         .filter(Boolean)
         .join(" ")
@@ -216,7 +304,7 @@ export function productMeta(siteUrl, product) {
   }
 
   return {
-    title: `${product.name} – Buy in Guwahati | ${BUSINESS.name}`,
+    title: `${product.name} Price in Guwahati | ${BUSINESS.name}`,
     description,
     path,
     image: images[0] || null,
