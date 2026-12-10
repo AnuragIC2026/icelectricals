@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { to: "/customers", label: "Customers", icon: "users" },
   { to: "/coupons", label: "Coupons", icon: "ticket" },
   { to: "/reviews", label: "Reviews", icon: "comment" },
+  { to: "/enquiries", label: "Enquiries", icon: "envelope" },
+  { to: "/security", label: "Security", icon: "lock" },
 ];
 
 export default function AdminLayout() {

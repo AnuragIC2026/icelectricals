@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import TextField from "../../components/ui/TextField.jsx";
 import Button from "../../components/ui/Button.jsx";
@@ -20,6 +20,8 @@ export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [needsOtp, setNeedsOtp] = useState(false); // password was right; 2-step code needed
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -40,10 +42,14 @@ export default function AdminLogin() {
       setError("Enter your email and password.");
       return;
     }
+    if (needsOtp && !/^\d{6}$/.test(otp.replace(/\s/g, ""))) {
+      setError("Enter the 6-digit code from your authenticator app.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
-      const user = await login(email.trim(), password);
+      const user = await login(email.trim(), password, needsOtp ? otp.replace(/\s/g, "") : undefined);
       if (user?.role !== "admin") {
         await logout();
         setError("That account doesn't have admin access.");
@@ -51,6 +57,13 @@ export default function AdminLogin() {
       }
       navigate(redirectTo, { replace: true });
     } catch (err) {
+      if (err.requires2fa) {
+        // First time: just move to the code step. After a wrong code: show why.
+        if (needsOtp) setError(err.message);
+        setNeedsOtp(true);
+        setOtp("");
+        return;
+      }
       setError(err.message || "Couldn't log in. Please try again.");
     } finally {
       setSubmitting(false);
@@ -72,6 +85,32 @@ export default function AdminLogin() {
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+          {needsOtp ? (
+            <>
+              <p className="rounded-lg bg-neutral-50 px-3 py-2.5 text-sm text-neutral-600">
+                Two-step login is on. Open your authenticator app and enter the 6-digit code for IC Electricals Admin.
+              </p>
+              <TextField
+                id="otp"
+                label="6-digit code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={7}
+                autoFocus
+                required
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+              />
+              <button
+                type="button"
+                onClick={() => { setNeedsOtp(false); setOtp(""); setError(""); }}
+                className="text-sm text-neutral-500 hover:text-neutral-900"
+              >
+                ← Use a different account
+              </button>
+            </>
+          ) : (
+          <>
           <TextField
             id="email"
             label="Email address"
@@ -101,9 +140,16 @@ export default function AdminLogin() {
               <Icon name={showPassword ? "eyeSlash" : "eye"} />
             </button>
           </div>
+          <div className="text-right">
+            <Link to="/forgot-password" className="text-sm text-neutral-500 hover:text-neutral-900">
+              Forgot password?
+            </Link>
+          </div>
+          </>
+          )}
           <Button type="submit" variant="primary" className="w-full justify-center" disabled={submitting}>
             {submitting && <Icon name="spinner" className="animate-spin" />}
-            {submitting ? "Logging in..." : "Log In"}
+            {submitting ? (needsOtp ? "Checking..." : "Logging in...") : needsOtp ? "Verify & log in" : "Log In"}
           </Button>
         </form>
 

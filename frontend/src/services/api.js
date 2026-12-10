@@ -28,10 +28,23 @@ export function clearToken() {
 
 /** Thrown on any non-2xx response. Carries the backend's message/details. */
 export class ApiRequestError extends Error {
-  constructor(status, message, details) {
+  constructor(status, message, details, payload) {
     super(message);
     this.status = status;
     this.details = details;
+    this.requires2fa = Boolean(payload?.requires2fa);
+  }
+}
+
+/** Fired when the server rejects our saved session (expired, revoked, disabled). */
+export const AUTH_EXPIRED_EVENT = "ic:auth-expired";
+function sessionRejected(path, sentToken) {
+  if (!sentToken || path.startsWith("/auth/login")) return;
+  clearToken();
+  try {
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+  } catch {
+    // Not in a browser — nothing to notify.
   }
 }
 
@@ -48,19 +61,19 @@ export async function apiFetch(path, { method = "GET", body, auth = true, header
     // Demo build (e.g. GitHub Pages preview): no server — answer from the
     // in-browser demo backend. Loaded lazily so normal builds never ship it.
     const { demoFetch } = await import("../demo/demoApi.js");
+    const demoToken = auth ? getToken() : null;
     try {
-      return await demoFetch(path, { method, body, token: auth ? getToken() : null });
+      return await demoFetch(path, { method, body, token: demoToken });
     } catch (err) {
-      throw new ApiRequestError(err.status || 500, err.message);
+      if (err.status === 401) sessionRejected(path, demoToken);
+      throw new ApiRequestError(err.status || 500, err.message, undefined, err.payload);
     }
   }
 
   const requestHeaders = { "Content-Type": "application/json", ...headers };
 
-  if (auth) {
-    const token = getToken();
-    if (token) requestHeaders.Authorization = `Bearer ${token}`;
-  }
+  const sentToken = auth ? getToken() : null;
+  if (sentToken) requestHeaders.Authorization = `Bearer ${sentToken}`;
 
   let response;
   try {
@@ -81,10 +94,12 @@ export async function apiFetch(path, { method = "GET", body, auth = true, header
   }
 
   if (!response.ok) {
+    if (response.status === 401) sessionRejected(path, sentToken);
     throw new ApiRequestError(
       response.status,
       payload?.message || "Something went wrong.",
-      payload?.details
+      payload?.details,
+      payload
     );
   }
 

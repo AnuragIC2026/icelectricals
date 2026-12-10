@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { api, getToken, setToken as persistToken, clearToken } from "../services/api.js";
+import { api, getToken, setToken as persistToken, clearToken, AUTH_EXPIRED_EVENT } from "../services/api.js";
 
 const AuthContext = createContext(null);
 
@@ -35,6 +35,15 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  // Session expired or was revoked (password changed elsewhere, account
+  // disabled, admin 12h limit): drop the user so protected pages send them
+  // to login instead of showing errors.
+  useEffect(() => {
+    const onExpired = () => setUser(null);
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
+  }, []);
+
   async function register({ name, email, password, phone }) {
     const res = await api.post("/auth/register", { name, email, password, phone }, { auth: false });
     persistToken(res.data.token);
@@ -42,8 +51,9 @@ export function AuthProvider({ children }) {
     return res.data.user;
   }
 
-  async function login(email, password) {
-    const res = await api.post("/auth/login", { email, password }, { auth: false });
+  /** `otp` = 6-digit authenticator code, for accounts with 2-step login on. */
+  async function login(email, password, otp) {
+    const res = await api.post("/auth/login", otp ? { email, password, otp } : { email, password }, { auth: false });
     persistToken(res.data.token);
     setUser(res.data.user);
     return res.data.user;

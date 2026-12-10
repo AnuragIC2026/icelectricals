@@ -42,6 +42,7 @@ import {
   effectivePrice,
   DISALLOWED_PATHS,
   POLICY_PATHS,
+  INFO_PATHS,
 } from "../src/seo/meta.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -291,6 +292,7 @@ ${(p.related || []).length ? `<h2 class="mt-6 text-xl font-semibold">Related pro
 }
 
 // Policy pages: no prerendered HTML (served by the app), but listed for crawlers.
+for (const path of INFO_PATHS) addUrl(path, today, "0.5");
 for (const path of POLICY_PATHS) addUrl(path, today, "0.3");
 
 // sitemap.xml + robots.txt

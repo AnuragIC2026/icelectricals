@@ -40,7 +40,7 @@ export default function Footer() {
               </h4>
               <nav className="flex flex-col gap-space-xs" data-active-classes="text-secondary-fixed font-bold">
                 <Link to={ROUTES["about-us"]} className="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors">
-                  About Anurag Traders
+                  About IC Electricals
                 </Link>
                 <Link to={ROUTES["bulk-orders"]} className="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors">
                   {"Wholesale "}

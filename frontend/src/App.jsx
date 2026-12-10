@@ -20,7 +20,9 @@ import OrderDetail from "./pages/account/OrderDetail.jsx";
 import PointsWallet from "./pages/account/PointsWallet.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import OrderSuccess from "./pages/OrderSuccess.jsx";
-import ComingSoon from "./pages/ComingSoon.jsx";
+import About from "./pages/info/About.jsx";
+import Contact from "./pages/info/Contact.jsx";
+import Faq from "./pages/info/Faq.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import PrivacyPolicy from "./pages/legal/PrivacyPolicy.jsx";
 import Terms from "./pages/legal/Terms.jsx";
@@ -67,10 +69,9 @@ export default function App() {
 
         {/* The admin panel is a separate app on admin.<domain> — see AdminApp.jsx. */}
 
-        {/* Placeholder routes — built out in later phases */}
-        <Route path="/about" element={<ComingSoon title="About Us" />} />
-        <Route path="/contact" element={<ComingSoon title="Contact Us" />} />
-        <Route path="/faq" element={<ComingSoon title="FAQ" />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/faq" element={<Faq />} />
         <Route path="/shipping-policy" element={<DeliveryReturns />} />
         <Route path="/return-policy" element={<Navigate to="/shipping-policy#returns" replace />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

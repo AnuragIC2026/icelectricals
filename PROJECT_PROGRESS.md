@@ -1835,3 +1835,13 @@ Backend commits 9761a2d + fcf4acc — **run `npm run db:migrate`** (007, 008).
   block) when the address isn't Guwahati (PIN 7810xx / city). Backend doesn't
   enforce the area yet.
 - Footer: street address removed; copyright shows legal name + GSTIN.
+
+
+## 2026-12-10 — pre-launch fix pass
+- Enquiry forms (home, /contact) now save to the backend + email the shop; admin Enquiries page.
+- Real About, Contact and FAQ pages (FAQ has FAQPage structured data); in sitemap.
+- Admin two-step login (TOTP), admin forgot/reset password, global logout on rejected session.
+- Fixed Kitchen Appliances links (category slug is `appliances`; the home kitchen section was hidden).
+- Removed leftover "Anurag Traders" / "Authorized Crompton" wording and the Google Maps address link.
+- Checks: SEO 52 pages 0 issues; mobile 36 screens × 3 widths no overflow; CSP 0 violations; link crawl 0 dead; backend 91/91; browser 49/49 + offer/points flows.
+- Open: 12 home/collection banners still load from anuragtraders.com (copy into /public before launch).

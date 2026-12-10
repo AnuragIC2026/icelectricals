@@ -50,7 +50,7 @@ export default function ValuePillars() {
           {/* <div className="bg-primary text-on-primary rounded-2xl p-6 sm:p-10 lg:p-14 shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8 lg:gap-12">
             <div className="flex flex-col gap-4 max-w-xl min-w-0">
               <span className="text-secondary-fixed font-label-sm text-label-sm uppercase font-bold tracking-wider">
-                The Anurag Traders Assurance
+                The IC Electricals Promise
               </span>
               <h2 className="font-headline-lg text-[28px] font-bold leading-[1.3] text-surface-bright mt-1 sm:text-[28px] sm:leading-[1.25] lg:text-headline-lg">
                 One Stop Solution

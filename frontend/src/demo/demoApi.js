@@ -12,7 +12,7 @@
  */
 import snapshot from "./snapshot.json";
 
-const STATE_KEY = "ic_demo_state_v4";
+const STATE_KEY = "ic_demo_state_v5";
 const FREE_SHIPPING_THRESHOLD = 999;
 const SHIPPING_FEE = 79;
 
@@ -70,6 +70,18 @@ function initialState() {
     adminCustomerList: clone(R["admin GET /admin/customers"].data),
     adminCustomers,
     reviews: clone(R["admin GET /admin/reviews"].data),
+    enquiries: [
+      {
+        id: 1,
+        name: "Sample enquiry (demo)",
+        phone: "+91 00000 00000",
+        email: null,
+        type: "Bulk / project order",
+        message: "Need 20 BLDC ceiling fans for a new apartment block. Please share a quote.",
+        status: "new",
+        created_at: new Date().toISOString(),
+      },
+    ],
     coupons: withFirstOrderCoupon(clone(R["admin GET /coupons"].data)),
     addresses: clone(R["customer GET /customers/me/addresses"].data),
     profile: clone(snapshot.auth.customer.me.data),
@@ -336,6 +348,30 @@ async function route(method, path, body, ctx) {
     throw new DemoError(403, "Password changes are turned off in this demo.");
   }
   if (method === "POST" && p === "/auth/logout") return ok(null, { message: "Logged out." });
+  if (p === "/auth/2fa" || p.startsWith("/auth/2fa/")) {
+    requireRole(ctx, "admin");
+    if (method === "GET") return ok({ enabled: false });
+    throw new DemoError(403, "Two-step login can't be turned on in this demo.");
+  }
+
+  // ---- enquiries ("Get in touch" form) ----
+  if (method === "POST" && p === "/enquiries") {
+    if (!body?.website) {
+      state.enquiries ??= [];
+      state.enquiries.unshift({
+        id: newId(),
+        name: String(body?.name || "").trim(),
+        phone: String(body?.phone || "").trim(),
+        email: body?.email || null,
+        type: body?.type || "General question",
+        message: body?.message || null,
+        status: "new",
+        created_at: new Date().toISOString(),
+      });
+      save();
+    }
+    return ok(null, { message: "Thanks! We'll contact you within working hours." });
+  }
   if (method === "GET" && p === "/auth/me") {
     requireRole(ctx);
     return ctx.role === "admin" ? clone(snapshot.auth.admin.me) : ok(clone(state.profile));
@@ -522,6 +558,18 @@ async function route(method, path, body, ctx) {
         save();
         return ok(clone(detail));
       }
+    }
+    if (method === "GET" && p === "/admin/enquiries") {
+      const s = q.get("status");
+      const list = state.enquiries ?? [];
+      return ok(clone(s ? list.filter((e) => e.status === s) : list));
+    }
+    if (method === "PATCH" && (m = p.match(/^\/admin\/enquiries\/(\d+)\/status$/))) {
+      const e = (state.enquiries ?? []).find((x) => x.id === Number(m[1]));
+      if (!e) throw new DemoError(404, "Enquiry not found.");
+      e.status = body.status;
+      save();
+      return ok(clone(e));
     }
     if (method === "GET" && p === "/admin/reviews") {
       const s = q.get("status");

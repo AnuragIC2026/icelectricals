@@ -11,6 +11,10 @@ import AdminCustomers from "./pages/admin/Customers.jsx";
 import AdminCustomerDetail from "./pages/admin/CustomerDetail.jsx";
 import AdminCoupons from "./pages/admin/Coupons.jsx";
 import AdminReviews from "./pages/admin/Reviews.jsx";
+import AdminEnquiries from "./pages/admin/Enquiries.jsx";
+import AdminSecurity from "./pages/admin/Security.jsx";
+import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
+import ResetPassword from "./pages/auth/ResetPassword.jsx";
 
 /**
  * The admin panel as its own app, served from admin.<domain> (built with
@@ -21,6 +25,8 @@ export default function AdminApp() {
   return (
     <Routes>
       <Route path="/login" element={<AdminLogin />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route element={<AdminRoute />}>
         <Route element={<AdminLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
@@ -33,6 +39,8 @@ export default function AdminApp() {
           <Route path="customers/:id" element={<AdminCustomerDetail />} />
           <Route path="coupons" element={<AdminCoupons />} />
           <Route path="reviews" element={<AdminReviews />} />
+          <Route path="enquiries" element={<AdminEnquiries />} />
+          <Route path="security" element={<AdminSecurity />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

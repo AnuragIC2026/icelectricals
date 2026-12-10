@@ -103,3 +103,11 @@ inline scripts blocked; Razorpay allowed.
 | Front-end advisories: Vite/esbuild (dev-only), React Router v6 (client-side ReDoS/open-redirect in features this site doesn't use) | Low | Upgrade to Vite 6+/React Router 7 in a planned release |
 | Delivery area (Guwahati) not enforced by the API | Business, not security | Validate PIN codes server-side |
 | No alerting on repeated failed admin logins | Slow to notice attacks | Log + email alert on admin login failures |
+
+
+## Added: admin two-step login, enquiries, session expiry
+
+- Admin → **Security**: turn on two-step login (authenticator app) for every admin account before launch.
+- Admin login asks for the 6-digit code after the password; "Forgot password?" works on the admin site (email link goes to admin.icelectricalsguwahati.com/reset-password).
+- If the server rejects a saved session (expired, revoked by a password change, account disabled), the site logs the user out and sends them to login.
+- "Get in touch" forms (home + /contact) save to Admin → **Enquiries**, with a hidden anti-bot field.

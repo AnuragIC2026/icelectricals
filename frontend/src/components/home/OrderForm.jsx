@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { CONTACT } from "../../config/contact.js";
+import EnquiryForm from "../contact/EnquiryForm.jsx";
 // Contact / "Get In Touch" section — light card layout (matches the new design screenshot).
-// Behaviour is unchanged: same phone/email/map links and the same submit handler.
+// The form saves to the backend (admin → Enquiries) via EnquiryForm.
 const PHONE_HREF = CONTACT.phoneHref;
 
 const SERVICES = [
@@ -8,13 +10,13 @@ const SERVICES = [
     icon: "home_repair_service",
     iconBg: "bg-secondary",
     title: "Service & Repair Booking",
-    text: "Certified Crompton technicians dispatch",
+    text: "Book a technician visit for your appliance",
   },
   {
     icon: "verified_user",
     iconBg: "bg-energy-amber",
-    title: "Official Warranty Claim",
-    text: "Direct regional dealer registration & claim",
+    title: "Warranty Help",
+    text: "We help you register and follow up brand warranty claims",
   },
   {
     icon: "construction",
@@ -24,17 +26,7 @@ const SERVICES = [
   },
 ];
 
-const FIELD =
-  "w-full h-12 px-4 rounded-xl bg-surface-canvas border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none font-body-md text-body-md text-on-surface transition-all placeholder:text-text-muted";
-const LABEL = "block font-label-lg text-label-lg text-on-surface mb-2 font-semibold";
-
 export default function OrderForm() {
-  function handleQuerySubmit(e) {
-    e.preventDefault();
-    alert("Thank you for contacting Anurag Traders Guwahati. Our technical service team will contact you shortly.");
-    e.target.reset();
-  }
-
   return (
     <section className="w-full px-gutter-mobile sm:px-gutter py-16 sm:py-20 lg:py-24 bg-surface-canvas" id="order-form">
       <div className="max-w-[1360px] mx-auto flex flex-col gap-12 lg:gap-16">
@@ -59,8 +51,8 @@ export default function OrderForm() {
           <div className="lg:col-span-5 lg:pr-6 flex flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold uppercase tracking-wider">
-                <span className="material-symbols-outlined text-[16px]">verified</span>
-                Authorized Distributor Hub
+                <span className="material-symbols-outlined text-[16px]">storefront</span>
+                Guwahati Online Store
               </span>
               {/* <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-discount-emerald/15 text-discount-emerald font-label-md text-label-md font-semibold">
                 <span className="w-2 h-2 rounded-full bg-discount-emerald"></span>
@@ -68,14 +60,6 @@ export default function OrderForm() {
               </span> */}
             </div>
 
-            {/* <div>
-              <h3 className="font-headline-sm text-headline-sm text-primary">
-                Anurag Traders Experience Center &amp; Warehouse
-              </h3>
-              <p className="mt-2 font-body-md text-body-md text-text-secondary">
-                Authorized Crompton consumer electricals wholesale inventory and retail demo destination.
-              </p>
-            </div> */}
 
             <div className="flex flex-col gap-6">
               <div className="flex items-start gap-4">
@@ -117,15 +101,13 @@ export default function OrderForm() {
               </a>
             </div>
 
-            <a
+            <Link
               className="flex items-center justify-center gap-2 rounded-xl bg-primary py-3.5 px-4 font-label-lg text-label-lg font-semibold text-on-primary shadow-md transition-all hover:bg-primary-container"
-              href="https://maps.app.goo.gl/4zd5nTfNvCCorP1EA"
-              rel="noopener noreferrer"
-              target="_blank"
+              to="/faq"
             >
-              <span className="material-symbols-outlined text-[20px]">map</span>
-              Open in Google Maps
-            </a>
+              <span className="material-symbols-outlined text-[20px]">help</span>
+              Read common questions
+            </Link>
           </div>
 
           {/* Right: inquiry form */}
@@ -137,7 +119,7 @@ export default function OrderForm() {
                 </span> */}
                 <h3 className="mt-1 font-headline-md text-headline-md text-primary">Connect With IC Electricals</h3>
                 <p className="mt-1 font-body-lg text-body-lg text-text-secondary">
-                  Have a query about retail purchase, bulk project quotation, or technician support?
+                  Questions about a product, a bulk order or installation help? Send us a message.
                 </p>
               </div>
               <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-surface-container text-secondary">
@@ -145,56 +127,7 @@ export default function OrderForm() {
               </div>
             </div>
 
-            <form className="mt-6 flex flex-col gap-5" onSubmit={handleQuerySubmit}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-name" className={LABEL}>Your Full Name *</label>
-                  <input id="contact-name" className={FIELD} placeholder="e.g. Rahul Sharma" required type="text" />
-                </div>
-                <div>
-                  <label htmlFor="contact-phone" className={LABEL}>Phone Number *</label>
-                  <input id="contact-phone" className={FIELD} placeholder="+91 XXXXX XXXXX" required type="tel" />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-email" className={LABEL}>Email Address *</label>
-                  <input id="contact-email" className={FIELD} placeholder="name@domain.com" required type="email" />
-                </div>
-                <div>
-                  <label htmlFor="contact-type" className={LABEL}>Nature of Inquiry *</label>
-                  <select id="contact-type" className={`${FIELD} cursor-pointer`}>
-                    <option>Product Purchase Inquiry</option>
-                    <option>Wholesale &amp; Bulk Project RFQ</option>
-                    <option>Installation &amp; Warranty Support</option>
-                    <option>Become an Authorized Dealer</option>
-                    <option>General Assistance</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label htmlFor="contact-message" className={LABEL}>Message / Requirement Details</label>
-                <textarea
-                  id="contact-message"
-                  className="w-full p-4 rounded-xl bg-surface-canvas border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none font-body-md text-body-md text-on-surface resize-none transition-all placeholder:text-text-muted"
-                  placeholder="Tell us about the Crompton appliances, model quantities, or service assistance you require..."
-                  rows="5"
-                ></textarea>
-              </div>
-              <div className="flex items-center justify-between flex-wrap gap-4 pt-1">
-                <div className="flex items-center gap-2 text-text-muted font-body-md text-body-md">
-                  <span className="material-symbols-outlined text-[20px] text-discount-emerald">lock</span>
-                  Your data is strictly confidential &amp; encrypted
-                </div>
-                <button
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 font-label-lg text-label-lg font-semibold text-on-primary shadow-md transition-all hover:bg-primary-container sm:ml-auto sm:w-auto"
-                  type="submit"
-                >
-                  <span>Submit Inquiry</span>
-                  <span className="material-symbols-outlined text-[20px]">send</span>
-                </button>
-              </div>
-            </form>
+            <EnquiryForm idPrefix="home-contact" />
           </div>
         </div>
 

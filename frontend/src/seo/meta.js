@@ -329,6 +329,32 @@ export function policyMeta(title, path, description) {
 
 export const POLICY_PATHS = ["/shipping-policy", "/privacy-policy", "/terms"];
 
+/** About / Contact / FAQ: indexable info pages. */
+export function infoMeta(title, path, description) {
+  return { title: `${title} | ${BUSINESS.name} Guwahati`, description: clip(description), path, type: "website", jsonLd: [] };
+}
+
+/** FAQ page with FAQPage structured data (can show as expandable answers in Google). */
+export function faqMeta(groups) {
+  const items = groups.flatMap((g) => g.items);
+  return {
+    ...infoMeta(
+      "FAQ — Delivery, Returns & Warranty",
+      "/faq",
+      "Answers about delivery in Guwahati, payment, GST invoices, returns, warranty, BLDC fans and IC Points at IC Electricals."
+    ),
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+      },
+    ],
+  };
+}
+
+export const INFO_PATHS = ["/about", "/contact", "/faq"];
+
 /** Pages that must not appear in Google: cart, checkout, account, search… */
 export function privateMeta(title, path) {
   return { title: `${title} | ${BUSINESS.name}`, description: "", path, type: "website", noindex: true, jsonLd: [] };

@@ -27,7 +27,7 @@ export default function CategoryOverview() {
         <div className="max-w-[1360px] mx-auto text-center flex flex-col items-center"  >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider mb-2">
             <span className="w-2 h-2 rounded-full bg-discount-emerald animate-pulse"></span>
-            {" Authorized Crompton Hub Guwahati"}
+            {" Multi-brand electricals · Guwahati"}
           </div>
           {/* The home page's single h1. Text lives in seo/meta.js (BUSINESS.homeHeading/homeIntro)
               so the prerendered HTML and the live page always say the same thing. */}

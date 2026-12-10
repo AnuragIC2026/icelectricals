@@ -128,7 +128,7 @@ export default function FeaturedBestsellers() {
               <span className="w-2.5 h-2 rounded-full bg-surface-container-highest"></span>
             </div>
             {/* <span className="font-body-sm text-body-sm text-text-muted">
-              {`Showing ${products.length} Authorized Crompton ${needsFallback ? "Products" : "Bestsellers"} • Direct Guwahati Dispatch`}
+              {`Showing ${products.length} ${needsFallback ? "Products" : "Bestsellers"} • Direct Guwahati Dispatch`}
             </span> */}
           </div>
         </div>

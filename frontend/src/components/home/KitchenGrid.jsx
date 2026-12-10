@@ -5,7 +5,7 @@ import { useCategories } from "../../context/CategoriesContext.jsx";
 import { useProductList } from "../../hooks/useCatalog.js";
 import { useShopActions } from "../../hooks/useShopActions.js";
 
-const KITCHEN_SLUG = "kitchen-appliances";
+const KITCHEN_SLUG = "appliances";
 // Irons live in the Home Appliances section, so they are not repeated here.
 const EXCLUDED_SUBCATEGORIES = ["fabric-care"];
 

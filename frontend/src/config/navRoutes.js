@@ -9,7 +9,7 @@
 export const ROUTES = {
   "premium-fans": "/category/fans",
   "water-heaters": "/category/water-heaters",
-  "kitchen-appliances": "/category/kitchen-appliances",
+  "kitchen-appliances": "/category/appliances",
   // No standalone "Home Appliances" category exists yet: irons live under
   // Kitchen Appliances > Fabric Care. If you create a "home-appliances"
   // category in the admin panel, change this to "/category/home-appliances".
@@ -23,6 +23,7 @@ export const ROUTES = {
   "cart": "/cart",
   "warranty-claims": "/contact",
   "dealership-network": "/about",
+  "faq": "/faq",
   "shipping-returns": "/shipping-policy",
   "privacy-policy": "/privacy-policy",
   "terms-conditions": "/terms",
