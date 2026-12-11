@@ -47,7 +47,7 @@ inline scripts blocked; Razorpay allowed.
       `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`
 - [ ] `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` (live keys only at go-live)
 - [ ] `RAZORPAY_WEBHOOK_SECRET` — set the same value in Razorpay Dashboard → Webhooks
-- [ ] `CORS_ORIGIN=https://icelectricalsguwahati.com,https://www.icelectricalsguwahati.com,https://admin.icelectricalsguwahati.com`
+- [ ] `CORS_ORIGIN=https://icelectricalsguwahati.com,https://www.icelectricalsguwahati.com,https://icadmin.icelectricalsguwahati.com`
 - [ ] Run `npm run db:migrate`. **Never run `db:seed` on the live database.**
 
 **Accounts**
@@ -108,6 +108,6 @@ inline scripts blocked; Razorpay allowed.
 ## Added: admin two-step login, enquiries, session expiry
 
 - Admin → **Security**: turn on two-step login (authenticator app) for every admin account before launch.
-- Admin login asks for the 6-digit code after the password; "Forgot password?" works on the admin site (email link goes to admin.icelectricalsguwahati.com/reset-password).
+- Admin login asks for the 6-digit code after the password; "Forgot password?" works on the admin site (email link goes to icadmin.icelectricalsguwahati.com/reset-password).
 - If the server rejects a saved session (expired, revoked by a password change, account disabled), the site logs the user out and sends them to login.
 - "Get in touch" forms (home + /contact) save to Admin → **Enquiries**, with a hidden anti-bot field.

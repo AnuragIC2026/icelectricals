@@ -45,7 +45,7 @@ Demo builds only — normal `npm run build` never includes the demo code.
 | Site | URL | Build | Output |
 |---|---|---|---|
 | Store | `https://icelectricalsguwahati.com` | `npm run build` (reads `.env.production`) | `dist/` |
-| Admin | `https://admin.icelectricalsguwahati.com` | `npm run build:admin` (reads `.env.admin`) | `dist-admin/` |
+| Admin | `https://icadmin.icelectricalsguwahati.com` | `npm run build:admin` (reads `.env.admin`) | `dist-admin/` |
 
 The admin build contains only the admin panel (routes at its root:
 `/login`, `/dashboard`, `/orders`…) and the store build contains no admin
@@ -78,18 +78,18 @@ code. Local: `npm run dev` (store, :5173) and `npm run dev:admin` (admin, :5174)
    ```
    VITE_API_URL=https://api.icelectricalsguwahati.com/api
    VITE_STORE_URL=https://icelectricalsguwahati.com
-   VITE_ADMIN_URL=https://admin.icelectricalsguwahati.com
+   VITE_ADMIN_URL=https://icadmin.icelectricalsguwahati.com
    VITE_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
    ```
 3. `npm ci && npm run build:all` (the backend must be reachable — the build
    pulls the product list from it to generate SEO pages and the sitemap)
 4. hPanel → Domains → **Subdomains**: create `admin`. Note its folder
-   (e.g. `public_html/admin` or `domains/admin.icelectricalsguwahati.com/public_html`).
+   (e.g. `public_html/admin` or `domains/icadmin.icelectricalsguwahati.com/public_html`).
 5. Upload the **contents** of `dist/` (including hidden `.htaccess`) to the
    main domain's `public_html/`, and the contents of `dist-admin/` to the
    admin subdomain's folder. If the admin folder sits inside the store's
    `public_html/`, that's fine — each has its own `.htaccess`.
-6. Backend env: `CORS_ORIGIN=https://icelectricalsguwahati.com,https://www.icelectricalsguwahati.com,https://admin.icelectricalsguwahati.com`
+6. Backend env: `CORS_ORIGIN=https://icelectricalsguwahati.com,https://www.icelectricalsguwahati.com,https://icadmin.icelectricalsguwahati.com`
    then restart the API.
 7. Recommended: open `dist-admin/.htaccess` (source: `public-admin/.htaccess`)
    and enable the IP allow-list or password prompt at the bottom.

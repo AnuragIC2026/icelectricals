@@ -3,7 +3,7 @@
  * separately (see package.json scripts) and hosted on different domains:
  *
  *   store  → https://icelectricalsguwahati.com        (npm run build)
- *   admin  → https://admin.icelectricalsguwahati.com  (npm run build:admin)
+ *   admin  → https://icadmin.icelectricalsguwahati.com  (npm run build:admin)
  *
  * Set VITE_STORE_URL / VITE_ADMIN_URL in .env.production so each app can link
  * to the other. Defaults suit local development (store :5173, admin :5174).
