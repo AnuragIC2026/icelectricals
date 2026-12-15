@@ -17,8 +17,8 @@ export const MENU_ITEMS = [
   { key: "shop", label: "Collections", routeKey: "shop", Panel: CollectionsMenu, prefetch: null, mobile: "roots" },
   { key: "premium-fans", label: "Premium Fans", routeKey: "premium-fans", Panel: FansMenu, prefetch: "fans", mobile: "fans" },
   { key: "water-heaters", label: "Water Heaters", routeKey: "water-heaters", Panel: WaterHeatersMenu, prefetch: "water-heaters", mobile: "water-heaters" },
-  { key: "kitchen-appliances", label: "Kitchen Appliances", routeKey: "kitchen-appliances", Panel: KitchenMenu, prefetch: "appliances", mobile: "appliances" },
-  { key: "home-appliances", label: "Home Appliances", routeKey: "home-appliances", Panel: HomeAppliancesMenu, prefetch: "appliances", mobile: null },
+  { key: "kitchen-appliances", label: "Kitchen Appliances", routeKey: "kitchen-appliances", Panel: KitchenMenu, prefetch: "kitchen-appliances", mobile: "kitchen-appliances" },
+  { key: "home-appliances", label: "Home Appliances", routeKey: "home-appliances", Panel: HomeAppliancesMenu, prefetch: "home-appliances", mobile: null },
   { key: "smart-lights", label: "Smart Lights", routeKey: "smart-lights", Panel: SmartLightsMenu, prefetch: "smart-lights", mobile: "smart-lights" },
   { key: "about-us", label: "About Us", routeKey: "about-us", Panel: AboutMenu, prefetch: undefined, mobile: "links" },
 ];

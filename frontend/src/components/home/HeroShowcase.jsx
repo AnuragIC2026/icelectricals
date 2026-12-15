@@ -134,12 +134,12 @@ export default function HeroShowcase() {
                       {mixer.stock < 1 ? "Out of Stock" : actions.isBuying(mixer) ? "Please wait..." : "Buy Now"}
                     </button>
                   ) : (
-                    <Link className={btnPrimary} to="/category/appliances">
+                    <Link className={btnPrimary} to="/category/kitchen-appliances">
                       <span className="material-symbols-outlined text-[18px] sm:text-[20px]">shopping_cart</span>
                       Shop Kitchen Appliances
                     </Link>
                   )}
-                  {/* <Link className={btnGhost} to={mixer ? `/product/${mixer.slug}` : "/category/appliances"}>
+                  {/* <Link className={btnGhost} to={mixer ? `/product/${mixer.slug}` : "/category/kitchen-appliances"}>
                     View Specifications
                     <span className="material-symbols-outlined text-[16px] sm:text-[18px]">arrow_forward</span>
                   </Link> */}

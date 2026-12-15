@@ -9,7 +9,7 @@ const CATEGORY_ICONS = {
   coolers: "ac_unit",
   fans: "mode_fan",
   "water-heaters": "shower",
-  appliances: "kitchen",
+  "kitchen-appliances": "kitchen",
   "home-appliances": "iron", 
   "smart-lights": "tungsten",
 };

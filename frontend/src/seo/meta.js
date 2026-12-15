@@ -127,9 +127,13 @@ const CATEGORY_SEO = {
     title: "Electric Irons in Guwahati – Dry & Steam Irons",
     description: "Buy dry irons and steam irons in Guwahati from Crompton and other trusted brands, at the best price.",
   },
-  appliances: {
-    title: "Kitchen Appliances in Guwahati – Mixers, Kettles, Irons",
-    description: "Buy kitchen and home appliances in Guwahati — mixer grinders, electric kettles, induction cooktops, sandwich makers and irons from Crompton and more.",
+  "kitchen-appliances": {
+    title: "Kitchen Appliances in Guwahati – Mixers, Kettles, Induction",
+    description: "Buy kitchen appliances in Guwahati — mixer grinders, electric kettles, induction cooktops and sandwich makers from Crompton and other trusted brands.",
+  },
+  "home-appliances": {
+    title: "Home Appliances in Guwahati – Irons & Room Heaters",
+    description: "Buy dry irons, steam irons and room heaters in Guwahati from Crompton and other trusted brands, at the best price.",
   },
 };
 
