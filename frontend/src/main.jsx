@@ -15,7 +15,10 @@ import "./index.css";
 // admin.<domain>); anything else builds the store. The flag is fixed at build
 // time, so each build only contains its own app.
 // The ternary is resolved at build time, so the other app is never emitted.
-const RootApp = lazy(IS_ADMIN_APP ? () => import("./AdminApp.jsx") : () => import("./App.jsx"));
+// The check is written inline (not via IS_ADMIN_APP) so each build drops the other app's code entirely.
+const RootApp = lazy(
+  import.meta.env.VITE_APP === "admin" ? () => import("./AdminApp.jsx") : () => import("./App.jsx")
+);
 
 // GitHub Pages demo: its 404.html sends deep links here as ?p=/some/path —
 // put the real path back before the router reads it.

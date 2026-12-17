@@ -29,7 +29,7 @@
  *   --noindex          mark every page noindex (demo/staging builds)
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   BUSINESS,
@@ -187,7 +187,12 @@ function page(meta, bodyHtml) {
 }
 
 function write(path, html) {
-  const file = path === "/" ? join(OUT, "index.html") : join(OUT, `${path.replace(/^\//, "")}.html`);
+  const file = resolve(path === "/" ? join(OUT, "index.html") : join(OUT, `${path.replace(/^\//, "")}.html`));
+  // Never write outside the output folder, whatever a product/category slug contains.
+  if (!file.startsWith(resolve(OUT) + sep)) {
+    console.warn(`[seo] skipped unsafe page path: ${JSON.stringify(path)}`);
+    return;
+  }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }

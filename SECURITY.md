@@ -111,3 +111,11 @@ inline scripts blocked; Razorpay allowed.
 - Admin login asks for the 6-digit code after the password; "Forgot password?" works on the admin site (email link goes to icadmin.icelectricalsguwahati.com/reset-password).
 - If the server rejects a saved session (expired, revoked by a password change, account disabled), the site logs the user out and sends them to login.
 - "Get in touch" forms (home + /contact) save to Admin → **Enquiries**, with a hidden anti-bot field.
+
+## Security pass, 17 Dec 2026
+
+- **Cross-site scripting**: no raw HTML anywhere in the app; script payloads planted in product names, descriptions, specs, reviews, customer names and enquiries render as plain text on 10 store and admin pages and in the pre-rendered SEO pages (structured data escapes `<`).
+- **Dependencies**: React Router 6 → 7.18.8 (open-redirect and ReDoS fixes; it ships to every visitor); Vite 5 → 8.4.4 (dev-server path traversal, developer machines only). `npm audit`: 0 vulnerabilities. Store and admin builds still contain only their own code (admin code and demo data are not shipped with the store).
+- **Server scripts blocked**: both `.htaccess` files refuse `.php`, `.phtml`, `.phar`, `.cgi`, `.sh`, `.py`, `.asp(x)`, `.jsp`, `.exe` and backup/dump/archive files (`.sql`, `.bak`, `.zip`, `.log`, `.env` …). A web shell dropped into the site folder is refused, not run. Verified on Apache 2.4.
+- **Bug fixed**: the Terms/Privacy/Delivery pages crashed React when leaving them in current Chrome (`scrollTo()` now returns a Promise and was returned from an effect).
+- **Still hotlinked** (third-party hosts serve some banners): anuragtraders.com and tan-bee-464506.hostingersite.com. Images can't run code (CSP allows scripts only from this site and Razorpay), but if those sites change or go down, the banners change or break. Copy them into the project before launch.

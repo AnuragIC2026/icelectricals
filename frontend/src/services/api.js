@@ -57,7 +57,7 @@ function sessionRejected(path, sentToken) {
 export const IS_DEMO = import.meta.env.VITE_DEMO === "true";
 
 export async function apiFetch(path, { method = "GET", body, auth = true, headers = {} } = {}) {
-  if (IS_DEMO) {
+  if (import.meta.env.VITE_DEMO === "true") {
     // Demo build (e.g. GitHub Pages preview): no server — answer from the
     // in-browser demo backend. Loaded lazily so normal builds never ship it.
     const { demoFetch } = await import("../demo/demoApi.js");

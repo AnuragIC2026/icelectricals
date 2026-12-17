@@ -80,3 +80,13 @@ AddType image/x-icon .ico
 # AuthUserFile /home/USERNAME/.htpasswds/admin/passwd
 # Require valid-user
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Malware defence: this site is plain HTML/JS, so nothing here may ever run as
+# a server script. If a web shell or backdoor is dropped into this folder (the
+# usual way hacked hosting accounts get infected), it is refused, not run.
+# Backups, dumps and logs are refused too, so they can't be downloaded.
+# ---------------------------------------------------------------------------
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|shtml|pl|py|cgi|sh|bash|asp|aspx|jsp|exe|dll|bat|cmd|sql|bak|old|orig|swp|log|ini|conf|env|zip|tar|gz|rar|7z)$">
+  Require all denied
+</FilesMatch>

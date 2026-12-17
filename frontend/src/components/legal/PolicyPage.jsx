@@ -11,7 +11,12 @@ export default function PolicyPage({ title, intro, sections }) {
   // Links like /return-policy → /shipping-policy#returns: jump to that section.
   const { hash } = useLocation();
   useEffect(() => {
-    if (!hash) return window.scrollTo(0, 0);
+    // No "return" here: newer browsers make scrollTo() return a Promise, and React
+    // would try to call that as a clean-up function when the page closes.
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
     document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 

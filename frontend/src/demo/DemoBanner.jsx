@@ -12,7 +12,8 @@ export default function DemoBanner() {
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    if (!IS_DEMO) return;
+    // Inline check (not IS_DEMO) so normal builds drop the demo data entirely.
+    if (import.meta.env.VITE_DEMO !== "true") return;
     import("./demoApi.js").then(setDemo);
     try {
       if (sessionStorage.getItem("ic_demo_banner") === "closed") setOpen(false);
