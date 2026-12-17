@@ -110,9 +110,12 @@ export default function FansShowcase() {
                         </p>
                       )}
                       <div className="mt-auto pt-5 flex items-center justify-between">
-                        <span className="text-secondary font-label-md text-label-md font-bold group-hover:underline flex items-center gap-1">
-                          {"Shop Now "}
-                          <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        {/* Underline only the words (not the arrow), sitting just under the text. */}
+                        <span className="text-secondary font-label-md text-label-md font-bold inline-flex items-center gap-1">
+                          <span className="underline decoration-2 underline-offset-4 decoration-transparent transition-[text-decoration-color] duration-200 group-hover:decoration-current">
+                            Shop Now
+                          </span>
+                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                         </span>
                         <span className="material-symbols-outlined text-outline-variant">{content.icon || "mode_fan"}</span>
                       </div>

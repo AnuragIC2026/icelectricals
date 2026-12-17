@@ -8,8 +8,8 @@ import { formatPrice } from "../../utils/formatPrice.js";
  * button and a Buy Now action. Everything comes from the API product; the two
  * actions are wired to the real cart (see hooks/useShopActions).
  *
- * variant "kitchen" = Buy Now as a full-width button under the price row;
- * variant "home"    = compact Buy Now pill beside the price.
+ * Both variants show Buy Now as a full-width button under the price, in the
+ * same orange (secondary) as the homepage hero's Buy Now.
  */
 export default function HomeProductTile({ product, variant = "kitchen", actions }) {
   const { addToCart, buyNow, isAdding, isBuying } = actions;
@@ -91,16 +91,14 @@ export default function HomeProductTile({ product, variant = "kitchen", actions 
               roundCart
             )} */}
           </div>
-          {variant !== "home" && (
-            <button
-              type="button"
-              onClick={() => buyNow(product)}
-              disabled={!inStock || isBuying(product)}
-              className="mt-3 block w-full text-center bg-surface-container-low hover:bg-surface-container text-on-surface py-2 rounded-lg font-label-md text-label-md font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {buyLabel}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => buyNow(product)}
+            disabled={!inStock || isBuying(product)}
+            className="mt-3 block w-full text-center bg-secondary hover:bg-on-secondary-container text-on-secondary py-2 rounded-lg font-label-md text-label-md font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {buyLabel}
+          </button>
         </div>
       </div>
     </div>

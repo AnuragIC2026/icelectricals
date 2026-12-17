@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { api } from "../../services/api.js";
 import { uploadProductImage } from "../../services/uploadApi.js";
 import { detailsToFieldErrors } from "../../utils/formErrors.js";
@@ -7,6 +6,13 @@ import { formatPrice } from "../../utils/formatPrice.js";
 import TextField from "../../components/ui/TextField.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
+import { STORE_URL } from "../../config/sites.js";
+
+const STATUS_FILTERS = [
+  { value: "all", label: "All Products" },
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
+];
 
 const EMPTY_FORM = {
   slug: "",
@@ -158,6 +164,10 @@ export default function AdminProducts() {
   const [meta, setMeta] = useState({ total: 0, page: 1, totalPages: 1 });
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  // Category (slug, includes its subcategories) and Active/Inactive filters.
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusCounts, setStatusCounts] = useState(null);
   const [loading, setLoading] = useState(true);
   const [listError, setListError] = useState("");
   const [notice, setNotice] = useState("");
@@ -178,11 +188,16 @@ export default function AdminProducts() {
   const categories = allCategories.filter((c) => c.depth === 1);
   const subcategoryOptions = descendantsOf(allCategories, form.categoryId);
 
-  useEffect(() => {
+  // Re-read after every save/delete too, so the per-category counts stay current.
+  function loadCategories() {
     api
       .get("/categories?flat=true")
       .then((res) => setAllCategories(res.data))
       .catch(() => setAllCategories([]));
+  }
+
+  useEffect(() => {
+    loadCategories();
   }, []);
 
   async function loadProducts() {
@@ -196,9 +211,12 @@ export default function AdminProducts() {
         sort: "newest",
       });
       if (search.trim()) params.set("q", search.trim());
+      if (categoryFilter) params.set("category", categoryFilter);
+      if (statusFilter !== "all") params.set("status", statusFilter);
       const res = await api.get(`/products?${params.toString()}`);
       setProducts(res.data);
       setMeta(res.meta);
+      setStatusCounts(res.meta.statusCounts || null);
     } catch (err) {
       setListError(err.message || "Couldn't load products.");
     } finally {
@@ -209,7 +227,17 @@ export default function AdminProducts() {
   useEffect(() => {
     loadProducts();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page]);
+  }, [page, categoryFilter, statusFilter]);
+
+  function chooseCategory(slug) {
+    setPage(1);
+    setCategoryFilter(slug);
+  }
+  function chooseStatus(value) {
+    setPage(1);
+    setStatusFilter(value);
+  }
+  const selectedCategory = allCategories.find((c) => c.slug === categoryFilter);
 
   function handleSearchSubmit(event) {
     event.preventDefault();
@@ -311,6 +339,7 @@ export default function AdminProducts() {
       }
       closeForm();
       await loadProducts();
+      loadCategories();
     } catch (err) {
       if (err.status === 422) {
         setFieldErrors(detailsToFieldErrors(err.details));
@@ -355,6 +384,7 @@ export default function AdminProducts() {
     try {
       await api.delete(`/products/${product.id}`);
       await loadProducts();
+      loadCategories();
     } catch (err) {
       setListError(err.message || "Couldn't delete this product.");
     }
@@ -406,18 +436,71 @@ export default function AdminProducts() {
       </div>
 
       {!formOpen && (
-        <form onSubmit={handleSearchSubmit} className="mt-5 flex max-w-sm gap-2">
-          <TextField
-            id="product-search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products..."
-            containerClassName="flex-1"
-          />
-          <Button type="submit" variant="secondary" size="md">
-            <Icon name="search" className="text-[16px]" />
-          </Button>
-        </form>
+        <div className="mt-5 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <form onSubmit={handleSearchSubmit} className="flex w-full max-w-sm gap-2">
+              <TextField
+                id="product-search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search products..."
+                containerClassName="flex-1"
+              />
+              <Button type="submit" variant="secondary" size="md">
+                <Icon name="search" className="text-[16px]" />
+              </Button>
+            </form>
+            <label htmlFor="product-category-filter" className="sr-only">
+              Category
+            </label>
+            <select
+              id="product-category-filter"
+              value={categoryFilter}
+              onChange={(e) => chooseCategory(e.target.value)}
+              className="h-10 w-full max-w-xs rounded-xl border border-neutral-200 bg-white px-3 text-sm text-neutral-700 focus:border-neutral-400 focus:outline-none sm:w-auto"
+            >
+              <option value="">All categories</option>
+              {allCategories.map((c) => (
+                <option key={c.id} value={c.slug}>
+                  {`${"\u00a0\u00a0".repeat(c.depth - 1)}${c.depth > 1 ? "└ " : ""}${c.name}${
+                    c.product_count != null ? ` (${c.product_count})` : ""
+                  }`}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Product status">
+            {STATUS_FILTERS.map((f) => (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => chooseStatus(f.value)}
+                aria-pressed={statusFilter === f.value}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  statusFilter === f.value
+                    ? "bg-neutral-900 text-white"
+                    : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                }`}
+              >
+                {f.label}
+                {statusCounts ? ` (${statusCounts[f.value]})` : ""}
+              </button>
+            ))}
+            {selectedCategory && (
+              <span className="ml-1 flex items-center gap-1.5 text-xs text-neutral-500">
+                in <span className="font-semibold text-neutral-800">{selectedCategory.name}</span>
+                <button
+                  type="button"
+                  onClick={() => chooseCategory("")}
+                  className="rounded-full p-0.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+                  aria-label="Clear category filter"
+                >
+                  <Icon name="close" className="text-[12px]" />
+                </button>
+              </span>
+            )}
+          </div>
+        </div>
       )}
 
       {notice && (
@@ -730,22 +813,41 @@ export default function AdminProducts() {
                         />
                       )}
                       <div>
-                        <Link
-                          to={`/product/${product.slug}`}
+                        {/* Opens the product's page on the customer store (new tab). */}
+                        <a
+                          href={`${STORE_URL}product/${encodeURIComponent(product.slug)}`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
+                          title={product.is_published ? "Open on the store" : "Inactive: hidden on the store until made active"}
                           className="font-semibold text-neutral-900 hover:text-brand-600 hover:underline"
                         >
                           {product.name}
-                        </Link>
+                        </a>
                         {product.sku && <p className="text-xs text-neutral-400">{product.sku}</p>}
                       </div>
                     </div>
                   </td>
                   <td className="px-5 py-3 text-neutral-500">
-                    {product.category_name}
+                    <button
+                      type="button"
+                      onClick={() => chooseCategory(product.category_slug)}
+                      className="hover:text-neutral-900 hover:underline"
+                      title={`Show all ${product.category_name} products`}
+                    >
+                      {product.category_name}
+                    </button>
                     {product.subcategory_name && (
-                      <span className="text-neutral-400"> › {product.subcategory_name}</span>
+                      <span className="text-neutral-400">
+                        {" › "}
+                        <button
+                          type="button"
+                          onClick={() => chooseCategory(product.subcategory_slug)}
+                          className="hover:text-neutral-900 hover:underline"
+                          title={`Show all ${product.subcategory_name} products`}
+                        >
+                          {product.subcategory_name}
+                        </button>
+                      </span>
                     )}
                   </td>
                   <td className="px-5 py-3 text-neutral-600">
@@ -786,7 +888,7 @@ export default function AdminProducts() {
                           : "bg-neutral-100 text-neutral-500"
                       }`}
                     >
-                      {product.is_published ? "Published" : "Draft"}
+                      {product.is_published ? "Active" : "Inactive"}
                     </span>
                   </td>
                   <td className="px-5 py-3">

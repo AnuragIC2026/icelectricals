@@ -49,7 +49,9 @@ const btnGhostAlt = `${btnSize} hidden sm:inline-flex bg-surface-card/20 text-su
 // Slides 3 aur 4 ke primary button ke liye (naya constant)
 const btnPrimaryLink = `${btnSize} bg-secondary hover:bg-on-secondary-container text-on-secondary transition-all`;  
 const imgCol = "lg:col-span-5 flex items-center justify-center relative";
-const imgHeight = "w-full h-48 sm:h-64 lg:h-80";
+// Phones/tablets: the image keeps its own shape (no crop, no stretch), capped in
+// height. Laptops/desktops (lg+): the original fixed 320px frame, unchanged.
+const imgHeight = "w-full h-auto max-h-64 sm:max-h-72 object-contain lg:h-80 lg:max-h-none";
 const glow = "absolute w-48 h-48 sm:w-80 sm:h-80 rounded-full blur-3xl pointer-events-none";
 
 export default function HeroShowcase() {
@@ -150,7 +152,7 @@ export default function HeroShowcase() {
                 <div className="relative w-full max-w-md rounded-2xl bg-surface-card/10 p-2.5 shadow-2xl backdrop-blur-sm sm:p-4">
                   <img
                     alt="Crompton Ameo Neo Kitchen Appliance Slider"
-                    className={`${imgHeight} rounded-xl object-cover shadow-lg`}
+                    className={`${imgHeight} rounded-xl lg:object-cover shadow-lg`}
                     src="https://anuragtraders.com/wp-content/uploads/Crompton-Ameo-Neo-3-Jar-Mixer-1.webp"/>
                   {/* <div className="absolute bottom-1 right-1 flex items-center gap-1.5 rounded-xl bg-surface-card px-2.5 py-1.5 text-on-surface shadow-lg sm:-bottom-3 sm:-right-3 sm:gap-2 sm:px-4 sm:py-2">
                     <span className="material-symbols-outlined text-[16px] text-energy-amber sm:text-[20px]">star</span>
@@ -262,7 +264,7 @@ export default function HeroShowcase() {
                 <div className="relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl lg:max-w-none">
                   <img loading="lazy" decoding="async"
                     alt="Crompton Grandeur Fan Collection Banner"
-                    className={`${imgHeight} rounded-2xl object-top object-cover`}
+                    className={`${imgHeight} rounded-2xl lg:object-top lg:object-cover`}
                     src="https://anuragtraders.com/wp-content/uploads/Category-Brochure-Download.webp" />
                 </div>
               </div>
@@ -300,7 +302,7 @@ export default function HeroShowcase() {
                 <div className="relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl lg:max-w-none">
                   <img loading="lazy" decoding="async"
                     alt="Crompton Storage Water Heater"
-                    className={`${imgHeight} rounded-2xl object-top object-cover`}
+                    className={`${imgHeight} rounded-2xl lg:object-top lg:object-cover`}
                     src="https://anuragtraders.com/wp-content/uploads/Water-Heater-BG.webp" />
                 </div>
               </div>

@@ -53,6 +53,32 @@ export function useMenuProducts(slug, enabled = true) {
   };
 }
 
+/**
+ * Products for several categories at once (one cached request per slug), for
+ * menus that list many categories. Returns { bySlug, loading, failed }.
+ */
+export function useMenuProductsFor(slugs) {
+  const [, force] = useState(0);
+  const key = slugs.join(",");
+  const entries = useMemo(() => slugs.map((slug) => [slug, load(slug)]), [key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    let alive = true;
+    const pending = entries.filter(([, e]) => e.status === "loading").map(([, e]) => e.promise);
+    if (pending.length) Promise.allSettled(pending).then(() => alive && force((n) => n + 1));
+    return () => {
+      alive = false;
+    };
+  }, [entries]);
+
+  const bySlug = Object.fromEntries(entries.map(([slug, e]) => [slug, e.products]));
+  return {
+    bySlug,
+    loading: entries.some(([, e]) => e.status === "loading"),
+    failed: entries.some(([, e]) => e.status === "error"),
+  };
+}
+
 const priceOf = (p) => p.salePrice ?? p.price;
 
 /** { [subcategorySlug|categorySlug]: { count, minPrice } } for a product list. */

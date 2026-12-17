@@ -52,7 +52,7 @@ export default function KitchenGrid() {
                 Culinary Engineering
               </span>
               <h2 className="font-headline-lg text-[28px] font-bold leading-[1.3] tracking-tight text-primary sm:text-[28px] sm:leading-[1.25] lg:text-headline-lg">
-                Kitchen Applications
+                Kitchen Appliances
               </h2>
               <p className="font-body-lg text-body-lg text-text-secondary max-w-2xl mt-1">
                 Crompton premium kitchen appliances blend into your lifestyle with ease to offer unparalleled, long-lasting, state of the art comfort.

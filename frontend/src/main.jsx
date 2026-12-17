@@ -8,6 +8,7 @@ import { WishlistProvider } from "./context/WishlistContext.jsx";
 import DemoBanner from "./demo/DemoBanner.jsx";
 import FirstOrderPopup from "./components/home/FirstOrderPopup.jsx";
 import { IS_ADMIN_APP } from "./config/sites.js";
+import ScrollToTop from "./components/layout/ScrollToTop.jsx";
 import "./index.css";
 
 // One codebase, two apps. VITE_APP=admin builds the admin panel (for
@@ -49,6 +50,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     {/* basename lets an app live under a sub-path, e.g. GitHub Pages /icelectricals/ */}
     <BrowserRouter basename={basename}>
+      <ScrollToTop />
       <AuthProvider>
         <Suspense fallback={null}>{IS_ADMIN_APP ? admin : store}</Suspense>
       </AuthProvider>

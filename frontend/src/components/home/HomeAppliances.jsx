@@ -36,7 +36,7 @@ export default function HomeAppliances() {
                 {" Winter Comfort"}
               </span>
               <h2 className="font-headline-lg text-[28px] font-bold leading-[1.3] tracking-tight text-primary sm:text-[28px] sm:leading-[1.25] lg:text-headline-lg">
-                Home Applications
+                Home Appliances
               </h2>
               <p className="font-body-lg text-body-lg text-text-secondary leading-relaxed max-w-2xl">
                 Each product is meticulously crafted to provide long-lasting reliability that blends in harmoniously with putting the 'Home' in home appliances. From instant warmth convector heaters to anti-drip heavy dry irons.

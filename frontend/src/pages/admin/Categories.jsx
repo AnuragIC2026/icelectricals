@@ -330,11 +330,12 @@ export default function AdminCategories() {
 
       {!loading && categories.length > 0 && (
         <div className="mt-6 overflow-x-auto rounded-2xl border border-neutral-200/70 bg-white">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="border-b border-neutral-100 text-xs font-semibold uppercase tracking-wide text-neutral-400">
               <tr>
                 <th className="px-5 py-3">Name</th>
                 <th className="px-5 py-3">Slug</th>
+                <th className="px-5 py-3">Products</th>
                 <th className="px-5 py-3">Sort</th>
                 <th className="px-5 py-3">Status</th>
                 <th className="px-5 py-3" />
@@ -350,6 +351,15 @@ export default function AdminCategories() {
                     </span>
                   </td>
                   <td className="px-5 py-3 text-neutral-500">{category.slug}</td>
+                  <td className="px-5 py-3">
+                    {/* Active + inactive products in this category and its subcategories. */}
+                    <span className="font-semibold text-neutral-900">{category.product_count ?? 0}</span>
+                    {category.product_count > (category.active_product_count ?? 0) && (
+                      <span className="ml-1.5 text-xs text-neutral-400">
+                        ({category.product_count - (category.active_product_count ?? 0)} inactive)
+                      </span>
+                    )}
+                  </td>
                   <td className="px-5 py-3 text-neutral-500">{category.sort_order}</td>
                   <td className="px-5 py-3">
                     <span

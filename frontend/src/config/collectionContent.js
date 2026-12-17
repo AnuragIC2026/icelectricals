@@ -14,7 +14,7 @@ export const COLLECTION_CONTENT = {
     series: "Portable Series",
     badge: "High RPM",
     blurb: "Experience refreshing breeze with compact high-thrust oscillating table fans.",
-    icon: "desk",
+    icon: "mode_fan_2",
     image: tableFanImage,
   },
   "ceiling-fans": {
