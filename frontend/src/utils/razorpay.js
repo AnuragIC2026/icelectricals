@@ -1,4 +1,4 @@
-import { createRazorpayOrder, verifyRazorpayPayment } from "../services/paymentApi.js";
+import { createRazorpayOrder, syncRazorpayPayment, verifyRazorpayPayment } from "../services/paymentApi.js";
 
 const SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
 
@@ -25,31 +25,60 @@ function loadRazorpayScript() {
 }
 
 /**
- * Opens Razorpay's Checkout modal for an existing local order and verifies
- * the result. Used both for a fresh Checkout payment and for a "Complete
- * Payment" retry on an order that's still payment_status: 'pending' —
- * createRazorpayOrder() on the backend is safe to call again either way.
+ * Opens Razorpay's Checkout window for an existing online order and reports
+ * exactly one outcome. Used for the first payment from Checkout and for
+ * "Complete Payment" retries: the backend reuses the same order (and the same
+ * Razorpay order), so retrying never creates a duplicate.
  *
- * @param {object} order - the local order (needs id, order_number, total)
- * @param {object} [prefill] - { name, email, contact } for the widget's prefill fields
- * @param {(order: object) => void} onSuccess - called with the freshly-verified order
- * @param {(message: string) => void} onError
- * @param {() => void} [onDismiss] - called if the shopper closes the widget without paying
+ * The order only counts as paid after the backend has verified Razorpay's
+ * signature (onPaid). Everything else ends in onNotPaid, after the backend
+ * has checked the order with Razorpay itself.
+ *
+ * @param {object} order - the local order (needs id)
+ * @param {object} [prefill] - { name, email, contact }
+ * @param {object} handlers
+ * @param {(order: object) => void} handlers.onPaid - verified; the updated order
+ * @param {(result: { outcome: "cancelled" | "failed" | "error", reason: string, order: object | null }) => void} handlers.onNotPaid
  */
-export async function payWithRazorpay(order, prefill, { onSuccess, onError, onDismiss }) {
+export async function payWithRazorpay(order, prefill, { onPaid, onNotPaid }) {
+  // Ask the server what really happened, then report. If even that fails,
+  // report what the browser saw; the order page re-checks when it loads.
+  const finish = async (outcome, reason) => {
+    try {
+      const result = await syncRazorpayPayment(order.id, outcome === "error" ? undefined : outcome);
+      if (result.outcome === "paid") return onPaid(result.order);
+      const finalOutcome = result.outcome === "failed" ? "failed" : outcome;
+      return onNotPaid({ outcome: finalOutcome, reason: result.reason || reason, order: result.order });
+    } catch {
+      return onNotPaid({ outcome, reason, order: null });
+    }
+  };
+
   const loaded = await loadRazorpayScript();
   if (!loaded) {
-    onError("Couldn't load the payment widget. Check your connection and try again.");
-    return;
+    return onNotPaid({
+      outcome: "error",
+      reason: "Couldn't load the payment window. Check your internet connection and try again.",
+      order: null,
+    });
   }
 
   let providerOrder;
   try {
     providerOrder = await createRazorpayOrder(order.id);
   } catch (err) {
-    onError(err.message || "Couldn't start the payment. Please try again.");
-    return;
+    // 409: Razorpay says this order was already paid (e.g. in another tab).
+    if (err?.status === 409 && err.payload?.data?.order) return onPaid(err.payload.data.order);
+    return onNotPaid({ outcome: "error", reason: err.message || "Couldn't start the payment. Please try again.", order: null });
   }
+
+  let lastFailure = null; // Razorpay keeps its window open after a failed attempt, so the shopper can try again there
+  let settled = false;
+  const settle = (fn) => {
+    if (settled) return;
+    settled = true;
+    fn();
+  };
 
   const rzp = new window.Razorpay({
     key: providerOrder.keyId,
@@ -64,26 +93,35 @@ export async function payWithRazorpay(order, prefill, { onSuccess, onError, onDi
       contact: prefill?.contact || "",
     },
     theme: { color: "#005cba" },
-    handler: async (response) => {
-      try {
-        const updatedOrder = await verifyRazorpayPayment({
-          orderId: order.id,
-          razorpayOrderId: response.razorpay_order_id,
-          razorpayPaymentId: response.razorpay_payment_id,
-          razorpaySignature: response.razorpay_signature,
-        });
-        onSuccess(updatedOrder);
-      } catch (err) {
-        onError(err.message || "We couldn't verify that payment. Please contact support if you were charged.");
-      }
-    },
+    retry: { enabled: true },
+    handler: (response) =>
+      settle(async () => {
+        try {
+          const updatedOrder = await verifyRazorpayPayment({
+            orderId: order.id,
+            razorpayOrderId: response.razorpay_order_id,
+            razorpayPaymentId: response.razorpay_payment_id,
+            razorpaySignature: response.razorpay_signature,
+          });
+          onPaid(updatedOrder);
+        } catch (err) {
+          // Verification didn't go through (network, or a bad signature):
+          // let the server check with Razorpay before saying anything.
+          finish("error", err.message || "We couldn't confirm this payment yet.");
+        }
+      }),
     modal: {
-      ondismiss: () => onDismiss && onDismiss(),
+      ondismiss: () =>
+        settle(() =>
+          lastFailure
+            ? finish("failed", lastFailure)
+            : finish("cancelled", "You closed the payment window before paying.")
+        ),
     },
   });
 
   rzp.on("payment.failed", (response) => {
-    onError(response?.error?.description || "Payment failed. Please try again.");
+    lastFailure = response?.error?.description || "Your payment didn't go through.";
   });
 
   rzp.open();

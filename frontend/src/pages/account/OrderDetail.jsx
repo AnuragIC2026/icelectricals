@@ -84,7 +84,7 @@ export default function OrderDetail() {
           <div className="flex items-center gap-2">
             <OrderStatusBadge status={order.status} />
             <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold capitalize text-neutral-600">
-              Payment: {order.payment_status}
+              Payment: {order.payment?.provider === "cod" && order.payment_status === "pending" ? "cash on delivery" : order.payment_status}
             </span>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function OrderDetail() {
         )}
       </div>
 
-      <RazorpayPayButton order={order} onPaid={setOrder} />
+      <RazorpayPayButton order={order} onUpdate={setOrder} />
 
       <OrderItemsList items={order.items} />
 

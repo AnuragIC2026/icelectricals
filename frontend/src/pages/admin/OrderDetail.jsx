@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../services/api.js";
-import OrderStatusBadge from "../../components/orders/OrderStatusBadge.jsx";
+import OrderStatusBadge, { statusLabel } from "../../components/orders/OrderStatusBadge.jsx";
 import OrderItemsList from "../../components/orders/OrderItemsList.jsx";
 import OrderTotals from "../../components/orders/OrderTotals.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
 
-const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
+const ORDER_STATUSES = ["pending_payment", "payment_failed", "pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
 const PAYMENT_STATUSES = ["pending", "paid", "failed", "refunded"];
 
 function Card({ title, children }) {
@@ -166,7 +166,7 @@ export default function AdminOrderDetail() {
               >
                 {ORDER_STATUSES.map((s) => (
                   <option key={s} value={s}>
-                    {s}
+                    {statusLabel(s)}
                   </option>
                 ))}
               </select>

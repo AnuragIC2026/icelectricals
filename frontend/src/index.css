@@ -22,6 +22,11 @@
     letter-spacing: normal;
     text-transform: none;
     display: inline-block;
+    /* One square glyph wide, even before the icon font has loaded: without
+       this the icon's name ("arrow_forward") shows as wide text for a moment
+       and can push a phone layout wider than the screen. */
+    width: 1em;
+    overflow: hidden;
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;

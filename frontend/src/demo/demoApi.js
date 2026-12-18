@@ -522,6 +522,13 @@ async function route(method, path, body, ctx) {
     requireRole(ctx);
     return ok(placeOrder(body));
   }
+  if (method === "POST" && p === "/payments/razorpay/sync") {
+    // Demo has no Razorpay: an online order just stays unpaid.
+    requireRole(ctx);
+    const o = state.myOrders[String(body.orderId)];
+    if (!o) throw new DemoError(404, "Order not found.");
+    return ok({ outcome: "pending", reason: null, order: clone(o) });
+  }
   if (p.startsWith("/payments/")) {
     throw new DemoError(403, "Online payment is turned off in this demo. Choose Cash on Delivery to place a test order.");
   }
@@ -776,7 +783,7 @@ function placeOrder(body) {
     id,
     order_number: `IC-DEMO-${String(id).slice(-4)}`,
     user_id: state.profile.id,
-    status: "pending",
+    status: provider === "cod" ? "confirmed" : "pending_payment",
     payment_status: "pending",
     subtotal: cart.subtotal,
     discount,

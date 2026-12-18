@@ -33,6 +33,7 @@ export class ApiRequestError extends Error {
     this.status = status;
     this.details = details;
     this.requires2fa = Boolean(payload?.requires2fa);
+    this.payload = payload ?? null;
   }
 }
 

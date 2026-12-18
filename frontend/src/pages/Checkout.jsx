@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api.js";
 import { useCart } from "../context/CartContext.jsx";
@@ -112,8 +112,11 @@ export default function Checkout() {
   // Nothing to check out — send them back rather than showing an empty form.
   // Guarded by cartLoading so a logged-in user's still-loading server cart
   // doesn't cause a false "empty cart" bounce on a fresh page load.
+  // Not after an order was just placed: placing it empties the cart, and the
+  // shopper must go to the order page, not bounce to an empty cart.
+  const orderPlacedRef = useRef(false);
   useEffect(() => {
-    if (!cartLoading && items.length === 0) {
+    if (!cartLoading && items.length === 0 && !orderPlacedRef.current) {
       navigate("/cart", { replace: true });
     }
   }, [cartLoading, items.length, navigate]);
@@ -242,22 +245,24 @@ export default function Checkout() {
       // 'pending' for both cod and razorpay) — the backend's transaction
       // already cleared the server-side cart, so sync the frontend's
       // cached state to match regardless of what happens with payment next.
+      orderPlacedRef.current = true;
       await clearCart();
 
       if (paymentProvider === "razorpay") {
-        // Open the payment widget right here rather than sending them to
-        // another page first. Whatever happens — success, dismiss, or a
-        // failed attempt — they end up on the order confirmation page,
-        // which shows a "Complete Payment" retry if it's still pending.
-        payWithRazorpay(
+        // The order is saved as "Pending Payment" and only confirmed once the
+        // backend has verified the payment. Whatever happens, the shopper
+        // lands on the order page, which says "Order placed!" only when paid
+        // and otherwise shows Payment failed / cancelled with "Complete Payment".
+        const orderPage = `/order-success/${res.data.id}`;
+        await payWithRazorpay(
           res.data,
           { name: user?.name, email: user?.email, contact: user?.phone },
           {
-            onSuccess: () => navigate(`/order-success/${res.data.id}`, { replace: true }),
-            onError: () => navigate(`/order-success/${res.data.id}`, { replace: true }),
-            onDismiss: () => navigate(`/order-success/${res.data.id}`, { replace: true }),
+            onPaid: () => navigate(orderPage, { replace: true }),
+            onNotPaid: ({ outcome, reason }) =>
+              navigate(orderPage, { replace: true, state: { payment: outcome, reason } }),
           }
-        ).catch(() => navigate(`/order-success/${res.data.id}`, { replace: true }));
+        ).catch(() => navigate(orderPage, { replace: true, state: { payment: "error" } }));
         return;
       }
 
@@ -501,9 +506,9 @@ export default function Checkout() {
               )}
               {paymentProvider === "razorpay" && (
                 <p className="text-xs text-neutral-500">
-                  You&apos;ll place the order first, then complete payment in a secure Razorpay window.
-                  If you close it before finishing, your order is still saved — you can retry payment
-                  from the order confirmation page.
+                  You&apos;ll pay in a secure Razorpay window. Your order is confirmed only after the
+                  payment succeeds. If it fails or you close the window, your order is saved and you can
+                  pay again from the order page.
                 </p>
               )}
             </div>
