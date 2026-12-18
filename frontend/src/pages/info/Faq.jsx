@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { FAQ_GROUPS } from "../../config/faq.js";
+import { faqGroups } from "../../config/faq.js";
+import { useDeliveryRules } from "../../hooks/useDeliveryRules.js";
 import { CONTACT } from "../../config/contact.js";
 import { useSeo } from "../../seo/Seo.jsx";
 import { faqMeta } from "../../seo/meta.js";
 
 export default function Faq() {
+  const FAQ_GROUPS = faqGroups(useDeliveryRules());
   useSeo(faqMeta(FAQ_GROUPS));
 
   return (

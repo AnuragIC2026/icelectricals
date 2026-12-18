@@ -24,8 +24,8 @@ export const LEGAL = {
 export const POLICY = {
   deliveryArea: "Guwahati",
   deliveryTime: "1–2 business days",
-  freeDeliveryAbove: 999, // must match backend FREE_SHIPPING_THRESHOLD
-  deliveryFee: 79, // must match backend SHIPPING_FEE
+  freeDeliveryAbove: 999, // fallback only: live delivery charges are set in Admin -> Delivery
+  deliveryFee: 79, // fallback only (see above)
   returnDays: 7,
   reportDamageHours: 48,
   refundDays: "5–7 business days",

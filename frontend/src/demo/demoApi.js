@@ -354,6 +354,24 @@ async function route(method, path, body, ctx) {
     throw new DemoError(403, "Two-step login can't be turned on in this demo.");
   }
 
+  // ---- PIN code lookup (demo knows Guwahati PINs only) ----
+  if (method === "GET" && p.startsWith("/pincodes/")) {
+    const pin = p.slice("/pincodes/".length);
+    if (/^7810(?:[0-3]\d|40)$/.test(pin) && pin !== "781000") return ok({ pincode: pin, city: "Guwahati", state: "Assam" });
+    throw new DemoError(404, "We couldn't find that PIN code. Please check it.");
+  }
+
+  // ---- store settings: delivery charges ----
+  if (method === "GET" && p === "/settings/delivery") {
+    return ok({ rules: clone(state.deliveryRules ?? [{ minAmount: 0, fee: 79 }, { minAmount: 999, fee: 0 }]) });
+  }
+  if (method === "PUT" && p === "/admin/settings/delivery") {
+    requireRole(ctx, "admin");
+    state.deliveryRules = clone(body.rules);
+    save();
+    return ok({ rules: clone(state.deliveryRules) });
+  }
+
   // ---- enquiries ("Get in touch" form) ----
   if (method === "POST" && p === "/enquiries") {
     if (!body?.website) {

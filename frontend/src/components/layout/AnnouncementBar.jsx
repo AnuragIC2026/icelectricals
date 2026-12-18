@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ANNOUNCEMENTS, ANNOUNCEMENT_INTERVAL } from "../../config/announcements.js";
+import { useDeliveryRules } from "../../hooks/useDeliveryRules.js";
+import { freeDeliveryFrom } from "../../utils/delivery.js";
 
 // "**word**" in a message → highlighted word.
 function renderText(text) {
@@ -22,7 +24,11 @@ function renderText(text) {
  * arrows on wider screens, no motion for reduced-motion visitors.
  */
 export default function AnnouncementBar() {
-  const items = ANNOUNCEMENTS.filter((a) => a?.text);
+  const freeFrom = freeDeliveryFrom(useDeliveryRules());
+  const fill = (t) => (t ? t.replaceAll("{FREE_FROM}", `₹${Number(freeFrom).toLocaleString("en-IN")}`) : t);
+  const items = ANNOUNCEMENTS.filter((a) => a?.text && (freeFrom != null || !a.text.includes("{FREE_FROM}"))).map(
+    (a) => ({ ...a, text: fill(a.text), short: fill(a.short) })
+  );
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

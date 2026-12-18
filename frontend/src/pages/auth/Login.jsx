@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { returnPath, carryFrom } from "../../utils/authRedirect.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { ApiRequestError } from "../../services/api.js";
 import { detailsToFieldErrors } from "../../utils/formErrors.js";
@@ -22,7 +23,8 @@ export default function Login() {
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
-  const redirectTo = location.state?.from?.pathname || "/account/profile";
+  // Back to the page they came from (product, cart, checkout), else My Account.
+  const redirectTo = returnPath(location, "/account/profile");
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -108,7 +110,7 @@ export default function Login() {
 
       <p className="mt-6 text-center text-sm text-neutral-500">
         Don&apos;t have an account?{" "}
-        <Link to="/register" className="font-semibold text-brand-600 hover:underline">
+        <Link to="/register" state={carryFrom(location)} className="font-semibold text-brand-600 hover:underline">
           Create one
         </Link>
       </p>

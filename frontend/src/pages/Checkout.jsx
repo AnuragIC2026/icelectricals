@@ -18,13 +18,13 @@ import { isValidGstin, normalizeGstin } from "../utils/gstin.js";
 import { usePointsWallet } from "../hooks/usePointsWallet.js";
 import { POINTS_NAME, maxRedeemable, pointsFor } from "../config/points.js";
 import { POLICY } from "../config/legal.js";
+import { useDeliveryRules } from "../hooks/useDeliveryRules.js";
+import { deliveryFeeFor, deliverySummary } from "../utils/delivery.js";
 
 // Cash on Delivery on/off — set VITE_ENABLE_COD=false in .env.production and rebuild
 // (and ENABLE_COD=false on the backend) to accept Razorpay payments only.
 const COD_ENABLED = import.meta.env.VITE_ENABLE_COD !== "false";
 
-const FREE_SHIPPING_THRESHOLD = 999;
-const SHIPPING_FEE = 79;
 
 function AddressOption({ address, selected, onSelect }) {
   return (
@@ -66,6 +66,7 @@ function Card({ title, children }) {
 }
 
 export default function Checkout() {
+  const deliveryRules = useDeliveryRules();
   useSeo(privateMeta("Checkout", "/checkout"));
   const navigate = useNavigate();
   const { items, subtotal, itemCount, cartLoading, clearCart } = useCart();
@@ -187,7 +188,8 @@ export default function Checkout() {
   }
 
   const discount = appliedCoupon?.discount || 0;
-  const shippingFee = subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  // Delivery charge from Admin -> Delivery (the server applies the same rule).
+  const shippingFee = deliveryFeeFor(subtotal - discount, deliveryRules);
   // We deliver only in Guwahati: flag addresses that don't look like it (PIN 7810xx or city "Guwahati").
   const shippingAddress = addresses.find((a) => a.id === selectedShippingId);
   const outsideDeliveryArea =
@@ -454,7 +456,7 @@ export default function Checkout() {
               <div>
                 <p className="font-semibold text-neutral-900">Standard Delivery</p>
                 <p className="text-neutral-500">
-                  {POLICY.deliveryTime} in {POLICY.deliveryArea} · Free over ₹{POLICY.freeDeliveryAbove}, otherwise {formatPrice(SHIPPING_FEE)}
+                  {POLICY.deliveryTime} in {POLICY.deliveryArea} · {deliverySummary(deliveryRules)}
                 </p>
               </div>
             </div>

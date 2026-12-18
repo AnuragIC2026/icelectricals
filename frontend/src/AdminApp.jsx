@@ -13,6 +13,7 @@ import AdminCoupons from "./pages/admin/Coupons.jsx";
 import AdminReviews from "./pages/admin/Reviews.jsx";
 import AdminEnquiries from "./pages/admin/Enquiries.jsx";
 import AdminSecurity from "./pages/admin/Security.jsx";
+import AdminDelivery from "./pages/admin/Delivery.jsx";
 import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
 import ResetPassword from "./pages/auth/ResetPassword.jsx";
 
@@ -41,6 +42,7 @@ export default function AdminApp() {
           <Route path="reviews" element={<AdminReviews />} />
           <Route path="enquiries" element={<AdminEnquiries />} />
           <Route path="security" element={<AdminSecurity />} />
+          <Route path="delivery" element={<AdminDelivery />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

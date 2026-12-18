@@ -5,15 +5,19 @@ import { CONTACT } from "../../config/contact.js";
 import { POINTS_NAME } from "../../config/points.js";
 import { useSeo } from "../../seo/Seo.jsx";
 import { policyMeta } from "../../seo/meta.js";
+import { useDeliveryRules } from "../../hooks/useDeliveryRules.js";
+import { describeDeliveryRules, freeDeliveryFrom } from "../../utils/delivery.js";
 
 const inr = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
 export default function DeliveryReturns() {
+  const deliveryRules = useDeliveryRules();
+  const freeFrom = freeDeliveryFrom(deliveryRules);
   useSeo(
     policyMeta(
       "Delivery & Returns",
       "/shipping-policy",
-      `Home delivery across ${POLICY.deliveryArea} in ${POLICY.deliveryTime}. Free delivery above ${inr(POLICY.freeDeliveryAbove)}. ${POLICY.returnDays}-day returns and refunds in ${POLICY.refundDays}.`
+      `Home delivery across ${POLICY.deliveryArea} in ${POLICY.deliveryTime}. ${freeFrom != null ? `Free delivery from ${inr(freeFrom)}. ` : ""}${POLICY.returnDays}-day returns and refunds in ${POLICY.refundDays}.`
     )
   );
 
@@ -60,15 +64,13 @@ export default function DeliveryReturns() {
       title: "Delivery charges",
       body: (
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>
-            <strong>Free delivery</strong> on orders of {inr(POLICY.freeDeliveryAbove)} and above (after any coupon
-            discount).
-          </li>
-          <li>
-            A delivery charge of <strong>{inr(POLICY.deliveryFee)}</strong> applies to orders below{" "}
-            {inr(POLICY.freeDeliveryAbove)}.
-          </li>
-          <li>The exact charge is always shown at checkout before you pay.</li>
+          {/* Live from Admin -> Delivery. Amounts are after any coupon discount. */}
+          {describeDeliveryRules(deliveryRules).map((r) => (
+            <li key={r.range}>
+              {r.range}: <strong>{r.free ? "Free delivery" : r.fee}</strong>
+            </li>
+          ))}
+          <li>Order amounts are after any coupon discount. The exact charge is always shown at checkout before you pay.</li>
         </ul>
       ),
     },

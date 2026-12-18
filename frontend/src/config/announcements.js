@@ -10,8 +10,9 @@
  *   link  – optional { label, short?, to } — an in-site path like "/shop"
  *
  * Only advertise offers the store actually honours: the coupon code must
- * exist (admin → Coupons) and the free-delivery amount must match the
- * backend's FREE_SHIPPING_THRESHOLD (currently ₹999).
+ * exist (admin → Coupons). {FREE_FROM} is filled in from Admin → Delivery
+ * (the amount from which delivery is free); that message hides itself if
+ * delivery is never free.
  */
 export const ANNOUNCEMENTS = [
   {
@@ -29,8 +30,8 @@ export const ANNOUNCEMENTS = [
   },
   {
     icon: "local_shipping",
-    text: "**FREE delivery** in Guwahati on orders above ₹999",
-    short: "**FREE delivery** above ₹999",
+    text: "**FREE delivery** in Guwahati on orders from {FREE_FROM}",
+    short: "**FREE delivery** from {FREE_FROM}",
     link: { label: "Shop now", short: "Shop", to: "/shop" },
   },
   {

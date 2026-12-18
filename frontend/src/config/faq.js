@@ -1,4 +1,6 @@
 import { POLICY } from "./legal.js";
+import { DEFAULT_RULES } from "../hooks/useDeliveryRules.js";
+import { describeDeliveryRules } from "../utils/delivery.js";
 import { CONTACT } from "./contact.js";
 import { FIRST_ORDER_OFFER } from "./offers.js";
 import { POINTS_NAME, POINTS_RULES } from "./points.js";
@@ -10,7 +12,9 @@ const inr = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
  * Every answer comes from the store's real settings, so if a policy changes
  * in config/legal.js, offers.js or points.js, the FAQ follows.
  */
-export const FAQ_GROUPS = [
+/** FAQ groups; delivery answers use the live charges from Admin → Delivery. */
+export function faqGroups(deliveryRules = DEFAULT_RULES) {
+  return [
   {
     title: "Orders & delivery",
     items: [
@@ -20,7 +24,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: "How much is delivery?",
-        a: `Delivery is free on orders above ${inr(POLICY.freeDeliveryAbove)}. Below that, a flat ${inr(POLICY.deliveryFee)} is added at checkout.`,
+        a: `${describeDeliveryRules(deliveryRules).map((r) => `${r.range}: ${r.free ? "free" : r.fee}`).join(". ")}. Order amounts are after any coupon discount, and the exact charge is shown at checkout.`,
       },
       {
         q: "Can I cancel my order?",
@@ -88,3 +92,4 @@ export const FAQ_GROUPS = [
     ],
   },
 ];
+}

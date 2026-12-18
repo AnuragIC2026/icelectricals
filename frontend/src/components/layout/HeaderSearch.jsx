@@ -180,7 +180,7 @@ export function MobileSearch() {
         aria-label="Search"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low text-text-secondary hover:text-secondary transition-colors"
+        className="flex flex-shrink-0 items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-surface-container-low text-text-secondary hover:text-secondary transition-colors"
       >
         <span className="material-symbols-outlined text-[22px]">{open ? "close" : "search"}</span>
       </button>

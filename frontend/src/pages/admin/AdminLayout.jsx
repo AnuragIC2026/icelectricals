@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { to: "/coupons", label: "Coupons", icon: "ticket" },
   { to: "/reviews", label: "Reviews", icon: "comment" },
   { to: "/enquiries", label: "Enquiries", icon: "envelope" },
+  { to: "/delivery", label: "Delivery", icon: "truck" },
   { to: "/security", label: "Security", icon: "lock" },
 ];
 

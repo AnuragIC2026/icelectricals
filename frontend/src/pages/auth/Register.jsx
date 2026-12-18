@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { returnPath, carryFrom } from "../../utils/authRedirect.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { ApiRequestError } from "../../services/api.js";
 import { detailsToFieldErrors } from "../../utils/formErrors.js";
@@ -13,6 +14,7 @@ export default function Register() {
   useSeo(privateMeta("Create Account", "/register"));
   const { register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirmPassword: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -42,7 +44,8 @@ export default function Register() {
         phone: form.phone || undefined,
         password: form.password,
       });
-      navigate("/account/profile", { replace: true });
+      // Back to the page they came from (product, cart, checkout), else the home page.
+      navigate(returnPath(location, "/"), { replace: true });
     } catch (err) {
       if (err instanceof ApiRequestError && err.status === 422) {
         setFieldErrors(detailsToFieldErrors(err.details));
@@ -144,7 +147,7 @@ export default function Register() {
 
       <p className="mt-6 text-center text-sm text-neutral-500">
         Already have an account?{" "}
-        <Link to="/login" className="font-semibold text-brand-600 hover:underline">
+        <Link to="/login" state={carryFrom(location)} className="font-semibold text-brand-600 hover:underline">
           Log in
         </Link>
       </p>

@@ -6,16 +6,17 @@ import MediaTile from "../components/ui/MediaTile.jsx";
 import QuantityStepper from "../components/product/QuantityStepper.jsx";
 import OrderTotals from "../components/orders/OrderTotals.jsx";
 import { useCart } from "../context/CartContext.jsx";
+import { useDeliveryRules } from "../hooks/useDeliveryRules.js";
+import { deliveryFeeFor } from "../utils/delivery.js";
 import { api } from "../services/api.js";
 import { formatPrice } from "../utils/formatPrice.js";
 import { useSeo } from "../seo/Seo.jsx";
 import { privateMeta } from "../seo/meta.js";
 import { useFirstOrderOffer } from "../hooks/useFirstOrderOffer.js";
 
-const FREE_SHIPPING_THRESHOLD = 999;
-const SHIPPING_FEE = 79;
 
 export default function Cart() {
+  const deliveryRules = useDeliveryRules();
   useSeo(privateMeta("Your Cart", "/cart"));
   const { items, updateQuantity, removeItem, subtotal, itemCount } = useCart();
   const { offer: firstOrder, eligible: firstOrderEligible } = useFirstOrderOffer();
@@ -45,7 +46,8 @@ export default function Cart() {
   }
 
   const discount = appliedCoupon?.discount || 0;
-  const shipping = subtotal === 0 || subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  // Delivery charge from Admin -> Delivery (same rule the server uses at checkout).
+  const shipping = subtotal === 0 ? 0 : deliveryFeeFor(subtotal - discount, deliveryRules);
   const total = subtotal - discount + shipping;
 
   if (items.length === 0) {

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { LEGAL, POLICY } from "../../config/legal.js";
 import { POINTS_NAME } from "../../config/points.js";
+import { useDeliveryRules } from "../../hooks/useDeliveryRules.js";
+import { freeDeliveryFrom } from "../../utils/delivery.js";
 import { useSeo } from "../../seo/Seo.jsx";
 import { infoMeta } from "../../seo/meta.js";
 
@@ -8,7 +10,7 @@ const inr = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
 const PROMISES = [
   { icon: "verified", title: "Genuine brands", text: "Crompton and other leading brands, each with its manufacturer's warranty." },
-  { icon: "local_shipping", title: `Fast ${POLICY.deliveryArea} delivery`, text: `Usually ${POLICY.deliveryTime}. Free above ${inr(POLICY.freeDeliveryAbove)}.` },
+  { icon: "local_shipping", title: `Fast ${POLICY.deliveryArea} delivery`, text: `Usually ${POLICY.deliveryTime}.` },
   { icon: "assignment_return", title: `${POLICY.returnDays}-day returns`, text: `Unused items in original packaging. Refunds in ${POLICY.refundDays}.` },
   { icon: "receipt_long", title: "GST invoices", text: "Add your GSTIN at checkout for a business invoice." },
   { icon: "stars", title: POINTS_NAME, text: "Earn points on every order and use them on the next one." },
@@ -16,6 +18,7 @@ const PROMISES = [
 ];
 
 export default function About() {
+  const freeFrom = freeDeliveryFrom(useDeliveryRules());
   useSeo(
     infoMeta(
       "About Us",
@@ -47,7 +50,7 @@ export default function About() {
       <section className="mt-12">
         <h2 className="font-display text-xl font-bold text-neutral-900">What you can count on</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROMISES.map((p) => (
+          {PROMISES.map((p) => (p.icon === "local_shipping" && freeFrom != null ? { ...p, text: `${p.text} Free from ${inr(freeFrom)}.` } : p)).map((p) => (
             <div key={p.title} className="rounded-2xl border border-neutral-200 bg-white p-5">
               <span className="material-symbols-outlined text-[28px] text-brand-600">{p.icon}</span>
               <p className="mt-3 font-semibold text-neutral-900">{p.title}</p>

@@ -15,7 +15,8 @@ export default function Header() {
   const { isAuthenticated } = useAuth();
   const { itemCount, subtotal } = useCart();
   const { count: wishlistCount } = useWishlist();
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash } = location;
 
   const cartTotal =
     "₹" + Number(subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -32,15 +33,17 @@ export default function Header() {
       <header className="fixed top-0 left-0 w-full z-50 shadow-[0_1px_8px_rgba(0,0,0,0.06)]">
         {/* Top strip: rotating offers — edit them in config/announcements.js */}
         <AnnouncementBar />
-        <div className="bg-surface-container-lowest py-space-sm px-gutter">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-space-md">
-            <div className="flex items-center gap-space-md flex-shrink-0">
+        {/* Phones: tighter padding, gaps and logo so every icon fits down to 320px
+            (also with Android's larger text setting). sm and up are unchanged. */}
+        <div className="bg-surface-container-lowest py-space-sm px-3 sm:px-gutter">
+          <div className="max-w-[1360px] mx-auto flex min-h-12 items-center justify-between gap-2 sm:gap-space-md">
+            <div className="flex items-center gap-space-md flex-shrink min-w-0">
               <Link to="/">
-              <img alt="IC Electricals Guwahati – home" width="131" height="48" className="h-12 w-auto object-contain" src={logo} />
+              <img alt="IC Electricals Guwahati – home" width="131" height="48" className="h-9 sm:h-12 w-auto max-w-full object-contain" src={logo} />
           </Link>
             </div>
             <HeaderSearch />
-            <div className="flex items-center gap-space-md">
+            <div className="flex flex-shrink-0 items-center gap-1 sm:gap-space-md">
               <MobileSearch />
               <Link to={ROUTES["contact-us"]} className="hidden sm:flex items-center gap-1.5 text-text-secondary hover:text-secondary transition-colors font-label-md text-label-md">
                 <span className="material-symbols-outlined text-[20px]">
@@ -50,7 +53,7 @@ export default function Header() {
                   Support
                 </span>
               </Link>
-              <Link to={ROUTES["wishlist"]} className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low text-text-secondary hover:text-secondary transition-colors relative">
+              <Link to={ROUTES["wishlist"]} className="flex flex-shrink-0 items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-surface-container-low text-text-secondary hover:text-secondary transition-colors relative">
                 <span className="material-symbols-outlined text-[22px]">
                   favorite
                 </span>
@@ -58,7 +61,7 @@ export default function Header() {
                   {wishlistCount}
                 </span>
               </Link>
-              <Link to={ROUTES["cart"]} className="flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-1.5 rounded-full text-on-surface transition-colors">
+              <Link to={ROUTES["cart"]} className="flex flex-shrink-0 items-center gap-2 bg-surface-container-low hover:bg-surface-container px-2.5 sm:px-3 py-1.5 rounded-full text-on-surface transition-colors">
                 <div className="relative flex items-center justify-center">
                   <span className="material-symbols-outlined text-secondary text-[22px]">
                     shopping_bag
@@ -74,7 +77,7 @@ export default function Header() {
                   </span>
                 </div>
               </Link>
-              <Link to={accountTo} aria-label={isAuthenticated ? "My account" : "Log in"} className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+              <Link to={accountTo} state={isAuthenticated ? undefined : { from: location }} aria-label={isAuthenticated ? "My account" : "Log in"} className="w-8 h-8 flex-shrink-0 rounded-full bg-primary flex items-center justify-center">
                 <span className="material-symbols-outlined text-on-primary text-[18px]">
                   person
                 </span>
